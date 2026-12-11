@@ -988,7 +988,7 @@ details.mere{box-shadow:none;border-radius:0}
 /* Felter: hjørne 12, 52 px */
 .felt select,.felt input,.felt textarea,.felt select.tf-vaelg{border-radius:12px;min-height:52px}
 /* h1 på undersider: 40 */
-main h1:not(.hero h1){font-size:clamp(32px,4vw,40px)}
+main h1:not(.hero h1):not(.top-b h1){font-size:clamp(32px,4vw,40px)}
 /* Trin på forsiden som overlinje, ligesom projektets trinkort */
 .trin3 li{padding:20px 18px 18px}
 .trin3 li:before{content:"Trin " counter(t);display:block;width:auto;height:auto;border-radius:0;background:none;color:var(--orange-tekst);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
@@ -1001,3 +1001,97 @@ main h1:not(.hero h1){font-size:clamp(32px,4vw,40px)}
 .pr-citater figcaption{font-size:13px}
 /* Projektsiden: samme luft før hvert afsnit i spalten */
 #p-tekst>h2{margin-top:56px}#p-tekst>.sek+h2{margin-top:64px}#p-tekst>h2:first-child{margin-top:0}
+
+/* Forsidens top, variant B (DESIGN.md afsnit 12) */
+.top-b{background:var(--bg);padding:56px 0 64px}
+.top-b .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.top-b h1{color:var(--blomme);max-width:560px}
+.top-b .lead{color:var(--tekst);max-width:500px}
+.top-b .soeg{margin-top:28px}
+.top-b .tvivl{color:var(--blomme);border-color:rgba(94,27,80,.35)}
+.top-b .tvivl:hover{border-color:var(--orange)}
+.top-b-foto{position:relative;margin:0;border-radius:var(--r);overflow:hidden;box-shadow:var(--skygge);aspect-ratio:4/5;max-height:620px}
+.top-b-foto img{width:100%;height:100%;object-fit:cover;object-position:78% center;display:block}
+.top-b-foto figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);color:var(--tekst);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.top-b-sanne{display:flex;align-items:center;gap:12px;margin-top:28px;color:var(--svag);font-size:16px}
+.top-b-sanne img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.top-b-sanne b{color:var(--tekst);font-weight:600}
+.prik{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-right:8px;vertical-align:2px}
+@media (max-width:820px){
+  .top-b{padding:20px 0 40px}
+  .top-b .w{grid-template-columns:1fr;gap:24px}
+  .top-b-foto{order:-1;aspect-ratio:4/3}
+}
+
+/* ===== unslop 11/12 (unslop by @heydamir, CC BY 4.0). Retning: design/SCOPING.md. Står sidst og vinder over alt ovenfor. ===== */
+/* 2. Farve: neutrale skygger med hårlinje (før: lilla skygger), ét accent (blomme), orange kun som signaturprik */
+:root{
+  --skygge:0 0 0 1px rgba(43,31,41,.08),0 1px 2px rgba(43,31,41,.04);
+  --skygge-loeft:0 0 0 1px rgba(43,31,41,.10),0 8px 24px rgba(43,31,41,.06);
+  --skygge-pop:0 0 0 1px rgba(43,31,41,.08),0 8px 24px rgba(43,31,41,.08);
+  --tid:160ms; --ease:cubic-bezier(.22,1,.36,1);
+}
+/* 5. Skrift: vægt 500 på overskrifter, 600 højst, ingen versaler med sporing, ingen kursiv */
+h1,h2,h3,h4,.pk h3,.kort h4,.rk h2,.trin3 h3,.pr-fordele b,.hjaelp h3{font-weight:500}
+h1{letter-spacing:-.02em}
+b,strong{font-weight:600}
+.udt-kpi,.rk-fakta li.rk-pr,.vlg-punkt[aria-selected=true] b,.vlg-punkt.vlg-gruppe b,.vlg-punkt[aria-selected=true].vlg-ind b,.seo-h{font-weight:600}
+.over,.kort .over,.g-tael,#gang-nu,.mp-fase,.tak-billet dt,.afb-t em,.pr-oejen,.seo-tabel th,.g-svar-kort small,.vlg-knap small{
+  text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;color:var(--svag)}
+.mp-fase{font-size:20px;color:var(--tekst)}
+.udt blockquote{font-style:normal}
+/* 3. Ikoner: ingen orange felter bag ikoner, én streg, tekstens farve */
+.mp-ikon,.mp-boks:first-child .mp-ikon{width:auto;height:auto;background:none;border-radius:0;display:block;margin:0 0 12px}
+.mp-ikon svg,.mp-boks:first-child .mp-ikon svg,.t-ikon,.udt-kpi svg,.rk-ik,.g-kal-ikon,.p-praktik svg{stroke:var(--svag);stroke-width:1.5}
+.mp-ikon svg{width:20px;height:20px}
+.t-ikon{width:24px;height:24px}
+.mp-boks li:before{border-color:var(--svag)}
+.fakta b:after{color:var(--svag)}
+html .mp-boks:first-child .mp-ikon{background:none}html .mp-boks:first-child .mp-ikon svg{stroke:var(--svag)}
+/* 7. Detaljer: knapper 10 px, mærker 6 px, ikke alt er en pille */
+.kn,.kn.lys,nav.hov .kn,.soeg .kn,.kn-raekke .kn{border-radius:10px;padding:12px 20px;min-height:44px;font-weight:500}
+nav.hov .kn{min-height:40px;padding:8px 16px}
+.pk .land,.rk-fakta li,.seo-h,.top-b-foto figcaption,.forloeb li{border-radius:6px}
+.pk .land{padding:4px 8px;font-size:13px;font-weight:500}
+.rk-fakta li{padding:4px 8px;font-size:14px}
+.rk-fakta li.rk-pr{background:var(--bg);border-color:var(--linje);color:var(--tekst)}
+.forloeb li.nu b{background:var(--blomme);color:#fff}
+.kort-grid .pk .ind{padding:20px}
+/* 6. Opbygning: færre kort på kort. Forløb og trin er lister med hårlinje, ikke kort */
+.trin3{gap:32px}
+.trin3 li,html .forl .kort-g>.kort,html .derude .kort-g>.kort{background:none;box-shadow:none;border-radius:0;padding:20px 0 0;border-top:1px solid var(--linje)}
+.trin3 li:before{color:var(--svag);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none}
+html .forl .kort-g{gap:32px 24px}
+html .derude .kort-g{gap:24px}
+html .derude .kort h4{font-size:24px}
+html .tryg .kort-g>.kort:not(.bred){background:none;box-shadow:none;border-radius:0;padding:16px 0 0;border-top:1px solid var(--linje)}
+.udt-grid{grid-template-columns:1.5fr 1fr 1fr;align-items:start}
+.udt:first-child img{aspect-ratio:4/3}
+/* 9. Bevægelse: ingen løftede kort, intet rullebånd i ring, én kurve */
+.pk:hover{transform:none}
+.galleri.ruller{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+.galleri.ruller .spor{animation:none}
+.kn,.kn.lys,.uger button,.valg2 label,.fakta a,.pk,nav.hov a,summary,.vlg-knap,.vlg-punkt,.kal-dag,.kal-pil{transition-timing-function:var(--ease)}
+@media (max-width:820px){
+  .udt-grid{grid-template-columns:none}
+  html .forl .kort-g>.kort,html .derude .kort-g>.kort{width:auto}
+  html .forl .kort-g,html .derude .kort-g{display:grid;grid-template-columns:1fr;overflow:visible;margin:0;padding:0}
+  .trin3 li{padding:16px 0 0}
+}
+/* unslop, runde 2: én skriftskala (12, 14, 16, 18, 20, 24, 34, 40, 56) og 4 px-afstande */
+.rk-datoer,.rk-datoer span,.rk-datoer a.rk-flere,.ret,.pris small,.rk-praktik,.kort p,li.kort>p{font-size:14px}
+.rk-datoer span{border-radius:6px;padding:2px 8px}
+.faq-svar p,.rk-tekst,.rk-ind p.rk-tekst{font-size:16px}
+details.faq-p>summary,details>summary{font-size:18px;padding:20px 24px}
+.faq-h{font-size:24px}
+.pk .pris,.tekst p{font-size:18px}
+.pk .meta,.kn-raekke .kn{font-size:16px}
+.faq-emne,.pr-chips button,.tf-jn button{border-radius:8px;font-size:14px}
+.faq-emne{padding:8px 16px}.tf-jn button{padding:8px 12px}
+nav.hov a{border-radius:8px}
+.vlg-knap small{font-size:12px}
+.pk .land{font-size:12px}
+summary:after{color:var(--svag)}
+html #p-tekst>.derude+h2{margin-top:64px}
+/* Farve: "Klar til at komme afsted" uden ferskenfarve, samme rolige flade som båndet med fordele */
+.klar-boks{background:var(--creme)}
