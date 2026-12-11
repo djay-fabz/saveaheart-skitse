@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ny side til Save a Heart | møde 11/12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="logo/save-a-heart_favicon.svg" type="image/svg+xml">
+<style>
+/* Præsentation til mødet med Sanne 11/12. Kun lokalt: mappen må ikke lægges op. Piletaster eller klik skifter slide. */
+:root{--blomme:#5e1b50;--orange:#f58a1f;--orange-tekst:#b85a00;--fersken:#feeddd;--sand:#f3ece4;--bg:#faf6f1;--tekst:#2a1a26;--svag:#6b5e68;--linje:#e6dcd8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tekst);font-family:Figtree,system-ui,sans-serif;font-size:20px;line-height:1.5}
+h1,h2,h3{font-family:Gabarito,sans-serif;color:var(--blomme);line-height:1.12;margin:0}
+.slide{position:fixed;inset:0;display:none;padding:7vh 8vw 10vh;overflow:auto}
+.slide.nu{display:flex;flex-direction:column;justify-content:center;animation:ind .35s ease}
+@keyframes ind{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.nu{animation:none}}
+.oejen{font-size:14px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--orange-tekst);margin:0 0 14px}
+.stor h1{font-size:clamp(44px,6vw,78px);max-width:19ch}
+.lead{font-size:clamp(20px,1.8vw,26px);color:var(--svag);max-width:44ch;margin:22px 0 0}
+.logo{position:fixed;left:8vw;top:4vh;height:42px;z-index:2}
+.titel{background:var(--blomme);color:#fff}.titel h1{color:#fff}.titel .lead{color:#f3e2ee}.titel .oejen{color:var(--orange)}
+.navne{margin-top:40px;color:#f3e2ee;font-size:18px}
+h2{font-size:clamp(34px,4vw,54px);max-width:22ch;text-wrap:balance}
+.spm{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:16px;max-width:900px;counter-reset:s}
+.spm li{background:#fff;border-radius:18px;padding:22px 26px 22px 78px;position:relative;font-size:clamp(20px,1.7vw,25px);font-weight:600;box-shadow:0 2px 14px rgba(94,27,80,.07)}
+.spm li:before{counter-increment:s;content:counter(s);position:absolute;left:24px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:var(--fersken);color:var(--orange-tekst);display:grid;place-items:center;font-family:Gabarito;font-size:20px}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;max-width:1150px}
+.tre div{background:#fff;border-radius:18px;padding:24px;box-shadow:0 2px 14px rgba(94,27,80,.07)}
+.tre b{display:block;font-family:Gabarito;font-size:26px;color:var(--blomme);margin-bottom:6px}
+.tre span{color:var(--svag);font-size:18px}
+.fliser{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.fliser a{display:block;text-decoration:none;color:var(--tekst);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 14px rgba(94,27,80,.08);transition:transform .2s,box-shadow .2s}
+.fliser a:hover{transform:translateY(-3px);box-shadow:0 8px 26px rgba(94,27,80,.14)}
+.fliser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--linje)}
+.fliser b{display:block;padding:14px 18px 2px;font-family:Gabarito;font-size:21px;color:var(--blomme)}
+.fliser span{display:block;padding:0 18px 16px;color:var(--svag);font-size:16px}
+.fund{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px;max-width:1000px}
+.fund li{background:#fff;border-radius:16px;padding:18px 22px;border-left:5px solid var(--orange);font-size:19px}
+.fund b{color:var(--blomme)}
+.to{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px;margin-top:30px;max-width:1150px}
+.to li{font-size:18px;margin-bottom:6px}
+.to h3{font-size:22px;margin-bottom:8px}
+.to ul{padding-left:20px;margin:0}
+.kn{display:inline-block;margin-top:30px;background:var(--blomme);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 26px;font-size:18px}
+.kn.lys{background:#fff;color:var(--blomme);border:2px solid var(--blomme);margin-left:10px}
+.tid{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1250px;position:relative}
+.tid li{background:#fff;border-radius:16px;padding:18px 18px 20px;box-shadow:0 2px 14px rgba(94,27,80,.07);border-top:5px solid var(--linje)}
+.tid li.os{border-top-color:var(--blomme)}.tid li.hun{border-top-color:var(--orange)}.tid li.ud{background:var(--blomme);color:#fff;border-top-color:var(--orange)}
+.tid small{display:block;font-weight:700;font-size:14px;color:var(--orange-tekst);letter-spacing:.04em;text-transform:uppercase}
+.tid li.ud small{color:var(--orange)}
+.tid b{display:block;font-family:Gabarito;font-size:21px;color:var(--blomme);margin:4px 0 6px;line-height:1.2}
+.tid li.ud b{color:#fff}
+.tid span{font-size:16px;color:var(--svag)}.tid li.ud span{color:#f3e2ee}
+@media (max-width:900px){.tid{grid-template-columns:1fr 1fr}}
+.sm-graf{margin-top:38px;max-width:1150px}
+.sm-bar{display:flex;gap:3px;height:64px}
+.sm-seg{border-radius:6px}
+.sm-kal{background:#cfc2ca}.sm-and{background:var(--blomme)}
+.sm-lab{display:flex;gap:3px;margin-top:10px;font-size:18px;color:var(--svag)}
+.sm-lab div{min-width:150px}.sm-lab b{font-family:Gabarito;font-size:26px;color:var(--tekst);margin-right:4px}
+.sm-nul{display:flex;align-items:baseline;gap:14px;margin-top:34px;padding-top:24px;border-top:2px dashed var(--linje)}
+.sm-nul b{font-family:Gabarito;font-size:clamp(64px,7vw,96px);line-height:1;color:var(--orange-tekst)}
+.sm-nul span{font-size:clamp(22px,2vw,28px);font-weight:600;color:var(--blomme)}
+.sm-ny{margin-top:28px;font-size:20px;color:var(--svag);max-width:60ch}
+.bk{display:flex;gap:70px;align-items:flex-end;margin-top:48px}.bk .bk-t{margin:12px 0 0}
+.bk-t,.fe-t{margin:0 0 10px;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--svag)}
+.bk-r{display:flex;gap:10px;align-items:flex-end;border-bottom:2px solid var(--linje)}
+.bk-k{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:74px}
+.bk-s{width:100%;background:var(--blomme);border-radius:6px 6px 0 0;position:relative}
+.bk-s span{position:absolute;top:-30px;left:0;right:0;text-align:center;font-family:Gabarito;font-size:22px;color:var(--tekst)}
+.bk-foer{background:#cfc2ca;width:120px}.bk-del:first-child .bk-k{width:120px}
+.bk-k small{margin-top:8px;font-size:13.5px;color:var(--svag);text-align:center;line-height:1.2;height:34px}
+.bk-del:first-child small{position:relative}
+.fe{margin-top:34px;max-width:1150px;display:grid;gap:34px}
+.fe-bar{display:flex;gap:3px;height:58px}
+.fe-seg{border-radius:6px}
+.fe-kal{background:#cfc2ca}.fe-and{background:#b0679e}.fe-proj{background:#d9720c}.fe-fast{background:var(--blomme)}
+.fe-lab{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:10px;font-size:18px;color:var(--svag)}
+.fe-lab i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+.fe-lab b{font-family:Gabarito;font-size:24px;color:var(--tekst);margin-right:4px}
+.fe-0 b{color:var(--orange-tekst)}
+.bk2{margin-top:40px;max-width:1000px}
+.bk2-r{display:flex;align-items:center;gap:16px;margin-top:16px}.bk2-n{width:110px;flex:none}
+.bk2-n{font-size:18px;font-weight:600;color:var(--svag)}
+.bk2-bar{height:54px;border-radius:6px;background:var(--blomme);flex:none}.bk2-foer{background:#cfc2ca}
+.bk2-r b{font-family:Gabarito;font-size:30px;color:var(--tekst);white-space:nowrap}
+.bk2-trin{display:flex;align-items:center;gap:6px;margin:34px 0 0 126px;flex-wrap:wrap}
+.bk2-trin span{width:46px;height:8px;border-radius:99px;background:var(--linje)}
+.bk2-trin span.f{background:var(--blomme)}.bk2-trin span.nu{background:#d9720c}
+.bk2-trin small{flex-basis:100%;margin-top:10px;font-size:17px;color:var(--svag)}
+.med{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;max-width:1200px}
+.med div{background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 2px 14px rgba(94,27,80,.07);border-top:4px solid var(--blomme)}
+.med b{display:block;font-family:Gabarito;font-size:22px;color:var(--blomme);margin-bottom:6px}
+.med span{font-size:17px;color:var(--svag);line-height:1.45}
+.pris-tal{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-top:28px}
+.pris-tal b{font-family:Gabarito;font-size:clamp(54px,6.5vw,92px);color:var(--blomme);line-height:1}
+.pris-tal span{font-size:20px;color:var(--svag)}
+.mangler{outline:3px dashed var(--orange);outline-offset:6px;border-radius:6px}
+.pris-k{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:34px;max-width:1100px}
+.pris-k h3{font-size:20px;margin-bottom:10px}
+.pris-k ul{margin:0;padding-left:22px;font-size:19px;line-height:1.6;color:var(--tekst)}
+.pris-k .ikke li{color:var(--svag)}
+@media (max-width:900px){.pris-k{grid-template-columns:1fr}}
+.med.fire{grid-template-columns:repeat(2,1fr);max-width:1000px}
+@media (max-width:900px){.med{grid-template-columns:1fr 1fr}}
+.nav{position:fixed;right:3vw;bottom:3vh;display:flex;gap:8px;align-items:center;z-index:3;font-size:15px;color:var(--svag)}
+.nav button{font:inherit;border:1.5px solid var(--linje);background:#fff;border-radius:999px;width:44px;height:44px;cursor:pointer;color:var(--blomme);font-weight:700}
+body.moerk .nav{color:#fff}
+.nav #fuld{width:auto;padding:0 16px;font-weight:600}
+:fullscreen .nav button{opacity:0}:fullscreen .nav:hover button{opacity:1}
+@media print{.nav{display:none}}
+.note{position:fixed;left:8vw;bottom:3vh;font-size:14px;color:var(--svag);max-width:60vw}
+@media (max-width:900px){.tre,.fliser,.to{grid-template-columns:1fr 1fr}.slide{padding:12vh 6vw}}
+</style>
+</head>
+<body>
+
+<section class="slide titel stor">
+  <p class="oejen">Skitse · 11. december 2026</p>
+  <h1>En ny side til Save a Heart</h1>
+  <p class="lead">Bygget på dine egne tekster, billeder og 64 projekter.</p>
+  <p class="navne">Oscar og Anton</p>
+</section>
+
+<section class="slide">
+  <p class="oejen">Før vi viser noget</p>
+  <h2>Vi vil gerne høre dig først</h2>
+  <ul class="spm">
+    <li>Hvad skal en ny side gøre for dig?</li>
+    <li>Hvad bruger du mest tid på at svare på i dag?</li>
+    <li>Hvad kan du godt lide ved din side, og hvad kan du ikke lide?</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <p class="oejen">Det tror vi</p>
+  <h2>Siden skal gøre tre ting</h2>
+  <div class="tre">
+    <div><b>Flere booker</b><span>Unge på sabbatår og studerende i praktik finder et projekt og holder pladsen med depositum.</span></div>
+    <div><b>Færre af de samme spørgsmål</b><span>Pris, bolig, mad, krav og ankomstdag står øverst på hvert projekt.</span></div>
+    <div><b>Forældrene ser trygheden</b><span>Dansk kontaktperson, lokal støtte døgnet rundt og kick-off kursus, uden at lede.</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="oejen">Skitsen</p>
+  <h2>Se den selv</h2>
+  <div class="fliser">
+    <a href="forside.html"><img src="billeder-af-skitsen/praes-forside.jpg" alt=""><b>Forsiden</b><span>Én søgning: hvor og hvad</span></a>
+    <a href="projekt.html?id=boernehjem-i-kenya"><img src="billeder-af-skitsen/praes-projekt.jpg" alt=""><b>Et projekt</b><span>Alt vigtigt øverst, booking ved siden af</span></a>
+    <a href="tilmelding.html?p=boernehjem-i-kenya&amp;uger=4&amp;dato=2027-02-17"><img src="billeder-af-skitsen/praes-tilmelding.jpg" alt=""><b>Book din plads</b><span>Korte trin i stedet for 36 spørgsmål på én side</span></a>
+    <a href="praktik.html?fag=Sygeplejerske"><img src="billeder-af-skitsen/praes-praktik.jpg" alt=""><b>Praktik</b><span>Vælg din uddannelse, se stederne</span></a>
+  </div>
+</section>
+
+<section class="slide">
+  <!-- Før: 36 spørgsmål på én side (talt med script i gammel-side/booking/bestil-rejse-formular.html). Efter: felter pr. trin i skitse/tilmelding.html, talt med script 10/12. Rejse, dato og uger er udfyldt fra projektsiden. -->
+  <p class="oejen">Før og efter · booking</p>
+  <h2>Samme oplysninger, højst 6 spørgsmål ad gangen</h2>
+  <div class="bk2">
+    <p class="bk-t">Spørgsmål på skærmen ad gangen</p>
+    <div class="bk2-r"><span class="bk2-n">I dag</span><div class="bk2-bar bk2-foer" style="width:80%" title="36 spørgsmål på én side"></div><b>36</b></div>
+    <div class="bk2-r"><span class="bk2-n">Ny side</span><div class="bk2-bar" style="width:13.3%" title="Højst 6 spørgsmål pr. trin"></div><b>højst 6</b></div>
+    <div class="bk2-trin" aria-label="8 korte trin med en linje, der viser hvor langt man er"><span class="f"></span><span class="f"></span><span class="f"></span><span class="nu"></span><span></span><span></span><span></span><span></span><small>8 korte trin, og man kan se, hvor langt man er</small></div>
+  </div>
+  <p class="sm-ny">Rejse og dato er udfyldt på forhånd fra projektet.</p>
+</section>
+
+<section class="slide">
+  <!-- Før: saveaheart.dk/sitemap.xml 10/12-2026, 394 adresser: 324 /mcalendar, 70 andre, 0 projektsider (talt med script). Efter: 64 projektsider + 5 faste sider i skitsen (forside, projekter, find projekt, praktik, FAQ). -->
+  <p class="oejen">Før og efter · SEO er med</p>
+  <h2>Det, din side viser Google</h2>
+  <div class="fe">
+    <div class="fe-r"><p class="fe-t">I dag</p><div class="fe-bar" style="width:100%"><div class="fe-seg fe-kal" style="flex:324" title="324 kalendersider med 5-11 ord"></div><div class="fe-seg fe-and" style="flex:70" title="70 andre sider"></div></div>
+      <div class="fe-lab"><span><i class="fe-kal"></i><b>324</b> kalendersider med 5-11 ord</span><span><i class="fe-and"></i><b>70</b> andre sider</span><span class="fe-0"><b>0</b> projekter</span></div></div>
+    <div class="fe-r"><p class="fe-t">Ny side</p><div class="fe-bar" style="width:17.5%"><div class="fe-seg fe-proj" style="flex:64" title="64 projektsider"></div><div class="fe-seg fe-fast" style="flex:5" title="5 faste sider"></div></div>
+      <div class="fe-lab"><span><i class="fe-proj"></i><b>64</b> projekter</span><span><i class="fe-fast"></i><b>5</b> faste sider, fx praktik</span></div></div>
+  </div>
+  <p class="sm-ny">Færre sider, men de rigtige. Kalendersiderne sendes videre til projekterne, og rejseberetninger og om os kommer på, når de er flyttet.</p>
+</section>
+
+<section class="slide">
+  <p class="oejen">Google</p>
+  <h2>Så du ikke starter forfra i søgningerne</h2>
+  <div class="tre">
+    <div><b>64</b><span>projektsider beholder deres adresse</span></div>
+    <div><b>368</b><span>gamle adresser sendes videre til en ny side, sådan som Google anbefaler</span></div>
+    <div><b>302</b><span>sider mangler en ny side: rejseberetninger, formularer og om os</span></div>
+  </div>
+  <div><a class="kn" href="seo.html">Se alle adresser og det, folk søger på</a></div>
+</section>
+
+<section class="slide">
+  <!-- Kilde: Antons mail 10/12 kl. 19.03 ("Info om videodelen til Save A Heart"). Sætningerne er hans, forkortet. -->
+  <p class="oejen">Video · Anton, Map Media</p>
+  <h2>Se stedet, før man melder sig</h2>
+  <div class="med fire">
+    <div><b>Forsidevideo</b><span>Det første, man ser. Viser på få sekunder, hvad Save a Heart laver.</span></div>
+    <div><b>Profilfilm</b><span>Hvem Save a Heart er, og hvorfor man trygt kan rejse med dem.</span></div>
+    <div><b>Casevideoer</b><span>Tæt på en frivillig eller et projekt. Ligger på siden om netop det projekt.</span></div>
+    <div><b>SoMe-videoer</b><span>Korte og lodrette. Fanger folk på Instagram og Facebook og sender dem videre til siden.</span></div>
+  </div>
+  <p class="sm-ny">Det gør både den frivillige og forældrene mere trygge. Filmene kan også bruges i opslag, annoncer, nyhedsbreve og på dine Kick-Off-kurser.</p>
+</section>
+
+<section class="slide">
+  <!-- Kilde: Antons mail 10/12, pakke 3. Oscar 10/12: kun én videopakke i den samlede pris, den største. Optagelse marts-april: Oscar 10/12. Rejseudgifter oveni (Anton): står på slide "Det er med i prisen". -->
+  <p class="oejen">Video · en uge ude</p>
+  <h2>15 film og stillbilleder fra én tur</h2>
+  <div class="med">
+    <div><b>5 casevideoer</b><span>Fem projekter får hver sin film.</span></div>
+    <div><b>8 SoMe-videoer</b><span>Til Instagram, Facebook og annoncer.</span></div>
+    <div><b>Forsidevideo og profilfilm</b><span>Til forsiden og til at fortælle, hvem Save a Heart er.</span></div>
+    <div><b>Stillbilleder</b><span>Til hjemmesiden, sociale medier og annoncer.</span></div>
+    <div><b>Dine egne folk</b><span>Filmet dér, hvor det sker, med dine frivillige og projekter.</span></div>
+    <div><b>Én, der filmer og klipper</b><span>Så det hele hænger sammen.</span></div>
+  </div>
+  <p class="sm-ny">Du vælger destinationen. Antons forslag er Cape Town. Optages i marts og april.</p>
+</section>
+
+<section class="slide">
+  <!-- Oscar 10/12: "perfekt" til tjeklisten i tilbud-hjemmeside-udkast.md (support 12 mdr., drift år 1 med, derefter 1 år ad gangen). Ingen priser her. -->
+  <p class="oejen">Det er med i prisen</p>
+  <h2>Mere end en ny side</h2>
+  <div class="med">
+    <div><b>Flytning uden at miste noget</b><span>Din mail røres ikke. Alle 738 gamle adresser sendes videre, og Google får besked.</span></div>
+    <div><b>SEO</b><span>Alle 64 projekter og praktik på listen til Google, med de ord folk søger på.</span></div>
+    <div><b>12 måneder efter launch</b><span>Fejl rettes uden beregning. Drift, backup og opdateringer er med. Derefter betales driften for 1 år ad gangen.</span></div>
+    <div><b>Du ejer det hele</b><span>Domæne, kode, tekster, billeder og video. Du har adgang til alt.</span></div>
+    <div><b>Du kan selv rette</b><span>Projekter, priser og datoer. Jeg viser dig hvordan.</span></div>
+    <div><b>Lovkrav</b><span>Cookiebanner og persondatapolitik, og databehandleraftale, hvis du vælger bookingsystem.</span></div>
+  </div>
+  <p class="sm-ny">Video er med, rejseudgifterne betales for sig. Bookingsystemet kan vælges til.</p>
+</section>
+
+<section class="slide">
+  <!-- Oscar 10/12: "Ja, lav sliden" (det, vi tager ansvaret for, så Sanne er tryg). Svartid: står i aftalen (tilbud-hjemmeside-udkast.md). -->
+  <p class="oejen">Så du kan sove roligt</p>
+  <h2>Det tager jeg ansvaret for</h2>
+  <div class="med fire">
+    <div><b>Bookingerne stopper ikke</b><span>Den gamle side kører, til den nye er testet med rigtige tilmeldinger. Går noget galt ved skiftet, skifter jeg tilbage samme dag.</span></div>
+    <div><b>Intet går live uden dit ja</b><span>Siden lover kun det, du selv har skrevet om rejserne. Du godkender ordene.</span></div>
+    <div><b>Én fast kontakt</b><span>Jeg sidder på samme kontor som dig. Er jeg ude at spille, svarer jeg på mail og telefon. Svartiden står i aftalen.</span></div>
+    <div><b>Dine data</b><span>Mail og domæne bliver, hvor de er. Oplysninger fra bookingen behandles efter en databehandleraftale.</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="oejen">Tidslinje</p>
+  <h2>Klar i midten af april</h2>
+  <ol class="tid">
+    <li><small>December</small><b>Tilbud og ja</b><span>Vi sender tilbuddet efter mødet.</span></li>
+    <li class="hun"><small>Januar og februar</small><b>Dine svar</b><span>Spørgsmålene her, adgang til domæne og Google, og dit ja til ordene på siden. Jeg gennemgår din booking med dig på et videomøde.</span></li>
+    <li class="os"><small>Marts</small><b>Jeg bygger</b><span>Fokuseret arbejde på siden. Anton optager videoen i marts og april.</span></li>
+    <li class="hun"><small>1. til 14. april</small><b>Du tester</b><span>Du prøver siden og booker en rejse. Jeg retter.</span></li>
+    <li class="ud"><small>Torsdag 15. april</small><b>Siden går i luften</b><span>De gamle adresser sendes videre, og jeg følger Google de første uger. Videoen kommer på, når den er klippet.</span></li>
+  </ol>
+</section>
+
+<section class="slide">
+  <!-- Prisen: Oscar 10/12 "sig prisen på mødet", én samlet pakke. Oscar 10/12: "Ja, 175.000" (hjemmeside 100.000 + Antons pakke 3 75.000), ekskl. moms; med moms regnet med script.
+       Video = Antons pakke 3 (mail 10/12). Rejseudgifter oveni: Antons mail 10/12. Bookingsystem: tilvalg efter videomødet (tilbud-hjemmeside-udkast.md). Drift år 1 med, derefter 1 år ad gangen: Oscar 10/12. -->
+  <p class="oejen">Prisen</p>
+  <h2>Én pris for det hele</h2>
+  <div class="pris-tal"><b>175.000 kr.</b><span>ekskl. moms<br>218.750 kr. med moms</span></div>
+  <div class="pris-k">
+    <div>
+      <h3>Med i prisen</h3>
+      <ul>
+        <li>Ny hjemmeside og flytning fra den gamle</li>
+        <li>SEO, så projekterne kan findes</li>
+        <li>Video: 15 film og stillbilleder fra én uge ude</li>
+        <li>12 måneders support, drift og backup</li>
+      </ul>
+    </div>
+    <div class="ikke">
+      <h3>Betales for sig</h3>
+      <ul>
+        <li>Rejsen til videoen: fly, visum, overnatning, transport, forsikring og filmtilladelse</li>
+        <li>Bookingsystem: fast pris efter vores videomøde i januar</li>
+        <li>Drift efter det første år, 1 år ad gangen</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="oejen">Det skal jeg bruge fra dig</p>
+  <h2>Spørgsmål til dig</h2>
+  <div class="to">
+    <div><h3>Bookingen</h3><ul>
+      <li>Hvad skal dine partnere bruge for at godkende en tilmelding?</li>
+      <li>Bruger du køn til at fordele værelser?</li>
+      <li>Har du rejsende, der bor i udlandet (postnummer)?</li>
+      <li>Skal man kunne betale på siden, eller kun tilmelde sig?</li>
+    </ul></div>
+    <div><h3>Praktik og tekster</h3><ul>
+      <li>Kan man tage praktik på alle projekter eller kun på de 20?</li>
+      <li>4 praktiksteder nævner ingen uddannelse. Hvem kan komme?</li>
+      <li>Ordene i boksene "Det er med i prisen" er vores. Er de rigtige?</li>
+      <li>Hvad betaler du MCB om året for den nuværende side?</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="slide titel stor">
+  <p class="oejen">Næste skridt</p>
+  <h1>Hvad skal der til, før det giver mening for dig?</h1>
+  <p class="lead">Vi skriver det hele sammen og sender det til dig.</p>
+</section>
+
+<div class="nav"><span id="nr"></span><button id="tilbage" aria-label="Forrige slide">‹</button><button id="frem" aria-label="Næste slide">›</button><button id="fuld" title="Tast F">Fuld skærm</button></div>
+<img class="logo" id="logo" src="logo/save-a-heart_vandret_farve.svg" alt="Save a Heart">
+
+<script>
+const S = [...document.querySelectorAll('.slide')], logo = document.getElementById('logo');
+let i = Math.min(Math.max(parseInt(location.hash.slice(1)) - 1 || 0, 0), S.length - 1);
+function vis(){
+  S.forEach((s, k) => s.classList.toggle('nu', k === i));
+  document.getElementById('nr').textContent = (i + 1) + ' / ' + S.length;
+  logo.src = S[i].classList.contains('titel') ? 'logo/save-a-heart_vandret_hvid-orange.svg' : 'logo/save-a-heart_vandret_farve.svg';
+  document.body.classList.toggle('moerk', S[i].classList.contains('titel'));
+  history.replaceState(null, '', '#' + (i + 1));
+}
+const gaa = d => { i = Math.min(Math.max(i + d, 0), S.length - 1); vis(); };
+document.getElementById('frem').onclick = () => gaa(1);
+document.getElementById('tilbage').onclick = () => gaa(-1);
+const fuld = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+document.getElementById('fuld').onclick = fuld;
+addEventListener('keydown', e => { if (e.key === 'f' || e.key === 'F') fuld(); if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); gaa(1); } if (['ArrowLeft', 'PageUp'].includes(e.key)) gaa(-1); });
+vis();
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spørgsmål og svar | Save a Heart</title>
+<meta name="description" content="Svar på det, de fleste spørger om, før de rejser ud som frivillig: pris, bolig, lufthavn, sikkerhed, vaccinationer, fly og forsikring.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="logo/save-a-heart_favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css?v=25">
+</head>
+<body>
+<header class="top"><div class="hd">
+  <a class="logo" href="forside.html"><picture><source media="(max-width:820px)" srcset="logo/save-a-heart_vandret_farve.svg"><img src="logo/save-a-heart_vandret-med-undertekst_farve.svg" data-kilde="logo" alt="Save a Heart, by committing yours"></picture></a>
+  <nav class="hov" aria-label="Hovedmenu">
+    <a href="projekter.html">Projekter</a><a href="#">Lande</a><a href="praktik.html">Praktik</a><a href="forside.html#saadan">Sådan foregår det</a><a href="#">Om os</a>
+    <a class="kn" href="projekter.html">Find dit projekt</a>
+  </nav>
+  <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</div></header>
+
+<main>
+<section class="sek faq-top"><div class="w faq-w">
+  <h1>Spørgsmål og svar</h1>
+  <label class="faq-soeg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input type="search" id="faq-q" placeholder="Søg, fx vaccination" aria-label="Søg i spørgsmål og svar" autocomplete="off"></label>
+  <div class="faq-emner" id="faq-emner" role="tablist" aria-label="Emner"></div>
+
+  <div id="faq-top">
+    <h2 class="faq-h">Det spørger de fleste om</h2>
+    <div class="faq-liste" id="faq-mest"></div>
+  </div>
+  <div id="faq-alle"></div>
+  <p class="faq-tom" id="faq-tom" hidden>Ingen spørgsmål passer på din søgning. Prøv et andet ord, eller <a href="mailto:info@saveaheart.dk">skriv til os</a>.</p>
+
+  <div class="faq-kontakt">
+    <h2>Fandt du ikke svaret?</h2>
+    <div class="kort sanne"><img src="img/sanne-bisballe.jpg" alt="Sanne Bisballe"><div><h4>”Jeg har besøgt alle vores destinationer, og du kan derfor spørge mig til råds om alt!”</h4><cite>Sanne Bisballe · svar inden 24 timer på hverdage</cite><div class="kn-raekke"><a class="kn lys" href="tel:+4571995343">Ring 71 99 53 43</a><a class="kn lys" href="mailto:info@saveaheart.dk">Skriv til os</a></div></div></div>
+  </div>
+</div></section>
+<section class="klar"><div class="w">
+  <div class="klar-boks">
+    <div><h2>Klar til at komme afsted?</h2><p>Find dit projekt, og book din plads.</p></div>
+    <div class="klar-knapper"><a class="kn" href="projekter.html">Find dit projekt</a>
+      <a class="tvivl-lys" href="find-projekt.html">Stadig i tvivl? Svar på 4 spørgsmål <span aria-hidden="true">›</span></a></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="bund" style="margin-top:64px"><div class="w">
+  <div class="kol">
+    <div><img class="fodlogo" src="logo/save-a-heart_vandret-med-undertekst_hvid-orange.svg" data-kilde="logo" alt="Save a Heart, by committing yours"><p style="margin:0">Frivilligt arbejde og praktik i udlandet</p></div>
+    <div><h4>Kontakt</h4><a href="mailto:info@saveaheart.dk">info@saveaheart.dk</a><a href="#">Instagram</a></div>
+    <div><h4>Kick-off kursus</h4><span>Pilestræde 61, København</span><br><span>Eckersbergsgade 17, Aarhus</span></div>
+    <div><h4>Godt at vide</h4><a href="faq.html" aria-current="page">Ofte stillede spørgsmål</a><a href="#">Betingelser</a><a href="#">Persondatapolitik</a><a href="#">Om os</a></div>
+  </div>
+  <div class="ret">Skitse 10/12-2026. Ikke den rigtige side.</div>
+</div></footer>
+<script src="js/faq.js"></script><script src="js/side.js?v=20"></script>
+<script>
+{
+// Spørgsmål og svar: søgning + emner + fold ud. Teksten kommer ordret fra den gamle side (vaerktoej/lav_faq.py)
+const F = window.FAQ, $ = id => document.getElementById(id), esc = window.SAHU.esc;
+// De 6 øverst er et gæt, indtil Save a Heart siger, hvad folk spørger mest om
+const MEST = ['Hvad koster det at deltage?', 'Hvor mange timer skal jeg arbejde?', 'Hvad sker der, når jeg lander i lufthavnen?',
+  'Hvor skal jeg bo, og hvad får jeg at spise?', 'Hvad sker der, hvis jeg bliver syg eller kommer til skade?', 'Bør jeg vaccineres?'];
+let emne = 'Alle';
+const svarHtml = x => x.svar.map(a => a.startsWith('• ') ? `<ul>${a.split('\n').map(l => `<li>${esc(l.replace(/^•\s*/, ''))}</li>`).join('')}</ul>` : `<p>${esc(a)}</p>`).join('');
+const punkt = x => `<details class="faq-p"><summary>${esc(x.s)}</summary><div class="faq-svar">${svarHtml(x)}</div></details>`;
+$('faq-emner').innerHTML = ['Alle', ...F.emner].map(e => `<button type="button" role="tab" class="faq-emne" aria-selected="${e === emne}" data-e="${esc(e)}">${esc(e)}</button>`).join('');
+$('faq-mest').innerHTML = MEST.map(s => F.sp.find(x => x.s === s)).filter(Boolean).map(punkt).join('');
+function tegn(){
+  const q = $('faq-q').value.trim().toLowerCase();
+  const passer = x => (emne === 'Alle' || x.emne === emne) && (!q || (x.s + ' ' + x.svar.join(' ')).toLowerCase().includes(q));
+  $('faq-top').hidden = !!q || emne !== 'Alle';
+  const grupper = F.emner.map(e => [e, F.sp.filter(x => x.emne === e && passer(x))]).filter(([, l]) => l.length);
+  $('faq-alle').innerHTML = grupper.map(([e, l]) => `<h2 class="faq-h">${esc(e)} <span>${l.length}</span></h2><div class="faq-liste">${l.map(punkt).join('')}</div>`).join('');
+  $('faq-tom').hidden = grupper.length > 0;
+  if (q) $('faq-alle').querySelectorAll('details').forEach((d, i) => { if (i < 3) d.open = true; }); // ved søgning: de første svar står åbne
+}
+$('faq-emner').onclick = e => { const b = e.target.closest('.faq-emne'); if (!b) return; emne = b.dataset.e;
+  $('faq-emner').querySelectorAll('.faq-emne').forEach(x => x.setAttribute('aria-selected', x === b)); glat(tegn); };
+$('faq-q').oninput = tegn;
+tegn();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Børnehjem i Kenya | Save a Heart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="logo/save-a-heart_favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css?v=25">
+<style>
+.galleri{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.galleri img{flex:none;width:300px;height:220px;object-fit:cover;border-radius:12px;scroll-snap-align:start}
+@media (max-width:820px){.p-krop .boks{order:-1;position:static;margin-bottom:8px}.galleri img{width:240px;height:180px}}
+/* Én byggeklods for hele siden (Oscar 10/12: "ligner 3 forskellige designere"): samme hvide kort, samme ikon, samme overskrift, samme afstand */
+.p-krop .sek{padding:0;margin:64px 0 0}.sek>h2{margin:0 0 12px}.sek>.ind{color:var(--svag);margin:0 0 18px;font-size:16px}
+#p-tekst>.sek:first-child{margin-top:0}
+.tekst .kort ul.raekker{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.kort ul.raekker li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--linje);padding:9px 0;margin:0;font-size:15px}
+.kort ul.raekker li b{font-weight:600}
+.skift{display:grid;margin:0}.skift figure{grid-area:1/1;margin:0;opacity:0;transition:opacity .45s ease;align-self:center}.skift figure.vis{opacity:1}.skift p{font-size:16px;color:var(--tekst);margin:0}
+@media (prefers-reduced-motion:reduce){.skift figure{transition:none}}
+.kort .note{font-size:13px}
+/* Med i prisen og "betaler du selv" i samme kort som resten */
+.mp-boks:first-child{background:#fff;color:var(--tekst)}.mp-boks:first-child>p{color:var(--svag)}
+.mp-boks:first-child .mp-ikon{background:var(--fersken)}.mp-boks:first-child .mp-ikon svg{stroke:var(--orange-tekst)}
+.mp-boks:first-child li{border-color:var(--linje)}
+.mp-ikke{margin-top:12px;background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--skygge)}
+.tekst .mp-ikke ul{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.mp-ikke li{background:none;border-radius:0;padding:9px 0;border-top:1px solid var(--linje);font-size:15px}
+.mp-ikke .ind{font-size:14.5px;color:var(--svag);margin:0 0 6px}.mp-ikke .navn{display:block;font-weight:600;color:var(--tekst)}.mp-ikke .mp-hj{font-size:14px;line-height:1.45;color:var(--svag);margin:3px 0 0}
+.tekst .mp-ikke ul{display:block}.tekst .mp-ikke li{display:grid;grid-template-columns:190px 1fr;gap:4px 20px;align-items:baseline;padding:13px 0}.mp-ikke .mp-hj{margin:0!important}
+@media (max-width:700px){.tekst .mp-ikke li{grid-template-columns:1fr}}
+.mp-fase{font-family:Gabarito,sans-serif;font-size:20px;letter-spacing:0;text-transform:none;color:var(--tekst);font-weight:700;margin:0 0 6px}
+.uger button{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+.uger button small{font-size:11.5px;font-weight:500;opacity:.7}
+.baand-tekst{font-size:13px;color:var(--svag);margin:-30px 0 36px}
+@media (max-width:820px){.kort-g,.kort-g.kol2{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 14px;scrollbar-width:none}
+  .kort-g>.kort{flex:none;width:80%;scroll-snap-align:center;align-self:flex-start}.tryg .kort-g{display:grid;grid-template-columns:1fr;overflow:visible}.tryg .kort-g>.kort,.tryg .kort-g>.kort.bred{width:auto}.kort-g>.kort.bred{width:80%}
+  .tekst .kort ul.raekker,.tekst .mp-ikke ul{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="hd">
+  <a class="logo" href="forside.html"><picture><source media="(max-width:820px)" srcset="logo/save-a-heart_vandret_farve.svg"><img src="logo/save-a-heart_vandret-med-undertekst_farve.svg" data-kilde="logo" alt="Save a Heart, by committing yours"></picture></a>
+  <nav class="hov" aria-label="Hovedmenu">
+    <a href="projekter.html">Projekter</a><a href="#">Lande</a><a href="praktik.html">Praktik</a><a href="forside.html#saadan">Sådan foregår det</a><a href="#">Om os</a>
+    <a class="kn" href="projekter.html">Find dit projekt</a>
+  </nav>
+  <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</div></header>
+
+<main class="w">
+  <ol class="forloeb forloeb-side" aria-label="Sådan booker du"><li class="gjort"><a href="projekter.html" onclick="if(document.referrer.includes('projekter.html')){history.back();return false}"><b>1</b> Find projekt</a></li><li class="nu"><b>2</b> Vælg dato og uger</li><li><b>3</b> Book din plads</li></ol>
+  <div class="sti" id="p-sti"><a href="forside.html">Forside</a> / <a href="projekter.html?land=Kenya">Kenya</a> / Børnehjem i Kenya</div>
+  <section class="p-hero">
+    <div>
+      <h1 id="p-h1">Børnehjem i Kenya</h1>
+      <p class="lead" id="p-lead">Et meningsfuldt ophold venter i Kenya, hvor du på et børnehjem i Ngong får mulighed for at opleve en ny kultur og være med til at skabe trygge rammer for børn gennem omsorg, nærvær og støtte.</p>
+      <div class="fakta" id="p-fakta">
+        <a href="#om"><b>Ngong, Kenya</b><span>Ca. 20 km fra Nairobi</span></a>
+        <a href="#book"><b>2-8 uger</b><span>Ankomst hver onsdag</span></a>
+        <a href="#pris"><b>Fra 7.700 kr.</b><span>For 2 uger med bolig og mad</span></a>
+        <a href="#bolig"><b>Bor hos Rachel og Steven</b><span>På samme grund som børnehjemmet</span></a>
+        <a href="#bolig"><b>3 måltider om dagen</b><span>Morgen-, middags- og aftensmad</span></a>
+        <a href="#krav"><b>Krav: mindst 18 år</b><span>Godt helbred og rejseforsikring</span></a>
+      </div>
+    </div>
+    <div class="bill"><img id="p-bill" src="img/f60b34_Sk__rmbillede_2024_09_24_kl._11.28.22.png" data-projekt="Børnehjem i Kenya" alt="Frivillig med børn på børnehjemmet i Kenya"></div>
+  </section>
+  <div class="billedbaand" id="p-baand"></div>
+
+  <div class="p-krop">
+    <div class="tekst" id="p-tekst">
+      <h2 style="margin-top:0" id="om">Om børnehjemmet</h2>
+      <p>Børnehjemmet blev grundlagt af Rachel Gichia, mor til tre og selv opvokset med en enlig mor i Nairobis slum. Hun oplevede tidligt, hvordan mange børn blev efterladt, fordi deres forældre døde af HIV/AIDS, levede i ekstrem fattigdom eller ikke kunne tage sig af dem.</p>
+      <p>I dag er omkring 180 børn i alderen 2–17 år tilknyttet stedet. Børnehjemmet sørger for mad, tøj, husly og uddannelse – alt det, børnene har brug for i hverdagen.</p>
+      <p>Børnehjemmet drives udelukkende af donationer og sponsorater. Når du rejser ud som frivillig, går en del af din betaling direkte til børnenes uddannelse, sundhed og daglige behov.</p>
+
+      <h2>Arbejdsopgaver</h2>
+      <p>Du vil indgå i dagligdagen med praktiske opgaver som rengøring, madlavning, oprydning, tøjvask og småreparationer – alle de elementer, der får et hjem med over 150 børn til at fungere. Når børnene er hjemme, handler meget af din tid om nærvær og omsorg.</p>
+      <p>I dagtimerne går størstedelen af børnene i skole, kun 100 meter nede ad vejen. Når børnene vender hjem om eftermiddagen, begynder deres daglige rutiner, hvor de blandt andet kan have brug for hjælp til lektier.</p>
+
+      <h2 id="bolig">Bolig og hverdag</h2>
+      <div class="bill" style="border-radius:var(--r);overflow:hidden;margin-bottom:16px"><img src="img/366bd7_image00004.jpg" data-projekt="Børnehjem i Kenya" alt="Frivillig med et barn på børnehjemmet i Kenya"></div>
+      <p>Indkvarteringen ligger på samme grund som børnehjemmet og er placeret i en separat tilbygning til familiens hus. Her finder du tre værelser, hver med eget badeværelse. Der er plads til 4–6 personer pr. værelse. Værelserne er små, men hyggelige, og der er trådløst internet på hele ejendommen.</p>
+
+      <h2 id="pris">Pris</h2>
+      <table class="pristabel" id="pristabel"></table>
+      <div id="medpris"></div>
+
+      <h2>Godt at vide</h2>
+      <details id="krav"><summary>Krav til dig</summary><div><ul><li>Du skal være minimum 18 år, når du starter arbejdet.</li><li>Du skal have et godt helbred.</li><li>Inden du rejser, skal du kunne fremvise dokumentation for en gyldig rejseforsikring.</li></ul></div></details>
+      <details><summary>Fly og forsikring</summary><div><p>Flybilletter er ikke en del af prisen, men vi laver gerne et uforpligtende tilbud, når du er tilmeldt. Køber du flyet hos os, er du dækket af pakkerejseloven og Rejsegarantifonden, og afhentningen i lufthavnen er gratis. Booker du selv, koster afhentningen 300 kr.</p><p>Book ikke dit fly, før du er tilmeldt og godkendt.</p></div></details>
+      <details><summary>Skoleferier</summary><div><p>Skoleferierne ligger typisk i anden halvdel af april, anden halvdel af august, samt i november og december. I de perioder er stemningen roligere, fordi over halvdelen af børnene rejser hjem til familie.</p></div></details>
+      <details><summary>Kick-off kursus før afrejse</summary><div><p>Et kursus i rejsesikkerhed i København eller Aarhus: sundhed, krisesituationer, psykisk robusthed og kulturforskelle. Det er ikke obligatorisk, men et rigtig godt tilbud.</p></div></details>
+      <details><summary>Rejser du med en ven?</summary><div><p>I tilmelder jer hver for sig og skriver hinandens navne. Så sørger vi for, at I bor og arbejder samme sted.</p></div></details>
+
+      <h2>Fra frivillige i Kenya</h2>
+      <div class="galleri">
+        <img src="img/1cecd9_2013_07_21_12.09.082.jpg" data-land="Kenya" alt="Fra en frivilligs rejse i Kenya" loading="lazy">
+        <img src="img/5f619a_Eunice_elev_fra_AIC.jpg" data-land="Kenya" alt="Fra en frivilligs rejse i Kenya" loading="lazy">
+        <img src="img/90c4dd_SAM_0557_2.jpg" data-land="Kenya" alt="Fra en frivilligs rejse i Kenya" loading="lazy">
+        <img src="img/b1f3b7_2013_07_05_10.08.30.jpg" data-land="Kenya" alt="Fra en frivilligs rejse i Kenya" loading="lazy">
+        <img src="img/f3418d_2013_07_14_06.35.53.jpg" data-land="Kenya" alt="Fra en frivilligs rejse i Kenya" loading="lazy">
+        <img src="img/c0490b_PICT0384.jpg" data-land="Kenya" alt="Fra en frivilligs rejse i Kenya" loading="lazy">
+      </div>
+      <p class="smaat">Billeder fra frivilliges rejsehistorier i Kenya.</p>
+    </div>
+
+    <aside class="boks" id="book">
+      <h3>Book din plads</h3>
+      <p class="fra">Depositum 1.500 kr. nu, resten 3 måneder før afrejse.</p>
+      <div class="felt"><span>Hvor mange uger?</span><div class="uger" id="uger"></div></div>
+      <div class="felt"><select id="dato" class="pynt" data-vis="kalender" data-label="Ankomst" aria-label="Ankomst"></select></div>
+      <p class="smaat" id="tidligst"></p>
+      <div class="sum"><span>Pris i alt</span><b id="pris-i-alt"></b></div>
+      <a class="kn bred" id="bookknap" href="tilmelding.html">Book din plads</a>
+      <p class="smaat">Svar inden 14 dage, oftest efter 3-5 dage. Afviser vi tilmeldingen, får du depositum tilbage.</p>
+    </aside>
+  </div>
+</main>
+
+<div class="mobilbar"><div><b id="mpris">Fra 7.700 kr.</b><span id="mtekst">2-8 uger · ankomst hver onsdag</span></div><a class="kn" href="#book">Vælg dato</a></div>
+
+<footer class="bund" style="margin-top:64px"><div class="w">
+  <div class="kol">
+    <div><img class="fodlogo" src="logo/save-a-heart_vandret-med-undertekst_hvid-orange.svg" data-kilde="logo" alt="Save a Heart, by committing yours"><p style="margin:0">Frivilligt arbejde og praktik i udlandet</p></div>
+    <div><h4>Kontakt</h4><a href="mailto:info@saveaheart.dk">info@saveaheart.dk</a><a href="#">Instagram</a></div>
+    <div><h4>Kick-off kursus</h4><span>Pilestræde 61, København</span><br><span>Eckersbergsgade 17, Aarhus</span></div>
+    <div><h4>Godt at vide</h4><a href="faq.html">Ofte stillede spørgsmål</a><a href="#">Betingelser</a><a href="#">Persondatapolitik</a><a href="#">Om os</a></div>
+  </div>
+  <div class="ret">Skitse 10/12-2026. Ikke den rigtige side.</div>
+</div></footer>
+<script src="js/data.js"></script><script src="js/projekttekst.js"></script><script src="js/projektbilleder.js"></script><script src="js/praktik.js?v=3"></script><script src="js/side.js?v=20"></script>
+<script>
+// Afhentning i lufthavnen (Oscar 10/12: "det kommer an på om man booker fly hos dem", står også på hendes side fly-og-forsikring):
+const FLY = ['Hvis du booker dine flybilletter igennem os, så sørger vi automatisk for, at du bliver afhentet i lufthavnen ved ankomst.', 'Hvis du ikke har booket flybilletter igennem os, så koster en afhentning i lufthavnen 300 kr. pr. person.'];
+{
+const {kr, dato, projekt, iDag, esc} = window.SAHU;
+// Skabelon: ?id=<projekt> fylder siden med projektets data og Save a Hearts egne tekster (js/projekttekst.js).
+// Børnehjem i Kenya er det håndlavede eksempel og vises, som det står i HTML'en.
+const p = projekt(new URLSearchParams(location.search).get('id') || '') || projekt('boernehjem-i-kenya');
+fyldBaand(p);
+visPraktik(p);
+if (p.id !== 'boernehjem-i-kenya') bygSide(p, (window.SAHT || {})[p.id]);
+const ugerValgt = +new URLSearchParams(location.search).get('uger'); // fra find-projekt: den længde, man har valgt
+// Uden valg starter den på den korteste længde, så prisen passer med "Fra ... kr. for 2 uger" øverst (Oscar 10/12)
+let uger = p.priser.some(x => x.uger === ugerValgt) ? ugerValgt : (p.priser[0] || {}).uger;
+fyldMedPris(p);
+visDerude(p); visForloeb(p); visTryg(); skiftUdtalelser(); fyldBaandTekst(p);
+rulGalleri();
+// Galleriet kører langsomt i ring og stopper, når musen er over (eller fingeren på). Slået fra ved "reducer bevægelse".
+function rulGalleri(){
+  const g = document.querySelector('.galleri'); if (!g || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const bill = [...g.querySelectorAll('img')]; if (bill.length < 3) return;
+  bill.forEach(i => i.removeAttribute('loading'));
+  const spor = document.createElement('div'); spor.className = 'spor';
+  bill.forEach(i => spor.append(i)); bill.forEach(i => { const k = i.cloneNode(); k.alt = ''; k.setAttribute('aria-hidden', 'true'); spor.append(k); });
+  g.append(spor); g.classList.add('ruller');
+  g.style.setProperty('--tid', Math.round(bill.length * 312 / 30) + 's'); // ca. 30 px i sekundet
+}
+// Billeder: kun projektets egne og landets fra frivilliges rejsehistorier (billedreglen), uden dem siden allerede viser
+function billederTil(p){
+  if (!billederTil.c) { const vist = new Set([...document.querySelectorAll('main img')].map(i => i.getAttribute('src').replace('img/', '')));
+    const B = (window.SAHB || {})[p.id] || {egne: [], land: []}; billederTil.c = [...B.egne, ...B.land].filter(f => !vist.has(f) && f !== p.billede); }
+  return billederTil.c;
+}
+function fyldBaand(p){
+  const el = document.getElementById('p-baand'), fs = billederTil(p).splice(0, 5);
+  if (fs.length < 3) { el.remove(); billederTil(p).unshift(...fs); return; }
+  el.innerHTML = fs.map(f => `<img src="img/${esc(f)}" data-land="${esc(p.land)}" alt="Fra en frivilligs rejse i ${esc(p.land)}">`).join('');
+  el.dataset.antal = fs.length;
+}
+// "Med i prisen": tre kategoribokse (Sikkerhed, Bolig og mad, Hjælp før og efter), hver med ikon og korte punkter. "Ikke med" som mærker for sig.
+// Mad pr. bolig ud fra hendes egne sætninger (overskriften "Måltider" eller en sætning med "inkluderet")
+function madI(id){
+  const T = (window.SAHT || {})[id] || {afsnit: []}, ud = [];
+  const kort = (t, naeste) => {
+    if (/ikke inkluderet/i.test(t)) return '';
+    if (/mandag til fredag/i.test(t) && /weekend/i.test(t)) return '3 måltider på hverdage, morgenmad i weekenden';
+    if (/^mandag til fredag: morgen- og middagsmad/i.test(t)) return 'morgen- og middagsmad på hverdage' + (/^lørdag til søndag: morgenmad/i.test(naeste || '') ? ', morgenmad i weekenden' : '');
+    if (/^morgenmad er inkluderet fra mandag til fredag/i.test(t)) return 'morgenmad på hverdage';
+    if (/som udgangspunkt/i.test(t) && /(middags|frokost)/i.test(t)) return '3 måltider om dagen, kan fravælges';
+    if (/morgen.{0,12}(middag|frokost).{0,6}og aftensmad/i.test(t)) return '3 måltider om dagen';
+    if (/morgen-?,? og aftensmad/i.test(t)) return 'morgen- og aftensmad';
+    return t.replace(/\.$/, '');
+  };
+  for (const a of T.afsnit) {
+    const b = a.blokke || []; let bolig = '';
+    for (let i = 0; i < b.length; i++) {
+      if (b[i].h && !/^måltid/i.test(b[i].h)) bolig = b[i].h;
+      if (b[i].h && /^måltid/i.test(b[i].h) && b[i + 1] && b[i + 1].p) ud.push({bolig, kort: kort(b[i + 1].p, b[i + 2] && b[i + 2].p), kilde: b[i + 1].p + (/^mandag til fredag/i.test(b[i + 1].p) && b[i + 2] && /^lørdag/i.test(b[i + 2].p || '') ? ' ' + b[i + 2].p : '')});
+    }
+  }
+  if (!ud.length) for (const a of T.afsnit) for (const x of (a.blokke || [])) { // ingen overskrift: en sætning om mad, der er inkluderet
+    const m = x.p && /[^.]*(morgenmad|aftensmad)[^.]*inkluderet[^.]*\./i.exec(x.p); if (m) { ud.push({bolig: '', kort: kort(m[0].trim()), kilde: m[0].trim()}); break; }
+  }
+  // én overskrift pr. bolig er nok, og boliger uden navn tæller kun, hvis der ikke er andre
+  const navngivne = ud.filter(y => y.bolig); const l = navngivne.length > 1 ? navngivne : ud;
+  return l.length > 1 && l.every(y => y.kort === l[0].kort) ? [l[0]] : l;
+}
+// "Det betaler du selv": hvordan de hjælper med hver ting (Oscar 10/12: "det skal føles let"). Kun hendes egne sætninger; forbehold bliver stående.
+function hjaelpTil(t, p){
+  const H = [
+    [/fly/i, 'Vi laver gerne et uforpligtende tilbud. Så bliver du hentet gratis og er dækket af Rejsegarantifonden.',
+      'Når du bliver godkendt, fremsender vi et uforpligtende tilbud direkte til dig. | Din afhentning er gratis. | Vi anbefaler, at du booker dine flybilletter igennem os, da din rejse bliver omfattet af pakkerejselovens regler om refundering og vores medlemsskab i Rejsegarantifonden i tilfælde af konkurs.'],
+    [/forsikring/i, 'En rejseforsikring er et krav. Vi laver gerne et tilbud gennem Europæiske.',
+      'Det er et krav, at du har en gyldig rejseforsikring, når du rejser med Save A Heart – By Committing Yours. | Save A Heart - By Committing Yours samarbejder med Europæiske, og derfor kan vi nemt lave et tilbud på dine forsikringer.'],
+    [/visum/i, 'Information følger med din godkendelse. Det er dit ansvar at have det på plads.',
+      'Den vil indeholde praktisk information om kontaktpersoner, visum, vaccinationer, rabatkoder mv. | husk, at det er dit eget ansvar at have visum, vaccinationer og andet praktisk på plads forinden afrejse.'],
+    [/vaccin/i, 'Få råd hos egen læge eller De Danske Lægers Vaccinations Service. Hos dem får du 15 % rabat.',
+      'spørge egen læge til råds | kontakte De Danske Lægers Vaccinations Service | Vi samarbejder med De Danske Lægers Vaccinations Service, og du modtager derfor 15% rabat på dine vaccinationer hos dem.'],
+  ];
+  const h = H.find(([re]) => re.test(t)); if (h) return [h[1], h[2]];
+  if (/transport/i.test(t)) { // projektets egen tekst om transport til arbejdet, kort: fulgt første dag + pris pr. dag
+    const T = (window.SAHT || {})[p.id] || {afsnit: []}, ss = [];
+    for (const a of T.afsnit) { let i = false; for (const x of (a.blokke || [])) { if (x.h) i = /transport/i.test(x.h); else if (i && x.p) ss.push(x.p); } }
+    const alt = ss.join(' '), ud = [], k = [];
+    const f = alt.match(/[^.]*fulgt til din arbejdsplads den første dag[^.]*\./); if (f) { ud.push('Du bliver fulgt til arbejdet den første dag.'); k.push(f[0].trim()); }
+    const kr = alt.match(/[^.]*?(\d+\s*[-–]\s*\d+|\d+) kroner/); if (kr) { ud.push(`Ca. ${kr[1].replace(/\s/g, '').replace(/[-–]/, '\u2011')}\u00a0kr. om dagen.`); k.push(kr[0].trim()); }
+    if (ud.length) return [ud.join(' '), k.join(' | ')];
+  }
+  if (/transport/i.test(t)) return ['Spørg os, så hjælper vi dig med transporten.', 'Husk at du altid er velkommen til at stille spørgsmål under vejs.'];
+  return null;
+}
+function hos(b){ return /familie/i.test(b) ? 'hos værtsfamilien' : /hus$/i.test(b) ? 'i ' + b.toLowerCase() + 'et' : 'i ' + b; }
+// Praktik: kun når hendes tekst siger det (js/praktik.js har sætningen med)
+function visPraktik(p){
+  const x = window.SAHP && window.SAHP.projekter[p.id], f = document.getElementById('p-fakta'); if (!x || !f) return;
+  const t = window.SAHP.hvem(x);
+  f.insertAdjacentHTML('afterend', `<a class="p-praktik" href="praktik.html" data-kilde="${esc(x.kilde.join(' | '))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4M21.5 9.5v5"/></svg><span><b>Kan bruges som praktik</b> ${t ? 'for ' + esc(t) : 'spørg os, om det passer til din uddannelse'}</span><span class="pil">Se alle praktiksteder</span></a>`);
+}
+function fyldMedPris(p){
+  const el = document.getElementById('medpris'), a = (((window.SAHT || {})[p.id] || {}).afsnit || []).find(a => a.pris);
+  if (!el || !a || !a.pris.med.length) { if (el) el.remove(); return; }
+  const I = { // enkle streg-ikoner, 24x24
+    kursus: '<path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.2V16c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5v-4.8"/>',
+    fly: '<path d="M10.5 13.5L4 11l1.5-1.5 6.5.5 4.5-4.5a1.8 1.8 0 012.5 2.5L14.5 12.5l.5 6.5L13.5 20.5 11 14"/>',
+    person: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',
+    velkomst: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+    bolig: '<path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/>',
+    mad: '<path d="M4 12h16a8 8 0 01-16 0z"/><path d="M9 4c0 1.5 1 1.5 1 3M13 4c0 1.5 1 1.5 1 3"/>',
+    hjaelp: '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+    telefon: '<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2 2C10.5 19 5 13.5 4.5 5.5a2 2 0 012-2z"/>',
+    bevis: '<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5"/>',
+    hjerte: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.4 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/>',
+    bil: '<path d="M5 16V11l2-5h10l2 5v5z"/><circle cx="8" cy="16.5" r="1.5"/><circle cx="16" cy="16.5" r="1.5"/>',
+  };
+  const REG = [ // [mønster, kategori, kort titel]
+    [/^støtte og vejledning/i, 0, 'Lokal hjælp døgnet rundt'], [/dansk kontaktperson/i, 0, 'Dansk kontaktperson'],
+    [/nødnummer/i, 0, 'Dansk nødnummer'], [/^kick-off/i, 0, 'Kick-off kursus i rejsesikkerhed'],
+    [/lufthavn/i, 1, 'Afhentning i lufthavnen'], [/^velkomst/i, 1, 'Velkomst og introduktion'],
+    [/^indkvartering/i, 1, 'Bolig'],
+    [/flybilletter/i, 2, 'Hjælp til fly og forsikring'], [/^et bevis/i, 2, 'Bevis til dit CV'], [/donation/i, 2, null],
+  ];
+  const KAT = [['Sikkerhed', 'Du er aldrig alene derude', 'hjaelp'], ['Bolig og mad', 'Du har et sted at lande', 'bolig'], ['Hjælp før og efter', 'Vi klarer det praktiske med dig', 'fly']];
+  const f = [[], [], []], selv = [];
+  f[1].push(`<li data-kilde="${esc(FLY.join(' | '))}">Afhentning i lufthavnen*</li>`); // alle sider, med stjerne
+  const li = (t, k) => `<li data-kilde="${esc(k)}">${esc(t)}</li>`;
+  for (const x of a.pris.med) {
+    if (/lufthavn/i.test(x)) continue; // står allerede øverst i Bolig og mad med stjerne
+    if (/^måltider/i.test(x)) { // "Måltider som beskrevet": slå op, hvad projektets egen tekst siger (Oscar 10/12: i Peru er mad ikke med i fælleshuset)
+      const m = madI(p.id);
+      if (!m.length) { f[1].push(li(x.replace(/\.$/, ''), x)); continue; }
+      const ens = m.every(y => y.kort === m[0].kort);
+      if (ens && m[0].kort) { f[1].push(li('Mad: ' + m[0].kort, m.map(y => y.kilde).join(' | '))); continue; }
+      for (const y of m) {
+        if (y.kort) f[1].push(li((y.bolig ? 'Mad ' + hos(y.bolig) : 'Mad') + ': ' + y.kort, y.kilde));
+        else selv.push({t: y.bolig ? 'Mad ' + hos(y.bolig) : 'Mad', k: y.kilde});
+      }
+      continue;
+    }
+    const r = REG.find(([re]) => re.test(x)) || [null, 2, null];
+    f[r[1]].push(li(r[2] || x.replace(/\.$/, ''), x)); // donation og ukendte: hendes egen tekst
+  }
+  // Ikke med: hendes linje delt ved komma og "og", når den ikke har parenteser
+  const ikke = a.pris.ikke.join(' ').trim(), dele = (/\(/.test(ikke) ? [ikke] : ikke.replace(/\.$/, '').split(/,\s*|\s+og\s+/).filter(Boolean)).map(t => ({t, k: ikke})).concat(selv);
+  el.className = 'medpris';
+  el.innerHTML = `<h3>Det er med i prisen</h3><div class="mp-kat">` +
+    f.map((li, k) => li.length ? `<div class="mp-boks"><span class="mp-ikon"><svg viewBox="0 0 24 24" aria-hidden="true">${I[KAT[k][2]]}</svg></span>` +
+      `<h4>${KAT[k][0]}</h4><p>${KAT[k][1]}</p><ul>${li.join('')}</ul></div>` : '').join('') + `</div>` +
+    (ikke ? `<div class="mp-ikke"><p class="mp-fase">Det betaler du selv</p><p class="ind" data-kilde="Husk at du altid er velkommen til at stille spørgsmål under vejs. | Det er derfor vi er her!">Du er altid velkommen til at spørge undervejs. Det er derfor, vi er her.</p><ul>${dele.map(d => { const h = hjaelpTil(d.t, p);
+      return `<li data-kilde="${esc(d.k)}"><span class="navn">${esc(d.t.charAt(0).toUpperCase() + d.t.slice(1))}</span>${h ? `<p class="mp-hj" data-kilde="${esc(h[1])}">${esc(h[0])}</p>` : ''}</li>`; }).join('')}</ul></div>` : '') +
+    `<p class="mp-note" data-kilde="${esc(FLY.join(' | '))}">* Gratis, når du booker fly gennem os. Ellers koster afhentningen 300 kr. pr. person.</p>`;
+}
+// "Det gør du derude": op til 3 bokse, som Sanne udfylder i redigeringen (stort ord/tal + kort tekst). Tomt felt: vises ikke.
+function visDerude(p){
+  const d = (p.derude || []).filter(x => x && x.tekst); if (!d.length) return;
+  document.getElementById('p-tekst').insertAdjacentHTML('afterbegin', `<section class="sek derude"><h2>Det gør du derude</h2><div class="kort-g">` +
+    d.slice(0, 3).map(x => `<div class="kort dr"${x.kilde ? ` data-kilde="${esc(x.kilde)}"` : ''}>${x.stort ? `<h4>${esc(x.stort)}</h4>` : ''}<p>${esc(x.tekst)}</p></div>`).join('') + `</div></section>`);
+}
+// Sådan foregår din rejse: samme trin for alle projekter, fra Sannes egne sider (planlægning, om os). Sidste trin: projektets eget felt "Når du lander".
+function FIk(){ return {
+  tilmeld: '<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4M10 13l2 2 4-4"/>',
+  svar: '<path d="M4 6.5h16v11H4z"/><path d="M4 7l8 6 8-6"/>',
+  kursus: '<path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.2V16c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5v-4.8"/>',
+  betal: '<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M3.5 10h17M7 14.5h4"/>',
+  fly: '<path d="M10.5 13.5L4 11l1.5-1.5 6.5.5 4.5-4.5a1.8 1.8 0 012.5 2.5L14.5 12.5l.5 6.5L13.5 20.5 11 14"/>',
+  hjerte: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.4 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/>',
+};}
+function visForloeb(p){
+  const pr = document.getElementById('pris'); if (!pr) return;
+  const dage = [...new Set(p.datoer.map(d => new Date(d + 'T12:00:00').getDay()))];
+  const ugedag = dage.length === 1 ? ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'][dage[0]] : '';
+  const a = p.ankomst && p.ankomst.tekst ? p.ankomst : null;
+  // Velkomst kun, når projektets egen "med i prisen" siger det
+  const velk = ((((window.SAHT || {})[p.id] || {}).afsnit || []).find(x => x.pris) || {pris: {med: []}}).pris.med.find(x => /^velkomst/i.test(x)) || '';
+  const T = [
+    ['tilmeld', 'Nu', 'Tilmeld dig', 'Depositum 1.500 kr. betales ved tilmelding.', 'Dit depositum (1500 kr.) betales online ved tilmelding.'],
+    ['svar', 'Oftest 3-5 dage', 'Du får svar', 'Senest efter 14 dage. Med svaret får du kontaktpersoner, visum og vaccinationer.', 'Vi forbeholder os 14 dage til godkendelse, men ofte går der kun 3-5 dage. | Den vil indeholde praktisk information om kontaktpersoner, visum, vaccinationer, rabatkoder mv.'],
+    ['kursus', 'Før afrejse', 'Kick-off kursus', 'Du bliver inviteret til et kursus i rejsesikkerhed i Aarhus eller København.', 'Inden afrejse inviterer vi alle vores deltagere til et Kick-Off-kursus i Aarhus eller København.'],
+    ['betal', '3 måneder før', 'Resten betales', 'Tilmelder du dig under 3 måneder før, betaler du inden for 7 dage. Under 1 måned før: inden for 3 dage.', 'Dit ophold skal betales 3 måneder inden ankomst. | Hvis du tilmelder dig under 3 måneder inden afrejse, vil du blive bedt om at betale inden for 7 dage. | Hvis du fremsender din tilmelding under 1 måned før ankomst til destinationen, vil du blive bedt om at indbetale beløbet for dit ophold inden for 3 dage.'],
+    ['fly', '4 uger før', 'Fly og forsikring', 'Send os dine fly- og forsikringsdetaljer. Vi giver gerne et uforpligtende tilbud.', 'Senest 4 uger forinden afrejse skal vi bruge dine fly- og rejseforsikringsdetaljer. | Hvis du har bedt om et uforpligtende tilbud på dine flybilletter og forsikringer, vil du ligeledes modtage det fra os.'],
+    ['hjerte', ugedag ? 'Ankomst ' + ugedag : 'Ankomst', 'Du lander*', a ? a.tekst : velk ? 'Du bliver hentet i lufthavnen og får velkomst og introduktion.' : 'Du bliver hentet i lufthavnen. Alt det praktiske står i din godkendelse.', a ? (a.kilde || '') : velk ? velk : 'Den vil indeholde praktisk information om kontaktpersoner, visum, vaccinationer, rabatkoder mv.'],
+  ];
+  (pr.closest('.sek') || pr).insertAdjacentHTML('beforebegin', `<section class="sek forl"><h2>Sådan foregår din rejse</h2><p class="ind">Fra du tilmelder dig, til du står derude.</p><ol class="kort-g" style="list-style:none;padding:0;margin:0">` + T.map(([ik, naar, t, s, k], i) =>
+    `<li class="kort"${k ? ` data-kilde="${esc(k)}"` : ''}><span class="mp-ikon"><svg viewBox="0 0 24 24" aria-hidden="true">${FIk()[ik]}</svg></span><span class="over"><span class="nr">${i + 1}</span> · ${esc(naar)}</span><h4>${esc(t)}</h4><p>${esc(s)}</p></li>`).join('') +
+    `</ol></section>`);
+}
+// Derfor kan du være tryg: samme for alle projekter, fra Om os, Ansvarlighed og kontaktboksen på hendes projektsider
+// Udtalelser, der skifter (Oscar 10/12: "skifte mellem 5 stykker ... fade hurtigt ind med en ny"). Én sætning ordret fra hver, fra hendes egne sider.
+function UDT(){ return [
+  ['De hjalp mig med at komme hurtigt og sikkert afsted, og de er altid til at få fat på, hvis man har brug for et hurtigt svar.', 'Mette Simonsen'],
+  ['Der har været styr på det hele lige fra starten af forløbet og så til jeg er kommet hjem til Danmark igen.', 'Ditte Lyhne'],
+  ['Alt er i orden, der er hjælp at hente og omgivelserne, familie og placering er perfekt udvalgt!', 'Camilla Malmberg'],
+  ['Jeg vil helt sikkert anbefale Save A Heart til alle, der går med en drøm om at komme ud og opleve verden.', 'Sarah Wenstrup'],
+  ['Det var gode lærepenge og en uforglemmelig lektie.', 'Elias Rasmussen'],
+]; }
+function skiftUdtalelser(){
+  const bq = document.querySelector('blockquote.skift'); if (!bq) return;
+  const f = [...bq.querySelectorAll('figure')]; let n = 0, stop = false;
+  bq.addEventListener('mouseenter', () => stop = true); bq.addEventListener('mouseleave', () => stop = false);
+  setInterval(() => { if (stop || document.hidden) return; f[n].classList.remove('vis'); n = (n + 1) % f.length; f[n].classList.add('vis'); }, 5000);
+}
+function visTryg(){
+  const g = [...document.querySelectorAll('#p-tekst h2')].find(h => /^godt at vide/i.test(h.textContent)) || null;
+  const P = [
+    ['Mere end 15 år', 'med frivilligt arbejde og praktik i Asien, Afrika og Sydamerika', 'Hos Save A Heart har vi i mere end 15 år arbejdet med at arrangere frivilligt arbejde og praktikophold i Asien, Afrika og Sydamerika.'],
+    ['Samme kontakt i 10 år', 'på de fleste destinationer har vi den samme lokale kontaktperson', 'På størstedelen af vores destinationer har vi arbejdet sammen med den samme primære kontaktperson i mere end 10 år.'],
+    ['Svar inden 24 timer', 'på almindelige hverdage, fra din faste danske kontaktperson', 'Derfor garanterer vi, at du får svar på dine henvendelser inden for 24 timer på almindelige hverdage. | Når du rejser med os, får du en fast dansk kontaktperson, som følger dig fra din tilmelding, til du er hjemme igen.'],
+    ['Rejsegarantifonden', 'Vi er medlem, reg. nr. 3178', 'Vi er medlem af rejsegarantifonden (Reg. nr.: 3178)'],
+  ];
+  const html = `<section class="sek tryg"><h2>Derfor kan du være tryg</h2><div class="kort-g kol2">` +
+    P.map(([b, s, k]) => `<div class="kort" data-kilde="${esc(k)}"><h4>${esc(b)}</h4><p>${esc(s)}</p></div>`).join('') +
+    `<div class="kort bred sanne" data-kilde="Jeg har besøgt alle vores destinationer og du kan derfor spørge mig til råds om alt! | Sanne Bisballe | 71995343 | Derfor garanterer vi, at du får svar på dine henvendelser inden for 24 timer på almindelige hverdage."><img src="img/sanne-bisballe.jpg" alt="Sanne Bisballe"><div><h4>”Jeg har besøgt alle vores destinationer, og du kan derfor spørge mig til råds om alt!”</h4><cite>Sanne Bisballe · svar inden 24 timer på hverdage</cite><div class="kn-raekke"><a class="kn lys" href="tel:+4571995343">Ring 71 99 53 43</a><a class="kn lys" href="mailto:info@saveaheart.dk">Skriv til os</a></div></div></div>` +
+    `<blockquote class="kort bred skift" aria-live="polite">${UDT().map((u, n) => `<figure class="${n ? '' : 'vis'}" data-kilde="${esc(u[0])}"><p>”${esc(u[0])}”</p><cite>${esc(u[1])}</cite></figure>`).join('')}</blockquote>` +
+    `</div></section>`;
+  if (g) g.insertAdjacentHTML('beforebegin', html); else document.getElementById('p-tekst').insertAdjacentHTML('beforeend', html);
+}
+function fyldBaandTekst(p){
+  const b = document.getElementById('p-baand'); if (b && b.isConnected) b.insertAdjacentHTML('afterend', `<p class="baand-tekst">Billeder fra projektet og fra frivilliges rejser i ${esc(p.land)}.</p>`);
+}
+function bygSide(p, T){
+  T = T || {intro: [], afsnit: []};
+  const k = p.kort || {}, $ = id => document.getElementById(id);
+  const harPris = p.priser.length > 0, min = p.priser[0] || {}, max = p.priser[p.priser.length - 1] || {};
+  const dage = [...new Set(p.datoer.map(d => new Date(d + 'T12:00:00').getDay()))];
+  const ugedag = dage.length === 1 ? ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'][dage[0]] : '';
+  const laengde = !harPris ? (k.varighed || 'Spørg os') : min.uger === max.uger ? `${min.uger} uger` : `${min.uger}-${max.uger} uger`;
+  document.title = p.navn + ' | Save a Heart';
+  $('p-h1').textContent = p.navn;
+  $('p-lead').textContent = T.intro[0] || k.beskrivelse || '';
+  $('p-sti').innerHTML = `<a href="forside.html">Forside</a> / <a href="projekter.html?land=${encodeURIComponent(p.land)}">${esc(p.land)}</a> / ${esc(p.navn)}`;
+  const bill = $('p-bill');
+  if (p.billede) { bill.src = 'img/' + p.billede; bill.dataset.projekt = p.navn; bill.alt = p.navn; } else bill.closest('.bill').style.display = 'none';
+  const afs = T.afsnit, find = re => afs.find(a => re.test(a.titel));
+  const bolig = find(/^indkvartering/i), krav = /over (\d+) år/i.exec(k.krav || '');
+  $('p-fakta').innerHTML = [
+    [`${k.by ? esc(k.by) + ', ' : ''}${esc(p.land)}`, 'Læs om projektet', '#om'],
+    [laengde, ugedag ? 'Ankomst hver ' + ugedag : 'Se ankomstdage', '#book'],
+    harPris ? [`Fra ${kr(min.kr)}`, `For ${min.uger} uger`, '#pris'] : ['Pris: spørg os', 'Vi giver dig en pris', '#book'],
+    k.bolig ? [esc(k.bolig), bolig ? 'Læs om boligen' : '', bolig ? '#bolig' : '#om'] : null,
+    [krav ? `Mindst ${krav[1]} år` : 'Krav til dig', krav ? 'Se alle krav' : esc(k.krav || ''), '#krav'],
+  ].filter(Boolean).map(([b, s, h]) => `<a href="${h}"><b>${b}</b><span>${s}</span></a>`).join('');
+  $('mpris').textContent = harPris ? `Fra ${kr(min.kr)}` : 'Pris: spørg os';
+  $('mtekst').textContent = laengde + (ugedag ? ' · ankomst hver ' + ugedag : '');
+
+  // Brødteksten: hendes egne afsnit, ordret
+  const blok = bl => bl.map(b => b.h ? `<h3>${esc(b.h)}</h3>` : `<p>${esc(b.p)}</p>`).join('');
+  const kort = bl => { // vis til og med første afsnit (mindst ca. 250 tegn), resten foldet
+    let n = 0, i = 0;
+    for (; i < bl.length; i++) { if (bl[i].p) n += bl[i].p.length; if (n >= 250 && bl[i].p) { i++; break; } }
+    return i >= bl.length ? blok(bl) : blok(bl.slice(0, i)) + `<details class="mere"><summary>Læs mere</summary><div>${blok(bl.slice(i))}</div></details>`;
+  };
+  const egne = new Set(((window.SAHB || {})[p.id] || {egne: []}).egne), fotos = billederTil(p), foto = () => { const i = fotos.findIndex(x => egne.has(x)); if (i < 0) return ''; const f = fotos.splice(i, 1)[0]; return f ? `<figure class="p-foto"><img src="img/${esc(f)}" data-land="${esc(p.land)}" alt="Fra en frivilligs rejse i ${esc(p.land)}"></figure>` : ''; };
+  let html = `<h2 id="om">Om projektet</h2>` + kort(T.intro.slice(1).map(t => ({p: t}))) + foto();
+  const godt = [];
+  for (const a of afs) {
+    if (a.pris) {
+      const li = xs => xs.map(x => `<li>${esc(x)}</li>`).join('');
+      html += `<section class="sek"><h2 id="pris">Pris</h2><table class="pristabel" id="pristabel"></table><div id="medpris"></div></section>`;
+      if (a.pris.rabat.length) godt.push(['Rabataftaler', `<ul>${li(a.pris.rabat)}</ul>`]);
+    } else if (a.faelles || /^praktisk/i.test(a.titel)) {
+      // Praktisk: én fold-ud pr. emne (Visum, Ankomst, Krav ...); fælles afsnit som én fold-ud hver
+      if (a.faelles) { godt.push([a.titel, blok(a.blokke)]); continue; }
+      let g = null;
+      for (const b of a.blokke) {
+        if (b.h && g && /^(ankomst|afrejse):?$/i.test(b.h.trim())) g[1] += `<h3>${esc(b.h)}</h3>`; // underoverskrifter i "Ankomst og afrejse" (designvurdering 10/12)
+        else if (b.h && (!g || g[1])) { g = [b.h, '']; godt.push(g); }
+        else if (b.h) g[1] += `<h3>${esc(b.h)}</h3>`;
+        else { if (!g) { g = [a.titel, '']; godt.push(g); } g[1] += `<p>${esc(b.p)}</p>`; }
+      }
+    } else {
+      html += `<h2${/^indkvartering/i.test(a.titel) ? ' id="bolig"' : ''}>${esc(a.titel)}</h2>` + kort(a.blokke) + foto();
+    }
+  }
+  if (!afs.some(a => a.pris)) html += `<h2 id="pris">Pris</h2><table class="pristabel" id="pristabel"></table>`;
+  if (godt.length) html += `<h2>Godt at vide</h2>` + godt.map(([t, b]) =>
+    `<details${/krav/i.test(t) ? ' id="krav"' : ''}><summary>${esc(t)}</summary><div>${b}</div></details>`).join('');
+  if (fotos.length >= 3) html += `<h2>Fra frivillige i ${esc(p.land)}</h2><div class="galleri">` + fotos.splice(0).map(f =>
+    `<img src="img/${esc(f)}" data-land="${esc(p.land)}" alt="Fra en frivilligs rejse i ${esc(p.land)}">`).join('') + `</div><p class="smaat">Billeder fra frivilliges rejsehistorier i ${esc(p.land)}.</p>`;
+  $('p-tekst').innerHTML = html;
+  if (!document.getElementById('krav')) $('p-fakta').querySelector('a[href="#krav"]').href = '#om';
+}
+const md = new URLSearchParams(location.search).get('md') || ''; // fra find-projekt/projekter: den måned, man har valgt
+const datoer = p.datoer.filter(d => d >= iDag).filter((d, i) => i < 26 || (md && d.slice(0, 7) <= md));
+document.getElementById('tidligst').textContent = 'Tidligste afrejse er ' + window.SAHU.TIDLIGST_DAGE + ' dage fra i dag.';
+// Priserne som en kort række (tabellen gentog bookingboksen, designvurdering 10/12); "Over X uger: spørg os" bliver stående
+document.getElementById('pristabel').outerHTML = '<div class="kort" id="pristabel"><h4>Pris for opholdet</h4><ul class="raekker">' +
+  (p.priser.length ? p.priser.map(x => `<li><span>${x.uger} uger</span><b>${kr(x.kr)}</b></li>`).join('') + `<li><span>Over ${p.priser[p.priser.length-1].uger} uger</span><b>Spørg os</b></li>` : '<li><span>Alle længder</span><b>Spørg os</b></li>') + '</ul></div>';
+const sel = document.getElementById('dato');
+sel.innerHTML = datoer.map(d => `<option value="${d}">${dato(d)}</option>`).join('');
+if (md && datoer.some(d => d.startsWith(md))) sel.value = datoer.find(d => d.startsWith(md));
+function tegn(){
+  if (!p.priser.length) { // ingen priser på den gamle side: spørg om pris i stedet for at booke
+    document.getElementById('uger').closest('.felt').style.display = 'none';
+    document.getElementById('pris-i-alt').textContent = 'Spørg os';
+    const b = document.getElementById('bookknap'); b.textContent = 'Spørg om pris'; b.href = 'mailto:info@saveaheart.dk?subject=' + encodeURIComponent('Pris: ' + p.navn); return;
+  }
+  document.getElementById('uger').innerHTML = p.priser.map(x => `<button type="button" aria-pressed="${x.uger===uger}" data-u="${x.uger}" aria-label="${x.uger} uger, ${kr(x.kr)}"><b>${x.uger}</b><small>${kr(x.kr).replace(' kr.', '')}</small></button>`).join('');
+  const pr = p.priser.find(x => x.uger === uger).kr;
+  document.getElementById('pris-i-alt').textContent = kr(pr);
+  document.getElementById('bookknap').href = `tilmelding.html?p=${p.id}&uger=${uger}&dato=${sel.value}`;
+}
+document.getElementById('uger').onclick = e => {const b = e.target.closest('button'); if (b){uger = +b.dataset.u; glat(tegn)}};
+sel.onchange = () => glat(tegn);
+// Fakta-kortet om krav åbner afsnittet
+const kl = document.querySelector('a[href="#krav"]'); if (kl) kl.addEventListener('click', () => { const d = document.getElementById('krav'); if (d) d.open = true; });
+tegn();
+}
+</script>
+<script src="js/komponenter.js?v=7"></script>
+</body>
+</html>

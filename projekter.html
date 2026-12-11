@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find dit projekt | Save a Heart</title>
+<meta name="description" content="Alle Save a Hearts projekter med pris, næste afrejse og bolig. Søg på land, hvad du vil arbejde med og hvornår du vil afsted.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="logo/save-a-heart_favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css?v=25">
+</head>
+<body>
+<header class="top"><div class="hd">
+  <a class="logo" href="forside.html"><picture><source media="(max-width:820px)" srcset="logo/save-a-heart_vandret_farve.svg"><img src="logo/save-a-heart_vandret-med-undertekst_farve.svg" data-kilde="logo" alt="Save a Heart, by committing yours"></picture></a>
+  <nav class="hov" aria-label="Hovedmenu">
+    <a href="projekter.html" aria-current="page">Projekter</a><a href="#">Lande</a><a href="praktik.html">Praktik</a><a href="forside.html#saadan">Sådan foregår det</a><a href="#">Om os</a>
+    <a class="kn" href="projekter.html">Find dit projekt</a>
+  </nav>
+  <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</div></header>
+
+<div class="filterbar"><div class="w">
+  <ol class="forloeb" aria-label="Sådan booker du">
+    <li class="nu"><b>1</b> Find projekt</li><li><b>2</b> Vælg dato og uger</li><li><b>3</b> Book din plads</li>
+  </ol>
+  <form class="soeg soeg-lille" id="filter">
+    <div class="soeg-felt"><select id="f-land" class="pynt" data-label="Hvor" aria-label="Hvor i verden"></select></div>
+    <div class="soeg-felt"><select id="f-omr" class="pynt" data-label="Hvad" aria-label="Hvad vil du arbejde med?"></select></div>
+    <div class="soeg-felt"><select id="f-tid" class="pynt" data-label="Hvornår" aria-label="Hvornår vil du afsted"></select></div>
+  </form>
+</div></div>
+
+<main class="w resultater">
+  <div class="res-top">
+    <div><h1 id="res-titel">Alle projekter</h1><p id="res-antal"></p></div>
+    <div class="sorter"><select id="f-sort" class="pynt" data-label="Sortér" aria-label="Sortér">
+      <option value="afrejse">Næste afrejse</option><option value="pris">Laveste pris</option><option value="navn">Navn</option>
+    </select></div>
+  </div>
+  <div class="res-krop">
+    <div id="liste" class="res-liste"></div>
+    <aside class="hjaelp">
+      <div class="kort"><h4>Er du i tvivl?</h4><p>Svar på 4 spørgsmål, så viser vi de projekter, der passer til dig.</p><a class="kn bred" style="margin-top:14px" href="find-projekt.html">Svar på 4 spørgsmål</a></div>
+      <div class="kort sanne"><img src="img/sanne-bisballe.jpg" alt="Sanne Bisballe"><div><h4>”Jeg har besøgt alle vores destinationer, og du kan derfor spørge mig til råds om alt!”</h4><cite>Sanne Bisballe · svar inden 24 timer på hverdage</cite><div class="kn-raekke"><a class="kn lys" href="tel:+4571995343">Ring 71 99 53 43</a><a class="kn lys" href="mailto:info@saveaheart.dk">Skriv til os</a></div></div></div>
+    </aside>
+  </div>
+</main>
+
+<footer class="bund" style="margin-top:64px"><div class="w">
+  <div class="kol">
+    <div><img class="fodlogo" src="logo/save-a-heart_vandret-med-undertekst_hvid-orange.svg" data-kilde="logo" alt="Save a Heart, by committing yours"><p style="margin:0">Frivilligt arbejde og praktik i udlandet</p></div>
+    <div><h4>Kontakt</h4><a href="mailto:info@saveaheart.dk">info@saveaheart.dk</a><a href="#">Instagram</a></div>
+    <div><h4>Kick-off kursus</h4><span>Pilestræde 61, København</span><br><span>Eckersbergsgade 17, Aarhus</span></div>
+    <div><h4>Godt at vide</h4><a href="faq.html">Ofte stillede spørgsmål</a><a href="#">Betingelser</a><a href="#">Persondatapolitik</a><a href="#">Om os</a></div>
+  </div>
+  <div class="ret">Skitse 10/12-2026. Ikke den rigtige side.</div>
+</div></footer>
+<script src="js/data.js"></script><script src="js/praktik.js?v=3"></script><script src="js/side.js?v=20"></script>
+<script>
+{
+const D = window.SAH, {kr, dato, naeste, esc, iDag} = window.SAHU;
+const q = new URLSearchParams(location.search);
+const $ = id => document.getElementById(id);
+const flertal = (n, en, fl) => n + ' ' + (n === 1 ? en : fl);
+const lande = [...new Set(D.projekter.map(p => p.land))].sort((a, b) => a.localeCompare(b, 'da'));
+const maaneder = [];
+{ const d = new Date(iDag + 'T12:00:00'); for (let i = 0; i < 12; i++){ const m = new Date(d.getFullYear(), d.getMonth() + i, 1);
+  maaneder.push(m.getFullYear() + '-' + String(m.getMonth() + 1).padStart(2, '0')); } }
+const mNavn = m => new Date(m + '-15T12:00:00').toLocaleDateString('da-DK', {month: 'long', year: 'numeric'});
+
+// Valgene i felterne. Antallet regnes ud fra de ANDRE valg, så man kun kan vælge det, der giver projekter.
+// Et valg med 0 bliver gråt, rykker nederst og kan ikke vælges.
+// Verdensdele øverst i Land: ét tryk for "jeg vil til Afrika" (samme inddeling som guiden)
+const DEL = {Afrika:['Tanzania','Sydafrika','Zimbabwe','Uganda','Ghana','Kenya','Zambia'], Asien:['Cambodja','Nepal','Vietnam','Thailand','Sri Lanka'], Sydamerika:['Peru','Ecuador']};
+const DELE = Object.keys(DEL);
+const {HVAD, iOmr, omrValg} = window.SAHU;
+const PAS = {
+  land: (p, v) => DEL[v] ? DEL[v].includes(p.land) : p.land === v,
+  omr: (p, v) => iOmr(p, v),
+  tid: (p, v) => p.datoer.some(d => d.startsWith(v)),
+};
+const FELT = {land: 'f-land', omr: 'f-omr', tid: 'f-tid'};
+const valgNu = () => ({land: $('f-land').value, omr: $('f-omr').value, tid: $('f-tid').value});
+// projekter, der passer på alle valg undtagen ét felt
+const udenFelt = k => { const v = valgNu(); return D.projekter.filter(p => Object.keys(PAS).every(x => x === k || !v[x] || PAS[x](p, v[x]))); };
+function byg(k, alleTekst, liste, navn, ekstra){
+  const sel = $(FELT[k]), nu = sel.value, grund = udenFelt(k);
+  const rk = liste.map(v => ({v, n: grund.filter(p => PAS[k](p, v)).length}));
+  const ja = rk.filter(x => x.n), nej = rk.filter(x => !x.n);
+  sel.innerHTML = `<option value="" data-antal="${grund.length}">${alleTekst}</option>` +
+    ja.map((x, i) => `<option value="${esc(x.v)}" ${(k === 'land' && !DEL[x.v] && i > 0 && DEL[ja[i-1].v]) ? 'data-skille="1"' : ''} data-antal="${x.n}">${esc(navn(x.v))}</option>`).join('') +
+    // det valgte bliver stående, selv om det giver 0 (fx fra et link); resten med 0 skjules og nævnes i én linje
+    nej.filter(x => x.v === nu).map(x => `<option value="${esc(x.v)}" data-antal="0">${esc(navn(x.v))}</option>`).join('') +
+    (nej.filter(x => !DEL[x.v]).length ? `<option disabled value="__note" data-note="${esc(noteTekst(k, nej.filter(x => !DEL[x.v]).length))}"></option>` : '');
+  sel.value = nu;
+}
+// "6 lande har ikke administration og jura" — siger hvorfor de mangler
+function noteTekst(k, n){
+  const v = valgNu(), hvad = [];
+  if (k !== 'omr' && v.omr) hvad.push('inden for ' + v.omr.toLowerCase());
+  if (k !== 'land' && v.land) hvad.push('i ' + v.land);
+  if (k !== 'tid' && v.tid) hvad.push('med afrejse i ' + mNavn(v.tid));
+  const ord = {land: ['land', 'lande'], omr: ['valg', 'valg'], tid: ['måned', 'måneder']}[k];
+  return `${n} ${n === 1 ? ord[0] : ord[1]} er skjult, fordi ${n === 1 ? 'det' : 'de'} ikke har projekter ${hvad.join(' ')}.`;
+}
+function opdaterValg(){
+  byg('land', 'Hele verden', DELE.concat(lande), v => v, '');
+  { const sel = $('f-omr'), nu = sel.value; sel.innerHTML = omrValg(udenFelt('omr'), nu); sel.value = nu; } // de 5 fra guiden + fag
+  byg('tid', 'Alle datoer', maaneder, mNavn, ' med afrejse');
+}
+// første gang: alle valg, så adressens valg kan sættes
+$('f-land').innerHTML = '<option value=""></option>' + DELE.concat(lande).map(l => `<option>${esc(l)}</option>`).join('');
+$('f-omr').innerHTML = '<option value=""></option>' + Object.keys(HVAD).concat(D.omraader).map(o => `<option>${esc(o)}</option>`).join('');
+$('f-tid').innerHTML = '<option value=""></option>' + maaneder.map(m => `<option value="${m}"></option>`).join('');
+$('f-land').value = DELE.concat(lande).includes(q.get('land')) ? q.get('land') : '';
+$('f-omr').value = Object.keys(HVAD).concat(D.omraader).includes(q.get('omr')) ? q.get('omr') : '';
+$('f-tid').value = maaneder.includes(q.get('tid')) ? q.get('tid') : '';
+$('f-sort').value = ['pris','navn'].includes(q.get('sort')) ? q.get('sort') : 'afrejse';
+
+const kort = p => window.SAHU.resultatkort(p, $('f-tid').value);
+
+function vis(){
+  opdaterValg();
+  const land = $('f-land').value, omr = $('f-omr').value, tid = $('f-tid').value, sort = $('f-sort').value;
+  let liste = D.projekter.filter(p => (!land || PAS.land(p, land)) && (!omr || PAS.omr(p, omr)) &&
+    (!tid || p.datoer.some(d => d.startsWith(tid))));
+  const n = p => naeste(p) || '9999', pr = p => p.priser[0] ? p.priser[0].kr : 1e9; // samme pris som kortet viser ("Fra ... kr."), ikke pr. uge
+  liste.sort(sort === 'pris' ? (a, b) => pr(a) - pr(b) : sort === 'navn' ? (a, b) => a.navn.localeCompare(b.navn, 'da') : (a, b) => n(a).localeCompare(n(b)));
+  $('res-titel').textContent = (omr || 'Alle projekter') + (land ? ' i ' + land : '');
+  $('res-antal').textContent = flertal(liste.length, 'projekt', 'projekter') + (tid ? ' med afrejse i ' + mNavn(tid) : '') +
+    (sort === 'pris' ? ', billigste først' : '');
+  $('liste').innerHTML = liste.map(kort).join('') || `<div class="tom"><h2>Ingen projekter passer</h2>
+    <p>Der er ingen projekter${omr ? ' inden for ' + esc(omr.toLowerCase()) : ''}${land ? ' i ' + esc(land) : ''}${tid ? ' med afrejse i ' + mNavn(tid) : ''}.</p>
+    <button class="kn lys" type="button" id="nulstil">Vis alle projekter</button></div>`;
+  const nu = $('nulstil'); if (nu) nu.onclick = () => ['f-land','f-omr','f-tid'].forEach(i => { $(i).value = ''; $(i).dispatchEvent(new Event('change')); });
+  // Adressen følger valgene, så man kan gå tilbage og dele søgningen
+  const u = new URLSearchParams(); if (land) u.set('land', land); if (omr) u.set('omr', omr); if (tid) u.set('tid', tid); if (sort !== 'afrejse') u.set('sort', sort);
+  history.replaceState(null, '', 'projekter.html' + (u.toString() ? '?' + u : ''));
+}
+['f-land','f-omr','f-tid','f-sort'].forEach(i => $(i).addEventListener('change', () => glat(vis)));
+$('filter').onsubmit = e => e.preventDefault();
+vis();
+}
+</script>
+<script src="js/komponenter.js?v=7"></script>
+</body>
+</html>
