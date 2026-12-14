@@ -41,9 +41,9 @@
             <div class="tf-klar-tekst"><b>Din nødkontakt</b><span>Navn, telefon og e-mail på en, vi kan ringe til</span></div>
             <div class="tf-jn"><button type="button" data-k="ja">Har det</button><button type="button" data-k="nej">Ikke endnu</button></div>
           </li>
-          <li data-tip="Kun hvis du rejser sammen med nogen. Ellers springer du det over i trin 7.">
-            <div class="tf-klar-tekst"><b>Din rejsemakkers navn</b><span>Kun hvis du rejser med nogen</span></div>
-            <div class="tf-jn"><button type="button" data-k="ja">Har det</button><button type="button" data-k="nej">Ikke endnu</button></div>
+          <li id="klar-makker" data-tip="Hav din rejsemakkers navn klar. Det skal bruges i trin 7.">
+            <div class="tf-klar-tekst"><b>Rejser du med nogen?</b><span>Så skal du bruge din rejsemakkers navn</span></div>
+            <div class="tf-jn"><button type="button" data-k="alene">Nej</button><button type="button" data-k="sammen">Ja</button></div>
           </li>
           <li data-tip="Det skal først bruges til allersidst, når du betaler depositum.">
             <div class="tf-klar-tekst"><b>Kort eller MobilePay</b><span>Til depositum på 1.500 kr.</span></div>
@@ -329,9 +329,15 @@ $('klar').addEventListener('click', e => {
   const li = b.closest('li'); li.querySelectorAll('[data-k]').forEach(x => x.setAttribute('aria-pressed', x === b));
   li.classList.toggle('ja', b.dataset.k === 'ja');
   let t = li.querySelector('.tf-tip');
-  if (b.dataset.k === 'nej') { if (!t) { t = document.createElement('p'); t.className = 'tf-tip'; li.append(t); } t.textContent = li.dataset.tip; }
+  if (b.dataset.k === 'nej' || b.dataset.k === 'sammen') { if (!t) { t = document.createElement('p'); t.className = 'tf-tip'; li.append(t); } t.textContent = li.dataset.tip; }
   else if (t) t.remove();
   $('klar-ok').hidden = !$('klar').querySelector('[data-k=nej][aria-pressed=true]');
+  // Svaret om rejsemakker følger med til trin 7, så man ikke skal svare to gange
+  if (b.dataset.k === 'alene' || b.dataset.k === 'sammen') {
+    li.classList.toggle('ja', true);
+    const v = b.dataset.k === 'sammen' ? 'ja' : 'nej', r = f.querySelector(`[name=harmakker][value=${v}]`);
+    r.checked = true; r.dispatchEvent(new Event('change', {bubbles: true}));
+  }
 });
 
 // Trinene

@@ -978,7 +978,7 @@ details.mere{box-shadow:none;border-radius:0}
 .faq-p{border:0}
 .g-flise,.p-praktik{border-radius:12px}
 /* Valgt: én tilstand overalt (blomme-50, blomme kant og tekst) */
-.uger button[aria-pressed=true],.uger button[aria-pressed=true]:hover,button.kal-dag[aria-pressed=true],.faq-emne[aria-selected=true],.pr-chips button[aria-checked="true"],.tf-jn button[aria-pressed=true][data-k=ja],.tf-jn button[aria-pressed=true][data-k=nej],.valg2 label:has(input:checked),.afb-valg label:has(input:checked),.g-flise[aria-checked=true]{background:var(--blomme-50);border-color:var(--blomme);color:var(--blomme);box-shadow:inset 0 0 0 1px var(--blomme)}
+.uger button[aria-pressed=true],.uger button[aria-pressed=true]:hover,button.kal-dag[aria-pressed=true],.faq-emne[aria-selected=true],.pr-chips button[aria-checked="true"],.tf-jn button[aria-pressed=true][data-k=ja],.tf-jn button[aria-pressed=true][data-k=nej],.tf-jn button[aria-pressed=true][data-k=alene],.tf-jn button[aria-pressed=true][data-k=sammen],.valg2 label:has(input:checked),.afb-valg label:has(input:checked),.g-flise[aria-checked=true]{background:var(--blomme-50);border-color:var(--blomme);color:var(--blomme);box-shadow:inset 0 0 0 1px var(--blomme)}
 .g-flise[aria-checked=true] b{color:var(--blomme)}
 /* Korttitler: Gabarito 20/600 i tekstfarve */
 .kort h4,.pk h3,.rk h2,.mp-fase,.pr-fordele b,.hjaelp h3{font-family:Gabarito,sans-serif;font-weight:600;color:var(--tekst)}
