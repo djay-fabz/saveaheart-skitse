@@ -342,6 +342,10 @@ document.getElementById('tilbage').onclick = () => gaa(-1);
 const fuld = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 document.getElementById('fuld').onclick = fuld;
 addEventListener('keydown', e => { if (e.key === 'f' || e.key === 'F') fuld(); if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); gaa(1); } if (['ArrowLeft', 'PageUp'].includes(e.key)) gaa(-1); });
+// Stryg til siden på telefon
+let x0 = null;
+addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) gaa(dx < 0 ? 1 : -1); x0 = null; });
 vis();
 </script>
 </body>
