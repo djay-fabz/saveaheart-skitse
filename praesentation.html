@@ -45,6 +45,16 @@ h2{font-size:clamp(34px,4vw,54px);max-width:22ch;text-wrap:balance}
 .to li{font-size:18px;margin-bottom:6px}
 .to h3{font-size:22px;margin-bottom:8px}
 .to ul{padding-left:20px;margin:0}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px;max-width:1150px}
+.lg>div{background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 2px 14px rgba(94,27,80,.07)}
+.lg small{display:block;color:var(--svag);font-size:16px;margin-bottom:14px}
+.lg-r{display:flex;align-items:flex-end;gap:28px}
+.lg-r figure{margin:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.lg-r figcaption{font-size:14px;color:var(--svag);white-space:nowrap}
+.lg-stor{height:64px}.lg-lille{height:24px}
+.lg-fane{white-space:nowrap;display:flex;align-items:center;gap:8px;background:#efe9df;border-radius:8px 8px 0 0;padding:8px 12px;font-size:14px;color:var(--tekst)}
+.lg-fane img{width:18px;height:18px;object-fit:contain;object-position:left}
+.lg-fane .gl{width:18px;height:18px;object-fit:cover;object-position:100% 50%}
 .kn{display:inline-block;margin-top:30px;background:var(--blomme);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 26px;font-size:18px}
 .kn.lys{background:#fff;color:var(--blomme);border:2px solid var(--blomme);margin-left:10px}
 .tid{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1250px;position:relative}
@@ -133,14 +143,14 @@ body.moerk .nav{color:#fff}
     <div><h3>Oscar · hjemmesiden</h3><ul>
       <li>Designer og bygger hele siden</li>
       <li>Flytter den gamle side, uden at du mister noget</li>
-      <li>SEO, så projekterne kan findes</li>
-      <li>12 måneders support, drift og backup</li>
+      <li>Sørger for, at I kan findes på Google</li>
+      <li>12 måneders hjælp, drift og sikkerhedskopi</li>
       <li>Din faste kontakt hele vejen</li>
     </ul></div>
     <div><h3>Anton, Map Media · video</h3><ul>
       <li>Én uge ude på et af dine projekter</li>
       <li>Filmer og klipper 15 film</li>
-      <li>Tager stillbilleder til siden og SoMe</li>
+      <li>Tager billeder til siden og sociale medier</li>
       <li>Videoen kommer på siden, når den er klippet</li>
     </ul></div>
   </div>
@@ -181,27 +191,51 @@ body.moerk .nav{color:#fff}
 </section>
 
 <section class="slide">
+  <!-- Kilde: Antons logopakke (logopakke/, LAES-MIG.txt) og det gamle logo fra saveaheart.dk (gammel-side/billeder/9ac1c8_logo.png). Grundene er Oscars (14/12). -->
+  <p class="oejen">Nyt logo</p>
+  <h2>Samme hjerte, nu også når det er lille</h2>
+  <div class="lg">
+    <div><small>I dag</small><div class="lg-r">
+      <figure><img class="lg-stor" src="logo/gammelt-logo.png" alt="Det gamle logo"><figcaption>Stort</figcaption></figure>
+      <figure><img class="lg-lille" src="logo/gammelt-logo.png" alt=""><figcaption>Lille</figcaption></figure>
+      <figure><span class="lg-fane"><img class="gl" src="logo/gammelt-logo.png" alt="">Save a Heart</span><figcaption>I browserfanen</figcaption></figure>
+    </div></div>
+    <div><small>Nyt</small><div class="lg-r">
+      <figure><img class="lg-stor" src="logo/save-a-heart_vandret_farve.svg" alt="Det nye logo"><figcaption>Stort</figcaption></figure>
+      <figure><img class="lg-lille" src="logo/save-a-heart_vandret_farve.svg" alt=""><figcaption>Lille</figcaption></figure>
+      <figure><span class="lg-fane"><img src="logo/save-a-heart_maerke_farve.svg" alt="">Save a Heart</span><figcaption>I browserfanen</figcaption></figure>
+    </div></div>
+  </div>
+  <div class="tre">
+    <div><b>Kan ses, når det er lille</b><span>I browserfanen, på telefonen og på Instagram er der kun plads til et lille ikon. De to figurer kan ses, selv når de er helt små.</span></div>
+    <div><b>Nemt at huske</b><span>To personer, der sammen danner et hjerte. En enkel figur genkender man, næste gang man ser den.</span></div>
+    <div><b>Nemt at printe</b><span>To farver og rene former. Det virker på t-shirts, flyers og skilte, også i én farve.</span></div>
+  </div>
+</section>
+
+<section class="slide">
   <!-- Før: saveaheart.dk/sitemap.xml 10/12-2026 (gammel-side/alle-adresser.txt), 394 adresser: 324 /mcalendar, 70 andre: 47 rejseberetninger og nyheder (31 mnews + 16), 23 andre (15 landesider sendes til projekter.html, 3 testsider, forside, FAQ, om os, persondatapolitik, søgeside), se seo/adresser.csv. Rejseberetninger er med i tilbuddet (tilbud-hjemmeside-udkast.md linje 11), 0 projektsider (talt med script 11/12). Efter: 64 projektsider + 5 faste sider i skitsen (forside, projekter, find projekt, praktik, FAQ). -->
-  <p class="oejen">Før og efter · SEO er med</p>
-  <h2>Det gode flytter med, og projekterne kommer til</h2>
+  <p class="oejen">Google</p>
+  <h2>Alle 64 projekter kan findes på Google</h2>
   <div class="fe">
-    <div class="fe-r"><p class="fe-t">I dag</p><p class="fe-dom nej">324 af 394 sider er kalendersider med 5-11 ord. Ingen projekter.</p><div class="fe-bar" style="width:100%"><div class="fe-seg fe-kal" style="flex:324" title="324 kalendersider med 5-11 ord"></div><div class="fe-seg fe-ber" style="flex:47" title="47 rejseberetninger og nyheder"></div><div class="fe-seg fe-and" style="flex:23" title="23 andre: 15 landesider, forside, FAQ, om os, testsider"></div><div class="fe-hul" style="flex:64" title="0 projekter">0</div></div>
-      <div class="fe-lab"><span><i class="fe-kal"></i><b>324</b> kalendersider med 5-11 ord</span><span><i class="fe-ber"></i><b>47</b> rejseberetninger og nyheder</span><span><i class="fe-and"></i><b>23</b> andre, fx landesider og FAQ</span><span class="fe-0"><b>0</b> projekter</span></div></div>
-    <div class="fe-r"><p class="fe-t">Ny side</p><p class="fe-dom">Rejseberetningerne flytter med, og hvert projekt får sin egen side.</p><div class="fe-bar" style="width:25.3%"><div class="fe-seg fe-proj" style="flex:64" title="64 projektsider"></div><div class="fe-seg fe-fast" style="flex:5" title="5 faste sider"></div><div class="fe-seg fe-ber" style="flex:47" title="47 rejseberetninger og nyheder flytter med"></div></div>
+    <div class="fe-r"><p class="fe-t">I dag</p><p class="fe-dom nej">Af de 394 sider, Google kender, er 324 kalendersider med få ord. Ingen projekter.</p><div class="fe-bar" style="width:100%"><div class="fe-seg fe-kal" style="flex:324" title="324 kalendersider med 5-11 ord"></div><div class="fe-seg fe-ber" style="flex:47" title="47 rejseberetninger og nyheder"></div><div class="fe-seg fe-and" style="flex:23" title="23 andre: 15 landesider, forside, FAQ, om os, testsider"></div><div class="fe-hul" style="flex:64" title="0 projekter">0</div></div>
+      <div class="fe-lab"><span><i class="fe-kal"></i><b>324</b> kalendersider med få ord</span><span><i class="fe-ber"></i><b>47</b> rejseberetninger og nyheder</span><span><i class="fe-and"></i><b>23</b> andre sider, fx lande og spørgsmål</span><span class="fe-0"><b>0</b> projekter</span></div></div>
+    <div class="fe-r"><p class="fe-t">Ny side</p><p class="fe-dom">Hvert projekt får sin egen side, og rejseberetningerne flytter med.</p><div class="fe-bar" style="width:25.3%"><div class="fe-seg fe-proj" style="flex:64" title="64 projektsider"></div><div class="fe-seg fe-fast" style="flex:5" title="5 faste sider"></div><div class="fe-seg fe-ber" style="flex:47" title="47 rejseberetninger og nyheder flytter med"></div></div>
       <div class="fe-lab"><span><i class="fe-proj"></i><b>64</b> projekter</span><span><i class="fe-fast"></i><b>5</b> faste sider, fx praktik</span><span><i class="fe-ber"></i><b>47</b> rejseberetninger og nyheder</span></div></div>
   </div>
-  <p class="sm-ny">Kalendersiderne sendes videre til projekterne, og landesiderne til projektsiden, hvor man vælger land.</p>
+  <p class="sm-ny">Søger nogen på fx "frivilligt arbejde i Kenya", kan Google vise jeres side om netop det projekt.</p>
 </section>
 
 <section class="slide">
   <p class="oejen">Google</p>
-  <h2>Så du ikke starter forfra i søgningerne</h2>
+  <h2>I mister ikke jeres plads på Google</h2>
+  <p class="lead">Når man skifter hjemmeside, kan gamle links holde op med at virke, og så kan man miste sin plads på Google. Det sørger jeg for, at I ikke gør.</p>
   <div class="tre">
-    <div><b>64</b><span>projektsider beholder deres adresse</span></div>
-    <div><b>368</b><span>gamle adresser sendes videre til en ny side, sådan som Google anbefaler</span></div>
-    <div><b>302</b><span>sider mangler en ny side: rejseberetninger, formularer og om os</span></div>
+    <div><b>64</b><span>projekter har samme link som i dag</span></div>
+    <div><b>368</b><span>gamle links sender automatisk folk videre til den rigtige nye side</span></div>
+    <div><b>302</b><span>gamle sider, mest rejseberetninger, får en ny side, før vi går i luften</span></div>
   </div>
-  <div><a class="kn" href="seo.html">Se alle adresser og det, folk søger på</a></div>
+  <div><a class="kn" href="seo.html">Se hele listen over links</a></div>
 </section>
 
 <section class="slide">
@@ -211,8 +245,8 @@ body.moerk .nav{color:#fff}
   <div class="med fire">
     <div><b>Forsidevideo</b><span>Det første, man ser. Viser på få sekunder, hvad Save a Heart laver.</span></div>
     <div><b>Profilfilm</b><span>Hvem Save a Heart er, og hvorfor man trygt kan rejse med dem.</span></div>
-    <div><b>Casevideoer</b><span>Tæt på en frivillig eller et projekt. Ligger på siden om netop det projekt.</span></div>
-    <div><b>SoMe-videoer</b><span>Korte og lodrette. Fanger folk på Instagram og Facebook og sender dem videre til siden.</span></div>
+    <div><b>Film om et projekt</b><span>Tæt på en frivillig eller et projekt. Ligger på siden om netop det projekt.</span></div>
+    <div><b>Videoer til sociale medier</b><span>Korte og lodrette. Fanger folk på Instagram og Facebook og sender dem videre til siden.</span></div>
   </div>
   <p class="sm-ny">Det gør både den frivillige og forældrene mere trygge. Filmene kan også bruges i opslag, annoncer, nyhedsbreve og på dine Kick-Off-kurser.</p>
 </section>
@@ -223,7 +257,7 @@ body.moerk .nav{color:#fff}
   <h2>15 film og stillbilleder fra én tur</h2>
   <div class="med">
     <div><b>5 casevideoer</b><span>Fem projekter får hver sin film.</span></div>
-    <div><b>8 SoMe-videoer</b><span>Til Instagram, Facebook og annoncer.</span></div>
+    <div><b>8 videoer til sociale medier</b><span>Til Instagram, Facebook og annoncer.</span></div>
     <div><b>Forsidevideo og profilfilm</b><span>Til forsiden og til at fortælle, hvem Save a Heart er.</span></div>
     <div><b>Stillbilleder</b><span>Til hjemmesiden, sociale medier og annoncer.</span></div>
     <div><b>Dine egne folk</b><span>Filmet dér, hvor det sker, med dine frivillige og projekter.</span></div>
@@ -237,12 +271,12 @@ body.moerk .nav{color:#fff}
   <p class="oejen">Det er med i prisen</p>
   <h2>Mere end en ny side</h2>
   <div class="med">
-    <div><b>Flytning uden at miste noget</b><span>Din mail røres ikke. Alle 738 gamle adresser sendes videre, og Google får besked.</span></div>
-    <div><b>SEO</b><span>Alle 64 projekter og praktik på listen til Google, med de ord folk søger på.</span></div>
-    <div><b>12 måneder efter launch</b><span>Fejl rettes uden beregning. Drift, backup og opdateringer er med. Derefter betales driften for 1 år ad gangen.</span></div>
+    <div><b>Flytning uden at miste noget</b><span>Din mail røres ikke. Alle 738 gamle links sender folk videre, og Google får besked.</span></div>
+    <div><b>Bliv fundet på Google</b><span>Alle 64 projekter og praktik kommer på listen til Google, med de ord folk søger på.</span></div>
+    <div><b>12 måneder efter siden går i luften</b><span>Fejl rettes uden beregning. Jeg holder siden kørende, tager sikkerhedskopi og opdaterer. Derefter betales det for 1 år ad gangen.</span></div>
     <div><b>Du ejer det hele</b><span>Domæne, kode, tekster, billeder og video. Du har adgang til alt.</span></div>
     <div><b>Du kan selv rette</b><span>Projekter, priser og datoer. Jeg viser dig hvordan.</span></div>
-    <div><b>Lovkrav</b><span>Cookiebanner og persondatapolitik, og databehandleraftale, hvis du vælger bookingsystem.</span></div>
+    <div><b>Det, loven kræver</b><span>Boksen om cookies, en tekst om, hvordan I passer på oplysninger om folk, og en aftale om de oplysninger, hvis du vælger bookingsystemet.</span></div>
   </div>
   <p class="sm-ny">Video er med, rejseudgifterne betales for sig. Bookingsystemet kan vælges til.</p>
 </section>
@@ -255,7 +289,7 @@ body.moerk .nav{color:#fff}
     <div><b>Bookingerne stopper ikke</b><span>Den gamle side kører, til den nye er testet med rigtige tilmeldinger. Går noget galt ved skiftet, skifter jeg tilbage samme dag.</span></div>
     <div><b>Intet går live uden dit ja</b><span>Siden lover kun det, du selv har skrevet om rejserne. Du godkender ordene.</span></div>
     <div><b>Én fast kontakt</b><span>Jeg sidder på samme kontor som dig. Er jeg ude at spille, svarer jeg på mail og telefon. Svartiden står i aftalen.</span></div>
-    <div><b>Dine data</b><span>Mail og domæne bliver, hvor de er. Oplysninger fra bookingen behandles efter en databehandleraftale.</span></div>
+    <div><b>Dine data</b><span>Jeres mail og webadresse bliver, hvor de er. Oplysningerne fra bookingen passer vi på efter en skriftlig aftale.</span></div>
   </div>
 </section>
 
@@ -264,10 +298,10 @@ body.moerk .nav{color:#fff}
   <h2>Klar i midten af april</h2>
   <ol class="tid">
     <li><small>December</small><b>Tilbud og ja</b><span>Du siger ja til tilbuddet.</span></li>
-    <li class="hun"><small>Januar og februar</small><b>Dine svar</b><span>Spørgsmålene her, adgang til domæne og Google, og dit ja til ordene på siden. Jeg gennemgår din booking med dig på et videomøde.</span></li>
+    <li class="hun"><small>Januar og februar</small><b>Dine svar</b><span>Spørgsmålene her, adgang til jeres webadresse og Google, og dit ja til ordene på siden. Jeg gennemgår din booking med dig på et videomøde.</span></li>
     <li class="os"><small>Marts</small><b>Jeg bygger</b><span>Fokuseret arbejde på siden. Anton optager videoen i marts og april.</span></li>
     <li class="hun"><small>1. til 14. april</small><b>Du tester</b><span>Du prøver siden og booker en rejse. Jeg retter.</span></li>
-    <li class="ud"><small>Torsdag 15. april</small><b>Siden går i luften</b><span>De gamle adresser sendes videre, og jeg følger Google de første uger. Videoen kommer på, når den er klippet.</span></li>
+    <li class="ud"><small>Torsdag 15. april</small><b>Siden går i luften</b><span>De gamle links sender folk videre, og jeg holder øje med Google de første uger. Videoen kommer på, når den er klippet.</span></li>
   </ol>
 </section>
 
@@ -282,9 +316,9 @@ body.moerk .nav{color:#fff}
       <h3>Med i prisen</h3>
       <ul>
         <li>Ny hjemmeside og flytning fra den gamle</li>
-        <li>SEO, så projekterne kan findes</li>
+        <li>Sørger for, at I kan findes på Google</li>
         <li>Video: 15 film og stillbilleder fra én uge ude</li>
-        <li>12 måneders support, drift og backup</li>
+        <li>12 måneders hjælp, drift og sikkerhedskopi</li>
       </ul>
     </div>
     <div class="ikke">
