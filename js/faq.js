@@ -1,4 +1,4 @@
-// Lavet af vaerktoej/lav_faq.py ud fra den gamle sides FAQ. Ret ikke i hånden.
+
 window.FAQ = {
 "emner": [
 "Før du vælger",

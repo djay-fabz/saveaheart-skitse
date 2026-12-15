@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Ny side til Save a Heart | møde 11/12</title>
+<title>Ny side til Save a Heart</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="logo/save-a-heart_favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="logo/save-a-heart_favicon.svg" type="image/svg+xml">
 <style>
-/* Præsentation til mødet med Sanne 11/12. Kun lokalt: mappen må ikke lægges op. Piletaster eller klik skifter slide. */
+
 :root{--blomme:#5e1b50;--orange:#f58a1f;--orange-tekst:#b85a00;--fersken:#feeddd;--sand:#f3ece4;--bg:#faf6f1;--tekst:#2a1a26;--svag:#6b5e68;--linje:#e6dcd8}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--tekst);font-family:Figtree,system-ui,sans-serif;font-size:20px;line-height:1.5}
@@ -130,8 +130,15 @@ body.moerk .nav{color:#fff}
 @media (min-width:901px) and (max-height:740px){.slide>*{zoom:.76}}
 @media (min-width:901px) and (max-height:640px){.slide>*{zoom:.66}}
 .fliser a{position:relative}
-.fliser a .set{position:absolute;top:10px;right:10px;display:none;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:#fff;color:var(--blomme);font-size:14px;font-weight:500;box-shadow:0 1px 3px rgba(42,31,40,.12)}
-.fliser a.er-set .set{display:inline-flex}.fliser a.er-set img{opacity:.75}
+
+.fliser a{display:flex;flex-direction:column}
+.fliser .fl-b{position:relative;display:block;padding:0}.fliser .fl-b:after{content:"";position:absolute;inset:0;background:var(--blomme);opacity:0;transition:opacity .2s}
+.fliser .fl-v{position:absolute;inset:0;z-index:1;display:none;place-items:center;padding:0;color:var(--blomme)}
+.fliser .fl-v svg{width:72px;height:72px;padding:18px;border-radius:50%;background:#fff}
+.fliser .fl-k{margin:auto 18px 18px;padding:0 8px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--blomme);color:#fff;font-weight:600;font-size:17px;border:1px solid var(--blomme)}
+.fliser a.er-set{background:var(--sand);box-shadow:none}
+.fliser a.er-set .fl-b:after{opacity:.6}.fliser a.er-set .fl-b img{filter:grayscale(1)}.fliser a.er-set .fl-v{display:grid}
+.fliser a.er-set .fl-k{background:transparent;color:var(--blomme);border-color:transparent}
 .se-status{margin-top:20px;font-size:18px;color:var(--svag)}.se-status b{color:var(--blomme);font-weight:600}
 .vs-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
 .vs-foto{width:100%;height:min(60vh,640px);object-fit:cover;border-radius:16px;box-shadow:0 1px 3px rgba(42,31,40,.10)}
@@ -150,13 +157,41 @@ body.moerk .nav{color:#fff}
 .slide{padding-bottom:112px}
 .nav{left:0;right:0;bottom:0;padding:12px 16px;justify-content:flex-end;background:var(--bg,#fbf7f3);border-top:1px solid var(--linje,#e6dcd8)}
 }
+
+.har{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:24px;margin-top:36px;max-width:1150px}
+.har b{display:block;font-family:Gabarito;font-weight:600;font-size:64px;line-height:1;color:var(--blomme)}.har span{display:block;margin-top:8px;font-size:18px;color:var(--svag)}
+.har-t{margin:40px 0 0;padding-top:24px;border-top:1px solid var(--linje);font-size:20px;font-weight:600;max-width:1150px}
+.har-l{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px 24px;max-width:1150px;font-size:18px}
+.har-l b{display:inline-block;width:32px;font-family:Gabarito;font-weight:600;color:var(--blomme)}
+.har-n{margin:16px 0 0;font-size:16px;color:var(--svag)}
+.vaelg{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:20px;margin-top:28px;max-width:1250px;align-items:start}
+.vaelg>div{background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 14px rgba(94,27,80,.07);min-height:100%}
+.vaelg h3{font-size:22px;font-weight:600;margin-bottom:16px}
+.vaelg i,.bid i{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:var(--fersken);color:var(--orange-tekst);font:600 16px Gabarito}
+.v-k{display:grid;gap:8px}
+.v-k button{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;padding:8px 14px;border:1px solid var(--linje);border-radius:10px;background:#fff;font:500 17px Figtree,sans-serif;color:var(--tekst);text-align:left;cursor:pointer}
+.v-k button span{color:var(--svag)}.v-k button:hover{border-color:var(--blomme)}
+.v-k button[aria-pressed=true]{background:var(--blomme);border-color:var(--blomme);color:#fff}.v-k button[aria-pressed=true] span{color:#f3e2ee}
+#v-land{grid-template-columns:1fr 1fr}.v-ind{max-width:none;font-size:20px;margin-top:16px}
+.v-svar{margin:24px 0 0;font-size:20px}.v-svar b{font-weight:600;color:var(--blomme)}.v-svar a{color:var(--blomme);margin-left:8px}
+.bid{margin-top:32px;max-width:1150px;background:#fff;border-radius:16px;padding:8px 24px;box-shadow:0 2px 14px rgba(94,27,80,.07)}
+.bid>div{display:grid;grid-template-columns:1fr 1.6fr 1.3fr;gap:24px;padding:16px 0;border-top:1px solid var(--linje);align-items:center;font-size:18px}
+.bid>.bid-h{border-top:0;color:var(--svag);font-size:16px;padding:12px 0 8px}
+.bid b{font:600 22px Gabarito;color:var(--blomme)}
+@media (max-width:900px){
+.lg{grid-template-columns:1fr;gap:40px;margin-top:28px}.lg-stor{height:72px}.lg small{margin-bottom:12px}.lg-smaa,.lg-dom{margin-top:16px}
+.har{grid-template-columns:1fr 1fr;justify-content:stretch}.har b{font-size:44px}.har-l{grid-template-columns:1fr}
+.vaelg{grid-template-columns:1fr;gap:12px}.vaelg>div{padding:16px}.vaelg h3{margin-bottom:12px}.v-k:not(#v-hvad){grid-template-columns:1fr 1fr}.v-k button{padding:8px 12px;font-size:16px}
+.bid{padding:4px 16px}.bid>.bid-h{display:none}.bid>.bid-h+div{border-top:0}.bid>div{grid-template-columns:1fr;gap:6px}
+.bid>div span:nth-child(2):before{content:"Vi: ";color:var(--svag)}.bid>div span:nth-child(3):before{content:"Du: ";color:var(--svag)}
+}
 </style>
 </head>
 <body>
 
 <section class="slide stor forsl">
   <div class="vs-grid"><div>
-  <p class="oejen">Skitse · 14. december 2026</p>
+  <p class="oejen">Skitse · 15. december 2026</p>
   <h1>En ny side til Save a Heart</h1>
   <p class="lead">En ny hjemmeside, bygget på dine egne tekster og 64 projekter. Og film fra et af jeres projekter derude.</p>
   <p class="navne">Oscar og Anton</p>
@@ -165,11 +200,54 @@ body.moerk .nav{color:#fff}
 </section>
 
 <section class="slide">
+  
+  <p class="oejen">Din side i dag</p>
+  <h2>Det her har du, og det hele kommer med</h2>
+  <div class="har">
+    <div><b>64</b><span>projekter</span></div>
+    <div><b>14</b><span>lande</span></div>
+    <div><b>20</b><span>praktiksteder</span></div>
+    <div><b>70</b><span>spørgsmål med svar</span></div>
+    <div><b>213</b><span>artikler, mest fra frivillige</span></div>
+  </div>
+  <p class="har-t">Det kan man lave hos dig, og så mange projekter er der</p>
+  <ul class="har-l"><li><b>20</b> Børn og unge</li><li><b>14</b> Undervisning</li><li><b>11</b> Fysio- og ergoterapi</li><li><b>10</b> Sygepleje og medicin</li><li><b>6</b> Handicappede børn</li><li><b>6</b> Dyr</li><li><b>5</b> Jordemoder</li><li><b>4</b> Administration og jura</li><li><b>4</b> Sport</li><li><b>4</b> Bioanalytiker</li><li><b>4</b> Radiograf</li><li><b>3</b> Ernæring og sundhed</li><li><b>2</b> Socialrådgiver</li><li><b>1</b> HIV/AIDS</li></ul>
+  <p class="har-n">Nogle projekter står under mere end ét område.</p>
+</section>
+
+<section class="slide">
+  
+  <p class="oejen">Find en rejse</p>
+  <h2>Man vælger lidt ad gangen</h2>
+  <p class="lead v-ind">I dag møder man 12 lande og 14 interesser på én gang. Nu starter man bare med en verdensdel. Prøv selv at trykke.</p>
+  <div class="vaelg" id="vaelg">
+    <div><h3><i>1</i>Hvor i verden?</h3><div class="v-k" id="v-del"></div></div>
+    <div><h3><i>2</i>Hvilket land?</h3><div class="v-k" id="v-land"></div></div>
+    <div><h3><i>3</i>Hvad vil du lave?</h3><div class="v-k" id="v-hvad"></div></div>
+  </div>
+  <p class="v-svar" id="v-svar" aria-live="polite"></p>
+</section>
+
+<section class="slide">
+  
+  <p class="oejen">Sådan gør vi</p>
+  <h2>En stor opgave, delt i fem små</h2>
+  <div class="bid">
+    <div class="bid-h"><span></span><span>Det gør vi</span><span>Det gør du</span></div>
+    <div><b><i>1</i>Projekterne</b><span>Flytter alle 64 med tekster, priser, datoer og billeder.</span><span>Læser dem igennem og siger ja.</span></div>
+    <div><b><i>2</i>Find en rejse</b><span>Gør det nemt at vælge sted og projekt.</span><span>Prøver, om du kan finde det hele.</span></div>
+    <div><b><i>3</i>Tilmeldingen</b><span>Laver 36 spørgsmål på én side om til 8 korte trin.</span><span>Fortæller, hvad dine partnere skal vide.</span></div>
+    <div><b><i>4</i>Google</b><span>Sørger for, at de gamle links stadig virker.</span><span>Giver os adgang.</span></div>
+    <div><b><i>5</i>Filmene</b><span>Anton rejser ud og laver 15 film.</span><span>Vælger stedet sammen med os.</span></div>
+  </div>
+</section>
+
+<section class="slide">
   <p class="oejen">Hvem gør hvad</p>
   <h2>To personer, én aftale</h2>
   <div class="to">
     <div><h3>Oscar · hjemmesiden</h3>
-      <!-- Kilde: Oscar 14/12: "jeg er jo dj men har lavet Tinas hjemmeside og hendes bookingprocess helt forfra" -->
+      
       <p class="to-om">Til daglig DJ. Har lavet Silkeborg Caminoens hjemmeside og hele deres booking helt forfra.</p><ul>
       <li>Designer og bygger hele siden</li>
       <li>Flytter den gamle side, uden at du mister noget</li>
@@ -187,7 +265,7 @@ body.moerk .nav{color:#fff}
 </section>
 
 <section class="slide vs">
-  <!-- Kilde: Antons mail 10/12 kl. 19.03 ("Info om videodelen til Save A Heart"): "Med video kan de se stedet, menneskerne og hverdagen, før de melder sig til", "filmet dér, hvor det sker, med deres egne frivillige og projekter", pakke 3 = 15 film og stillbilleder på én uge, "Cape Town er bare mit forslag". Optagelse marts-april: Oscar 10/12. -->
+  
   <div class="vs-grid"><div>
   <p class="oejen">Video · Anton, Map Media</p>
   <h1 class="vh">Anton rejser ud til jeres projekt og filmer</h1>
@@ -224,7 +302,7 @@ body.moerk .nav{color:#fff}
 </section>
 
 <section class="slide">
-  <!-- Før: 36 spørgsmål på én side (talt med script i gammel-side/booking/bestil-rejse-formular.html). Efter: felter pr. trin i skitse/tilmelding.html, talt med script 10/12. Rejse, dato og uger er udfyldt fra projektsiden. -->
+  
   <p class="oejen">Før og efter · booking</p>
   <h2>Samme oplysninger, højst 6 spørgsmål ad gangen</h2>
   <div class="bk2">
@@ -237,23 +315,25 @@ body.moerk .nav{color:#fff}
 </section>
 
 <section class="slide">
-  <!-- Kilde: Antons logopakke (logopakke/, LAES-MIG.txt) og det gamle logo fra saveaheart.dk (gammel-side/billeder/9ac1c8_logo.png). Grundene er Oscars (14/12). -->
-  <p class="oejen">Nyt logo</p>
-  <h2>Samme idé, nemmere at se</h2>
+  
+  
+  <p class="oejen">Dit logo</p>
+  <h2>Behold dit logo, eller gør det skarpere</h2>
   <div class="lg">
-    <div><small>I dag</small>
+    <div><small>Dit logo i dag</small>
       <img class="lg-stor" src="logo/gammelt-logo.png" alt="Det gamle logo">
-      <!-- Ikonet er hentet fra saveaheart.dk 15/12-2026 (favicon.ico, 16 x 16 punkter), samme som på Google --><div class="lg-smaa"><img class="lg-ikon" src="logo/gammelt-fane-ikon.png" alt=""><span>Ikonet på Google og i fanen</span></div>
+      <div class="lg-smaa"><img class="lg-ikon" src="logo/gammelt-fane-ikon.png" alt=""><span>Ikonet på Google og i fanen</span></div>
       <p class="lg-dom">To figurer, der danner et hjerte. På Google bliver ikonet sløret, og den tynde skrift er svær at læse, når logoet er lille.</p></div>
-    <div><small>Nyt</small>
+    <div><small>Et forslag</small>
       <img class="lg-stor" src="logo/save-a-heart_vandret-med-undertekst_farve.svg" alt="Det nye logo med by committing yours">
       <div class="lg-smaa"><img class="lg-ikon" src="logo/save-a-heart_maerke_farve.svg" alt=""><span>Ikonet på Google og i fanen</span></div>
       <p class="lg-dom">Stadig to figurer og et hjerte, men tegnet enklere, så det er skarpt, også når det er lille. "By committing yours" er med, når logoet er stort.</p></div>
   </div>
+  <p class="sm-ny">Du bestemmer. Er du glad for det, du har, bruger vi det på den nye side.</p>
 </section>
 
 <section class="slide">
-  <!-- Før: saveaheart.dk/sitemap.xml 10/12-2026 (gammel-side/alle-adresser.txt), 394 adresser: 324 /mcalendar, 70 andre: 47 rejseberetninger og nyheder (31 mnews + 16), 23 andre (15 landesider sendes til projekter.html, 3 testsider, forside, FAQ, om os, persondatapolitik, søgeside), se seo/adresser.csv. Rejseberetninger er med i tilbuddet (tilbud-hjemmeside-udkast.md linje 11), 0 projektsider (talt med script 11/12). Efter: 64 projektsider + 5 faste sider i skitsen (forside, projekter, find projekt, praktik, FAQ). -->
+  
   <p class="oejen">Google</p>
   <h2>Alle 64 projekter kan findes på Google</h2>
   <div class="fe">
@@ -278,35 +358,20 @@ body.moerk .nav{color:#fff}
 </section>
 
 <section class="slide">
-  <!-- Kilde: Antons mail 10/12 kl. 19.03 ("Info om videodelen til Save A Heart"). Sætningerne er hans, forkortet. -->
+  
   <p class="oejen">Video · Anton, Map Media</p>
-  <h2>Se stedet, før man melder sig</h2>
+  <h2>15 film og billeder fra én tur</h2>
   <div class="med fire">
-    <div><b>Forsidevideo</b><span>Det første, man ser. Viser på få sekunder, hvad Save a Heart laver.</span></div>
-    <div><b>Profilfilm</b><span>Hvem Save a Heart er, og hvorfor man trygt kan rejse med dem.</span></div>
-    <div><b>Film om et projekt</b><span>Tæt på en frivillig eller et projekt. Ligger på siden om netop det projekt.</span></div>
-    <div><b>Videoer til sociale medier</b><span>Korte og lodrette. Fanger folk på Instagram og Facebook og sender dem videre til siden.</span></div>
+    <div><b>1 film til forsiden</b><span>Det første, man ser. Viser på få sekunder, hvad Save a Heart laver.</span></div>
+    <div><b>1 film om Save a Heart</b><span>Hvem I er, og hvorfor man trygt kan rejse med jer.</span></div>
+    <div><b>5 film om projekter</b><span>Fem projekter får hver sin film, som ligger på siden om netop det projekt.</span></div>
+    <div><b>8 korte film til Instagram og Facebook</b><span>De fanger folk og sender dem videre til siden.</span></div>
   </div>
-  <p class="sm-ny">Det gør både den frivillige og forældrene mere trygge. Filmene kan også bruges i opslag, annoncer, nyhedsbreve og på dine Kick-Off-kurser.</p>
+  <p class="sm-ny">Rejsen er med i prisen, og vi vælger stedet sammen. Antons forslag er Cape Town. Han filmer i marts og april.</p>
 </section>
 
 <section class="slide">
-  <!-- Kilde: Antons mail 10/12, pakke 3. Oscar 10/12: kun én videopakke i den samlede pris, den største. Optagelse marts-april: Oscar 10/12. Rejsen med i prisen til ét projekt, som vi vælger sammen: Oscar 14/12 ("som de vælger sammen er fint"). -->
-  <p class="oejen">Video · en uge ude</p>
-  <h2>15 film og stillbilleder fra én tur</h2>
-  <div class="med">
-    <div><b>5 casevideoer</b><span>Fem projekter får hver sin film.</span></div>
-    <div><b>8 videoer til sociale medier</b><span>Til Instagram, Facebook og annoncer.</span></div>
-    <div><b>Forsidevideo og profilfilm</b><span>Til forsiden og til at fortælle, hvem Save a Heart er.</span></div>
-    <div><b>Stillbilleder</b><span>Til hjemmesiden, sociale medier og annoncer.</span></div>
-    <div><b>Dine egne folk</b><span>Filmet dér, hvor det sker, med dine frivillige og projekter.</span></div>
-    <div><b>Én, der filmer og klipper</b><span>Så det hele hænger sammen.</span></div>
-  </div>
-  <p class="sm-ny">Rejsen er med i prisen. Vi vælger projektet sammen, og Antons forslag er Cape Town. Optages i marts og april.</p>
-</section>
-
-<section class="slide">
-  <!-- Oscar 10/12: "perfekt" til tjeklisten i tilbud-hjemmeside-udkast.md (support 12 mdr., drift år 1 med, derefter 1 år ad gangen). Ingen priser her. -->
+  
   <p class="oejen">Det er med i prisen</p>
   <h2>Mere end en ny side</h2>
   <div class="med">
@@ -321,7 +386,7 @@ body.moerk .nav{color:#fff}
 </section>
 
 <section class="slide">
-  <!-- Oscar 10/12: "Ja, lav sliden" (det, vi tager ansvaret for, så Sanne er tryg). Svartid: står i aftalen (tilbud-hjemmeside-udkast.md). -->
+  
   <p class="oejen">Så du kan sove roligt</p>
   <h2>Det tager jeg ansvaret for</h2>
   <div class="med fire">
@@ -345,11 +410,10 @@ body.moerk .nav{color:#fff}
 </section>
 
 <section class="slide">
-  <!-- Prisen: Oscar 10/12 "sig prisen på mødet", én samlet pakke. Oscar 10/12: "Ja, 175.000" (hjemmeside 100.000 + Antons pakke 3 75.000), ekskl. moms; med moms regnet med script.
-       Video = Antons pakke 3 (mail 10/12). Rejsen med i prisen: Oscar 14/12. Bookingsystem: tilvalg efter videomødet (tilbud-hjemmeside-udkast.md). Drift år 1 med, derefter 1 år ad gangen: Oscar 10/12. -->
+  
   <p class="oejen">Prisen</p>
   <h2>Én pris for det hele</h2>
-  <div class="pris-tal"><b>175.000 kr.</b><span>ekskl. moms<br>218.750 kr. med moms</span></div>
+  <div class="pris-tal"><b>185.000 kr.</b><span>ekskl. moms<br>231.250 kr. med moms</span></div>
   <div class="pris-k">
     <div>
       <h3>Med i prisen</h3>
@@ -382,6 +446,8 @@ body.moerk .nav{color:#fff}
       <li>Skal man kunne betale på siden, eller kun tilmelde sig?</li>
     </ul></div>
     <div><h3>Praktik og tekster</h3><ul>
+      <li>Vil du beholde dit logo, eller skal vi bruge forslaget?</li>
+      <li>Ghana og Zambia mangler i listen over lande på din side i dag. Skal de med?</li>
       <li>Kan man tage praktik på alle projekter eller kun på de 20?</li>
       <li>4 praktiksteder nævner ingen uddannelse. Hvem kan komme?</li>
       <li>Ordene i boksene "Det er med i prisen" er vores. Er de rigtige?</li>
@@ -402,7 +468,29 @@ body.moerk .nav{color:#fff}
 <div class="nav"><span id="nr"></span><button id="tilbage" aria-label="Forrige slide">‹</button><button id="frem" aria-label="Næste slide">›</button><button id="fuld" title="Tast F">Fuld skærm</button></div>
 <img class="logo" id="logo" src="logo/save-a-heart_vandret_farve.svg" alt="Save a Heart">
 
+<script src="js/data.js"></script><script src="js/side.js?v=21"></script>
 <script>
+
+(() => {
+  const DEL = {Afrika:['Tanzania','Sydafrika','Zimbabwe','Uganda','Ghana','Kenya','Zambia'], Asien:['Cambodja','Nepal','Vietnam','Thailand','Sri Lanka'], Sydamerika:['Peru','Ecuador']};
+  const {HVAD, iOmr} = window.SAHU, P = window.SAH.projekter, $ = id => document.getElementById(id), v = {del: 'Afrika', land: 'Sydafrika', hvad: ''};
+  const knap = (k, t, n) => `<button type="button" data-k="${k}" data-v="${t}" aria-pressed="${v[k] === t}">${t}<span>${n}</span></button>`;
+  function tegn(){
+    const iDel = P.filter(p => DEL[v.del].includes(p.land)), iLand = v.land ? iDel.filter(p => p.land === v.land) : iDel;
+    const om = {}; Object.keys(HVAD).forEach(h => { const n = iLand.filter(p => iOmr(p, h)).length; if (n) om[h] = n; }); 
+    if (v.hvad && !om[v.hvad]) v.hvad = '';
+    const n = v.hvad ? om[v.hvad] : iLand.length;
+    $('v-del').innerHTML = Object.keys(DEL).map(d => knap('del', d, P.filter(p => DEL[d].includes(p.land)).length)).join('');
+    $('v-land').innerHTML = DEL[v.del].map(l => knap('land', l, P.filter(p => p.land === l).length)).join('');
+    $('v-hvad').innerHTML = Object.keys(om).map(o => knap('hvad', o, om[o])).join('');
+    const u = new URLSearchParams({land: v.land || v.del}); if (v.hvad) u.set('omr', v.hvad);
+    $('v-svar').innerHTML = `<b>${n} ${n === 1 ? 'projekt' : 'projekter'}</b> i ${v.land || v.del}${v.hvad ? ', ' + v.hvad.toLowerCase() : ''}. <a href="projekter.html?${u}" target="_blank" rel="noopener">Se dem i skitsen</a>`;
+  }
+  $('vaelg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const {k, v: t} = b.dataset;
+    v[k] = v[k] === t && k !== 'del' ? '' : t; if (k === 'del') { v.land = ''; v.hvad = ''; }
+    tegn(); const ny = $('vaelg').querySelector(`[data-k="${k}"][data-v="${t}"]`); if (ny) ny.focus({preventScroll: true}); });
+  tegn();
+})();
 const S = [...document.querySelectorAll('.slide')], logo = document.getElementById('logo');
 let i = Math.min(Math.max(parseInt(location.hash.slice(1)) - 1 || 0, 0), S.length - 1);
 function vis(){
@@ -417,17 +505,18 @@ document.getElementById('frem').onclick = () => gaa(1);
 document.getElementById('tilbage').onclick = () => gaa(-1);
 const fuld = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 document.getElementById('fuld').onclick = fuld;
-addEventListener('keydown', e => { if (e.key === 'f' || e.key === 'F') fuld(); if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); gaa(1); } if (['ArrowLeft', 'PageUp'].includes(e.key)) gaa(-1); });
-// Stryg til siden på telefon
+addEventListener('keydown', e => { if (e.key === ' ' && e.target.closest('button,a')) return; if (e.key === 'f' || e.key === 'F') fuld(); if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); gaa(1); } if (['ArrowLeft', 'PageUp'].includes(e.key)) gaa(-1); });
+
 let x0 = null;
 addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
 addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) gaa(dx < 0 ? 1 : -1); x0 = null; });
-// Skitse-kortene: åbner i ny fane og huskes som set (kun i hendes egen browser)
+
 (function(){
   const N='sah-set', kort=[...document.querySelectorAll('.fliser a[data-se]')], st=document.querySelector('.se-status');
   const hent=()=>{try{return JSON.parse(localStorage.getItem(N)||'[]')}catch(e){return []}};
-  kort.forEach(a=>a.insertAdjacentHTML('beforeend','<span class="set"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Set</span>'));
-  function opdater(){const set=hent();let n=0;kort.forEach(a=>{const ja=set.includes(a.dataset.se);a.classList.toggle('er-set',ja);if(ja)n++});
+  const HAK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  kort.forEach(a=>{const b=document.createElement('span');b.className='fl-b';const im=a.querySelector('img');im.before(b);b.append(im);b.insertAdjacentHTML('beforeend','<span class="fl-v">'+HAK+'</span>');a.insertAdjacentHTML('beforeend','<span class="fl-k"></span>')});
+  function opdater(){const set=hent();let n=0;kort.forEach(a=>{const ja=set.includes(a.dataset.se);a.classList.toggle('er-set',ja);a.querySelector('.fl-k').textContent=ja?'Set. Åbn igen':'Åbn';if(ja)n++});
     if(!st)return; st.innerHTML=n===0?'Tryk på hver af dem. De åbner i en ny fane, så du kan komme tilbage hertil.':n<kort.length?'<b>'+n+' af '+kort.length+' set.</b> Tryk på de andre for at se dem.':'<b>Du har set alle '+kort.length+'.</b>';}
   kort.forEach(a=>a.addEventListener('click',()=>{const set=hent();if(!set.includes(a.dataset.se)){set.push(a.dataset.se);try{localStorage.setItem(N,JSON.stringify(set))}catch(e){}}opdater()}));
   addEventListener('focus',opdater);opdater();

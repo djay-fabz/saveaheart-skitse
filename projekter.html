@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="da">
-<head>
-<meta name="robots" content="noindex,nofollow">
+<head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Find dit projekt | Save a Heart</title>
@@ -10,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="logo/save-a-heart_favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="logo/save-a-heart_favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="stil.css?v=25">
+<link rel="stylesheet" href="stil.css?v=32">
 </head>
 <body>
 <header class="top"><div class="hd">
@@ -58,7 +57,7 @@
   </div>
   <div class="ret">Skitse 10/12-2026. Ikke den rigtige side.</div>
 </div></footer>
-<script src="js/data.js"></script><script src="js/praktik.js?v=3"></script><script src="js/side.js?v=20"></script>
+<script src="js/data.js"></script><script src="js/praktik.js?v=3"></script><script src="js/side.js?v=21"></script>
 <script>
 {
 const D = window.SAH, {kr, dato, naeste, esc, iDag} = window.SAHU;
@@ -71,9 +70,9 @@ const maaneder = [];
   maaneder.push(m.getFullYear() + '-' + String(m.getMonth() + 1).padStart(2, '0')); } }
 const mNavn = m => new Date(m + '-15T12:00:00').toLocaleDateString('da-DK', {month: 'long', year: 'numeric'});
 
-// Valgene i felterne. Antallet regnes ud fra de ANDRE valg, så man kun kan vælge det, der giver projekter.
-// Et valg med 0 bliver gråt, rykker nederst og kan ikke vælges.
-// Verdensdele øverst i Land: ét tryk for "jeg vil til Afrika" (samme inddeling som guiden)
+
+
+
 const DEL = {Afrika:['Tanzania','Sydafrika','Zimbabwe','Uganda','Ghana','Kenya','Zambia'], Asien:['Cambodja','Nepal','Vietnam','Thailand','Sri Lanka'], Sydamerika:['Peru','Ecuador']};
 const DELE = Object.keys(DEL);
 const {HVAD, iOmr, omrValg} = window.SAHU;
@@ -84,7 +83,7 @@ const PAS = {
 };
 const FELT = {land: 'f-land', omr: 'f-omr', tid: 'f-tid'};
 const valgNu = () => ({land: $('f-land').value, omr: $('f-omr').value, tid: $('f-tid').value});
-// projekter, der passer på alle valg undtagen ét felt
+
 const udenFelt = k => { const v = valgNu(); return D.projekter.filter(p => Object.keys(PAS).every(x => x === k || !v[x] || PAS[x](p, v[x]))); };
 function byg(k, alleTekst, liste, navn, ekstra){
   const sel = $(FELT[k]), nu = sel.value, grund = udenFelt(k);
@@ -92,12 +91,12 @@ function byg(k, alleTekst, liste, navn, ekstra){
   const ja = rk.filter(x => x.n), nej = rk.filter(x => !x.n);
   sel.innerHTML = `<option value="" data-antal="${grund.length}">${alleTekst}</option>` +
     ja.map((x, i) => `<option value="${esc(x.v)}" ${(k === 'land' && !DEL[x.v] && i > 0 && DEL[ja[i-1].v]) ? 'data-skille="1"' : ''} data-antal="${x.n}">${esc(navn(x.v))}</option>`).join('') +
-    // det valgte bliver stående, selv om det giver 0 (fx fra et link); resten med 0 skjules og nævnes i én linje
+    
     nej.filter(x => x.v === nu).map(x => `<option value="${esc(x.v)}" data-antal="0">${esc(navn(x.v))}</option>`).join('') +
     (nej.filter(x => !DEL[x.v]).length ? `<option disabled value="__note" data-note="${esc(noteTekst(k, nej.filter(x => !DEL[x.v]).length))}"></option>` : '');
   sel.value = nu;
 }
-// "6 lande har ikke administration og jura" — siger hvorfor de mangler
+
 function noteTekst(k, n){
   const v = valgNu(), hvad = [];
   if (k !== 'omr' && v.omr) hvad.push('inden for ' + v.omr.toLowerCase());
@@ -108,10 +107,10 @@ function noteTekst(k, n){
 }
 function opdaterValg(){
   byg('land', 'Hele verden', DELE.concat(lande), v => v, '');
-  { const sel = $('f-omr'), nu = sel.value; sel.innerHTML = omrValg(udenFelt('omr'), nu); sel.value = nu; } // de 5 fra guiden + fag
+  { const sel = $('f-omr'), nu = sel.value; sel.innerHTML = omrValg(udenFelt('omr'), nu); sel.value = nu; } 
   byg('tid', 'Alle datoer', maaneder, mNavn, ' med afrejse');
 }
-// første gang: alle valg, så adressens valg kan sættes
+
 $('f-land').innerHTML = '<option value=""></option>' + DELE.concat(lande).map(l => `<option>${esc(l)}</option>`).join('');
 $('f-omr').innerHTML = '<option value=""></option>' + Object.keys(HVAD).concat(D.omraader).map(o => `<option>${esc(o)}</option>`).join('');
 $('f-tid').innerHTML = '<option value=""></option>' + maaneder.map(m => `<option value="${m}"></option>`).join('');
@@ -127,7 +126,7 @@ function vis(){
   const land = $('f-land').value, omr = $('f-omr').value, tid = $('f-tid').value, sort = $('f-sort').value;
   let liste = D.projekter.filter(p => (!land || PAS.land(p, land)) && (!omr || PAS.omr(p, omr)) &&
     (!tid || p.datoer.some(d => d.startsWith(tid))));
-  const n = p => naeste(p) || '9999', pr = p => p.priser[0] ? p.priser[0].kr : 1e9; // samme pris som kortet viser ("Fra ... kr."), ikke pr. uge
+  const n = p => naeste(p) || '9999', pr = p => p.priser[0] ? p.priser[0].kr : 1e9; 
   liste.sort(sort === 'pris' ? (a, b) => pr(a) - pr(b) : sort === 'navn' ? (a, b) => a.navn.localeCompare(b.navn, 'da') : (a, b) => n(a).localeCompare(n(b)));
   $('res-titel').textContent = (omr || 'Alle projekter') + (land ? ' i ' + land : '');
   $('res-antal').textContent = flertal(liste.length, 'projekt', 'projekter') + (tid ? ' med afrejse i ' + mNavn(tid) : '') +
@@ -136,7 +135,7 @@ function vis(){
     <p>Der er ingen projekter${omr ? ' inden for ' + esc(omr.toLowerCase()) : ''}${land ? ' i ' + esc(land) : ''}${tid ? ' med afrejse i ' + mNavn(tid) : ''}.</p>
     <button class="kn lys" type="button" id="nulstil">Vis alle projekter</button></div>`;
   const nu = $('nulstil'); if (nu) nu.onclick = () => ['f-land','f-omr','f-tid'].forEach(i => { $(i).value = ''; $(i).dispatchEvent(new Event('change')); });
-  // Adressen følger valgene, så man kan gå tilbage og dele søgningen
+  
   const u = new URLSearchParams(); if (land) u.set('land', land); if (omr) u.set('omr', omr); if (tid) u.set('tid', tid); if (sort !== 'afrejse') u.set('sort', sort);
   history.replaceState(null, '', 'projekter.html' + (u.toString() ? '?' + u : ''));
 }
@@ -145,6 +144,6 @@ $('filter').onsubmit = e => e.preventDefault();
 vis();
 }
 </script>
-<script src="js/komponenter.js?v=7"></script>
+<script src="js/komponenter.js?v=8"></script>
 </body>
 </html>

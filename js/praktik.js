@@ -1,8 +1,8 @@
-// Praktik: hvilke projekter hendes egen tekst kalder egnet til praktik, og for hvilke uddannelser.
-// Hvert projekt har kilden (hendes sætninger) med. Fag tilføjes kun, når en sætning nævner faget.
-// Tjekkes af vaerktoej/tjek_fakta.js (Oscar 10/12: "du må aldrig gætte").
-// Siger teksten både "særligt relevant for" og "Vi godkender udelukkende", vinder "udelukkende" (Oscar 10/12, Hospital i Tanzania).
-// SUNDHED: hendes sætning siger "sundhedsfaglig uddannelse" uden at nævne fag.
+
+
+
+
+
 window.SAHP = {
   fag: ['Sygeplejerske', 'Medicin', 'Jordemoder', 'Fysioterapeut', 'Ergoterapeut', 'Bioanalytiker', 'Ernæring og sundhed', 'Administration og marketing'],
   sundhed: ['Sygeplejerske', 'Medicin', 'Jordemoder', 'Fysioterapeut', 'Ergoterapeut', 'Bioanalytiker'],
@@ -29,10 +29,10 @@ window.SAHP = {
     'ngo-i-vietnam': {fag: [], kilde: ['Som frivillig eller praktikant bliver du en aktiv del af arbejdet, hvor du bidrager til konkrete indsatser, der skal styrke børns levevilkår og give dem bedre muligheder for uddannelse.']},
   },
 };
-// Projekter, der passer til et fag (SUNDHED tæller for alle sundhedsfag)
+
 window.SAHP.passer = (id, fag) => { const x = window.SAHP.projekter[id]; if (!x) return false; if (!fag) return true;
   return x.fag.includes(fag) || (x.fag.includes('SUNDHED') && window.SAHP.sundhed.includes(fag)); };
-// "sygeplejerske-, medicin- og jordemoderstuderende", som hun selv skriver det
+
 window.SAHP.hvem = x => {
   if (x.fag.includes('SUNDHED')) return 'studerende på sundhedsfaglige uddannelser';
   const s = x.fag.filter(f => !/ og /.test(f)).map(f => f.toLowerCase()), a = x.fag.filter(f => / og /.test(f)).map(f => 'studerende i ' + f.toLowerCase());

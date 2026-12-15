@@ -1,7 +1,7 @@
-// Fælles vælger (dropdown) og kalender. Regler: skitse/designregler.md.
-// Bygger ovenpå en almindelig <select class="pynt">, så sidens egen kode stadig bare læser select.value
-// og lytter på "change". data-label = lille overskrift i feltet, data-vis="kalender" = datovælger,
-// <option data-sub="..."> = lille undertekst i listen.
+
+
+
+
 (function(){
 const tlf = () => matchMedia('(max-width:820px)').matches;
 const kortDato = s => new Date(s+'T12:00:00').toLocaleDateString('da-DK', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
@@ -17,7 +17,7 @@ document.addEventListener('keydown', e => {
   const a = document.querySelector('.vlg.aaben'); luk(); if (a) a.querySelector('.vlg-knap').focus();
 });
 
-// Overskrift i kalenderen ud fra datoerne: ikke alle projekter starter om onsdagen
+
 function tekstOm(vals){
   const dage = [...new Set(vals.map(d => new Date(d+'T12:00:00').toLocaleDateString('da-DK',{weekday:'long'})))];
   return dage.length === 1 ? `Ankomst er altid en ${dage[0]}` : 'Vælg en af de mulige ankomstdage';
@@ -31,7 +31,7 @@ function pynt(sel){
     <div class="vlg-pop" role="${kal?'dialog':'listbox'}" aria-label="${sel.dataset.label || ''}"></div>`;
   sel.before(v); v.append(sel); sel.hidden = true;
   const knap = v.querySelector('.vlg-knap'), pop = v.querySelector('.vlg-pop'), vaerdi = v.querySelector('.vlg-vaerdi');
-  let maaned = null; // første viste måned i kalenderen
+  let maaned = null; 
 
   function vis(){ const o = sel.selectedOptions[0]; vaerdi.textContent = o ? (kal ? kortDato(o.value) : o.text) : ''; }
   function vaelg(x){ sel.value = x; sel.dispatchEvent(new Event('change', {bubbles:true})); vis(); luk(); knap.focus(); }
@@ -64,7 +64,7 @@ function pynt(sel){
       }
       html += '</div></div>';
     }
-    pop.innerHTML = html + '</div>';
+    pop.innerHTML = html + '</div>' + (sel.dataset.fod ? `<p class="kal-fod">${sel.dataset.fod}</p>` : '');
   }
   const tegn = () => kal ? tegnKalender() : tegnListe();
 
@@ -92,7 +92,7 @@ function pynt(sel){
 }
 document.querySelectorAll('select.pynt').forEach(pynt);
 
-// Telefon: "Vælg dato" i bunden åbner bookingboksen som et ark nedefra
+
 const mb = document.querySelector('.mobilbar a[href="#book"]'), boks = document.getElementById('book');
 if (mb && boks){
   const lukArk = () => document.body.classList.remove('book-aaben');

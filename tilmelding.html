@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="da">
-<head>
-<meta name="robots" content="noindex,nofollow">
+<head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Book din plads | Save a Heart</title>
@@ -9,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="logo/save-a-heart_favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="logo/save-a-heart_favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="stil.css?v=25">
+<link rel="stylesheet" href="stil.css?v=32">
 </head>
 <body>
 <header class="top"><div class="hd">
@@ -17,8 +16,7 @@
   <nav class="hov" aria-label="Hovedmenu"><a href="projekt.html">Tilbage til projektet</a></nav>
 </div></header>
 
-<!-- Tilmeldingen som et løbebånd (Oscar 10/12): man ser kun det trin, man er i, og navnet på det næste.
-     Felterne er de samme 37 som Save a Hearts nuværende formular (msiteform 2197), delt i 8 små trin. -->
+
 <main class="w tf-side">
   <h1 class="tf-h1">Book din plads</h1>
 
@@ -30,7 +28,7 @@
   <div class="t-krop">
     <form class="formkort tf" id="form" novalidate>
 
-      <!-- 0. Klar -->
+      
       <section class="tf-trin" data-navn="Før du går i gang">
         <h2>Før du går i gang</h2>
         <p class="hj">Bookingen tager 8 små trin. Hav det her klar, så du ikke går i stå undervejs.</p>
@@ -55,7 +53,7 @@
         <p class="tf-ok" id="klar-ok" hidden>Det er helt i orden. Du kan godt gå i gang nu og finde resten undervejs.</p>
       </section>
 
-      <!-- 1. Din rejse -->
+      
       <section class="tf-trin" data-navn="Din rejse" hidden>
         <h2>Din rejse</h2>
         <p class="hj">Tjek at dato og længde passer. Du kan ændre dem her.</p>
@@ -66,7 +64,7 @@
         <label class="felt" id="kost-tekst" hidden><span>Hvilke?</span><input name="kosttekst" placeholder="Fx vegetar eller glutenfri"></label>
       </section>
 
-      <!-- 2. Om dig -->
+      
       <section class="tf-trin" data-navn="Om dig" hidden>
         <h2>Om dig</h2>
         <label class="felt"><span>Fulde navn</span><input name="navn" autocomplete="name" required></label>
@@ -76,7 +74,7 @@
           <div class="valg2"><label><input type="radio" name="koen" value="Kvinde" required>Kvinde</label><label><input type="radio" name="koen" value="Mand">Mand</label><label><input type="radio" name="koen" value="Ønsker ikke at oplyse">Ønsker ikke at oplyse</label></div></div>
       </section>
 
-      <!-- 3. Helbred -->
+      
       <section class="tf-trin" data-navn="Helbred og straffeattest" hidden>
         <h2>Helbred og straffeattest</h2>
         <p class="hj">To hurtige ja eller nej.</p>
@@ -89,7 +87,7 @@
         <p class="tf-ok" id="straf-nej" hidden>Ring til os på <a href="tel:+4571995343">71 99 53 43</a>, så taler vi om det.</p>
       </section>
 
-      <!-- 4. Sprog -->
+      
       <section class="tf-trin" data-navn="Sprog" hidden>
         <h2>Sprog</h2>
         <div class="felt"><span>Hvor godt taler du engelsk?</span>
@@ -109,7 +107,7 @@
         </div>
       </section>
 
-      <!-- 5. Kontakt -->
+      
       <section class="tf-trin" data-navn="Sådan får vi fat i dig" hidden>
         <h2>Hvor kan vi skrive og ringe?</h2>
         <div class="r2">
@@ -123,7 +121,7 @@
         </div>
       </section>
 
-      <!-- 6. Nødkontakt -->
+      
       <section class="tf-trin" data-navn="Din nødkontakt" hidden>
         <h2>Din nødkontakt</h2>
         <p class="hj">Den, vi ringer til, hvis der sker noget, mens du er afsted.</p>
@@ -137,7 +135,7 @@
         <label class="felt" id="rel-andet" hidden><span>Hvem?</span><input name="reltekst"></label>
       </section>
 
-      <!-- 7. Lidt om dig -->
+      
       <section class="tf-trin" data-navn="Lidt om dig" hidden>
         <h2>Lidt om dig</h2>
         <p class="hj">Det bruger vores partner til at tage godt imod dig.</p>
@@ -150,7 +148,7 @@
         <label class="felt"><span>Andet, vi skal vide? <i>valgfri</i></span><input name="kommentar"></label>
       </section>
 
-      <!-- 8. Forsikring og betaling -->
+      
       <section class="tf-trin" data-navn="Forsikring og betaling" hidden>
         <h2>Forsikring og betaling</h2>
         <div class="felt"><span>Vil du have en afbestillingsforsikring på opholdet? <button type="button" class="tf-hj" aria-expanded="false" aria-controls="hj-afb" aria-label="Hjælp">?</button></span>
@@ -177,7 +175,7 @@
       <button type="button" class="tf-demo" id="demo">Skitse: udfyld trinnet med et eksempel</button>
     </form>
 
-    <!-- Tak -->
+    
     <section class="formkort tf-tak" id="tak" hidden>
       <div class="tak-bill"><img id="tak-bill" alt=""><div class="tf-tak-ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
       <div class="tak-krop">
@@ -217,7 +215,7 @@
     </aside>
   </div>
 </main>
-<script src="js/data.js"></script><script src="js/side.js?v=20"></script>
+<script src="js/data.js"></script><script src="js/side.js?v=21"></script>
 <script>
 {
 const {kr, dato, projekt, iDag} = window.SAHU;
@@ -225,7 +223,7 @@ const $ = id => document.getElementById(id);
 const q = new URLSearchParams(location.search);
 const p = projekt(q.get('p') || 'boernehjem-i-kenya');
 const k = p.kort || {};
-// Spansk og sprogskole kun ved Peru og Ecuador (hendes formular: "Only applicable when traveling to Peru or Ecuador")
+
 const LATAM = ['Peru','Ecuador'];
 document.querySelector('.tf-latam').hidden = !LATAM.includes(p.land);
 
@@ -245,7 +243,7 @@ const plusMd = (s, m) => {const d = new Date(s+'T12:00:00'); d.setMonth(d.getMon
 const f = $('form');
 function restTekst(){
   const pr = p.priser.find(x => x.uger === +su.value).kr, ank = new Date(sd.value+'T12:00:00'), rest = kr(pr - 1500);
-  // Betingelserne: faktura 3 mdr. før ankomst; under 3 mdr.: inden 7 dage; under 1 md.: inden 3 dage
+  
   if (plusMd(iDag, 1) > ank) return rest + ', betales inden 3 dage';
   if (plusMd(iDag, 3) > ank) return rest + ', betales inden 7 dage';
   return rest + ', faktura ' + plusMd(sd.value, -3).toLocaleDateString('da-DK', {day:'numeric', month:'long'});
@@ -254,14 +252,14 @@ function pris(){
   const pr = p.priser.find(x => x.uger === +su.value).kr, afb = Math.round(pr * 0.07 / 10) * 10, med = f.afb.value === 'ja';
   $('opris').textContent = kr(pr);
   $('afbpris').textContent = 'ca. ' + kr(afb);
-  // Hendes formular: "Forsikringen skal vælges nu og kan ikke tilkøbes senere. Den koster ca. 7% af opholdets pris."
+  
   $('afb-regn').textContent = 'Forsikringen skal vælges nu og kan ikke tilkøbes senere.';
   $('afbpris2').textContent = 'ca. ' + kr(afb);
   $('afblinje').hidden = !med;
   $('rest').textContent = restTekst();
   alder();
 }
-// Alder ved afrejse regnes ud, så hun ikke skal spørges om den
+
 function alder(){
   const v = f.foedt.value; if (!v) { $('alder').hidden = true; return; }
   const b = new Date(v+'T12:00:00'), a = new Date(sd.value+'T12:00:00');
@@ -270,12 +268,12 @@ function alder(){
   const krav = /over (\d+)/.exec(k.krav || ''), min = krav ? +krav[1] : 18;
   $('alder').hidden = false;
   $('alder').className = 'tf-afledt' + (n < min ? ' adv' : '');
-  // Hendes FAQ: under 18 kun med en forælder eller værge (familierejse)
+  
   $('alder').innerHTML = n < min ? `Du er ${n} år, når du rejser. Du skal være fyldt ${min} for at rejse alene. Er du yngre, kan du rejse sammen med en forælder eller værge. <a href="tel:+4571995343">Ring til os</a>, så finder vi en familierejse.` : `Du er ${n} år, når du rejser.`;
 }
 [sd, su].forEach(x => x.addEventListener('change', () => glat(pris)));
 const fv = $('foedt-vis');
-function laesDato(t){ // "12042005", "12/04/2005", "12-4-2005" eller "2005-04-12" (autoudfyld)
+function laesDato(t){ 
   let m = /^(\d{4})\D(\d{1,2})\D(\d{1,2})$/.exec(t.trim()), d, mo, y;
   if (m) [y, mo, d] = [+m[1], +m[2], +m[3]];
   else if ((m = /^(\d{1,2})\D+(\d{1,2})\D+(\d{4})$/.exec(t.trim()))) [d, mo, y] = [+m[1], +m[2], +m[3]];
@@ -287,20 +285,20 @@ function laesDato(t){ // "12042005", "12/04/2005", "12-4-2005" eller "2005-04-12
 function visDato(iso){ const [y, mo, d] = iso.split('-'); fv.value = `${d} / ${mo} / ${y}`; }
 fv.addEventListener('input', e => {
   const skriver = e.inputType && e.inputType.startsWith('insert') && !/[^\d\s/.-]/.test(fv.value) && !/^\d{4}\D/.test(fv.value);
-  if (skriver) { // kun tal: sæt skråstreger ind, mens der skrives
+  if (skriver) { 
     const c = fv.value.replace(/\D/g, '').slice(0, 8);
     fv.value = c.length > 4 ? `${c.slice(0, 2)} / ${c.slice(2, 4)} / ${c.slice(4)}` : c.length > 2 ? `${c.slice(0, 2)} / ${c.slice(2)}` : c;
   }
-  if (e.inputType && e.inputType.startsWith('delete')) fv.value = fv.value.replace(/[\s/]+$/, ''); // slet baglæns over skråstregerne
+  if (e.inputType && e.inputType.startsWith('delete')) fv.value = fv.value.replace(/[\s/]+$/, ''); 
   f.foedt.value = laesDato(fv.value);
   const fuld = fv.value.replace(/\D/g, '').length >= 8;
   if (fuld && !f.foedt.value) visFejl(fv, fejlI(fv)); else if (f.foedt.value) visFejl(fv, '');
-  if (f.foedt.value && !skriver) visDato(f.foedt.value); // autoudfyld i andet format pænes op
+  if (f.foedt.value && !skriver) visDato(f.foedt.value); 
   alder();
 });
 fv.addEventListener('blur', () => { if (f.foedt.value) visDato(f.foedt.value); });
 
-// Vis/skjul felter efter svar (kost, makker, sprogskole, relation, helbred)
+
 f.addEventListener('change', e => {
   const g = e.target.closest('.valg2'); if (!g) return;
   if (g.dataset.vis) $(g.dataset.vis).hidden = e.target.value !== 'ja';
@@ -310,7 +308,7 @@ f.addEventListener('change', e => {
   $('fejl').hidden = true; g.closest('.felt').classList.remove('tf-mangler');
 });
 
-// Billede: vis det valgte
+
 f.foto.addEventListener('change', () => {
   const fil = f.foto.files[0]; if (!fil) return;
   const img = $('foto-vis'); $('foto-tekst').textContent = fil.name + ' ✓';
@@ -318,14 +316,14 @@ f.foto.addEventListener('change', () => {
   img.src = URL.createObjectURL(fil);
 });
 
-// "?": tryk for én linje forklaring (tryk, ikke mus over, så det virker på telefonen)
+
 f.addEventListener('click', e => {
   const b = e.target.closest('.tf-hj'); if (!b) return;
   e.preventDefault(); const t = $(b.getAttribute('aria-controls')), aaben = b.getAttribute('aria-expanded') !== 'true';
   b.setAttribute('aria-expanded', aaben); t.hidden = !aaben;
 });
 
-// Klar-listen: "Ikke endnu" siger, hvornår det skal bruges
+
 $('klar').addEventListener('click', e => {
   const b = e.target.closest('[data-k]'); if (!b) return;
   const li = b.closest('li'); li.querySelectorAll('[data-k]').forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -334,7 +332,7 @@ $('klar').addEventListener('click', e => {
   if (b.dataset.k === 'nej' || b.dataset.k === 'sammen') { if (!t) { t = document.createElement('p'); t.className = 'tf-tip'; li.append(t); } t.textContent = li.dataset.tip; }
   else if (t) t.remove();
   $('klar-ok').hidden = !$('klar').querySelector('[data-k=nej][aria-pressed=true]');
-  // Svaret om rejsemakker følger med til trin 7, så man ikke skal svare to gange
+  
   if (b.dataset.k === 'alene' || b.dataset.k === 'sammen') {
     li.classList.toggle('ja', true);
     const v = b.dataset.k === 'sammen' ? 'ja' : 'nej', r = f.querySelector(`[name=harmakker][value=${v}]`);
@@ -342,7 +340,7 @@ $('klar').addEventListener('click', e => {
   }
 });
 
-// Trinene
+
 const trin = [...f.querySelectorAll('.tf-trin')], ANTAL = trin.length - 1;
 let nu = 0;
 $('prikker').innerHTML = Array.from({length: ANTAL}, () => '<i></i>').join('');
@@ -356,14 +354,14 @@ function vis(fokus){
   $('tilbage').hidden = nu === 0;
   $('videre').textContent = nu === 0 ? 'Jeg er klar' : nu === ANTAL ? 'Betal depositum 1.500 kr.' : 'Videre';
   document.body.dataset.trin = nu;
-  // På telefonen flyttes dato og længde ind i trin 1, så de kan ses uden at scrolle
+  
   if (matchMedia('(max-width:820px)').matches) (nu === 1 ? $('rejse-tlf') : document.querySelector('#opsum .mini')).after($('valg-flyt'));
   $('fejl').hidden = true;
   t.classList.remove('g-ind'); void t.offsetWidth; t.classList.add('g-ind');
   if (fokus) { const top = $('form').getBoundingClientRect().top + scrollY - 110; if (scrollY > top) scrollTo({top, behavior: 'smooth'}); }
 }
-// Hvad er galt i trinnet? Hver fejl står under sit eget felt og siger, hvad der er galt (Oscar 10/12)
-function fejlI(el){ // tom streng = i orden
+
+function fejlI(el){ 
   const v = (el.value || '').trim();
   if (el.dataset.dato !== undefined) return !v ? 'Skriv din fødselsdato, fx 12 / 04 / 2005.' : !f.foedt.value ? 'Den dato findes ikke. Skriv den som 12 / 04 / 2005.' : '';
   if (el.type === 'radio') return el.required && !f.querySelector(`[name="${el.name}"]:checked`) ? 'Vælg en af mulighederne.' : '';
@@ -377,7 +375,7 @@ function fejlI(el){ // tom streng = i orden
 }
 function visFejl(el, besked){
   const box = el.closest('.felt') || el.closest('.chk'); if (!box) return;
-  const efter = box.classList.contains('chk'); // ved afkrydsning står fejlen under linjen, ikke ved siden af
+  const efter = box.classList.contains('chk'); 
   let p = efter ? (box.nextElementSibling && box.nextElementSibling.classList.contains('tf-felt-fejl') ? box.nextElementSibling : null) : box.querySelector(':scope > .tf-felt-fejl');
   box.classList.toggle('tf-mangler', !!besked);
   if (!besked) { if (p) p.remove(); return; }
@@ -394,7 +392,7 @@ function mangler(){
   });
   return m;
 }
-// Mens man retter: fejlen forsvinder, så snart feltet er i orden. Forlader man et udfyldt felt, tjekkes det med det samme.
+
 f.addEventListener('input', e => { const el = e.target; if (el.closest('.tf-mangler') && !fejlI(el)) visFejl(el, ''); if (!trin[nu].querySelector('.tf-mangler')) $('fejl').hidden = true; });
 f.addEventListener('change', e => { const el = e.target; if ((el.type === 'radio' || el.type === 'checkbox' || el.type === 'file') && el.closest('.tf-mangler')) visFejl(el, fejlI(el)); });
 f.addEventListener('focusout', e => { const el = e.target; if (el.matches('input:not([type=radio]):not([type=checkbox]):not([type=file])') && el.value.trim()) visFejl(el, fejlI(el)); });
@@ -409,13 +407,13 @@ f.onsubmit = e => {
     return;
   }
   if (nu < ANTAL) { glat(() => { nu++; vis(true); }); return; }
-  // Betalt (i skitsen): tak-skærmen
+  
   glat(() => {
     f.hidden = true; $('gang').hidden = true; $('opsum').hidden = true; document.querySelector('.tf-h1').hidden = true;
     const fornavn = (f.navn.value.trim().split(/\s+/)[0]) || '';
     $('tak-h').textContent = `Tak${fornavn ? ', ' + fornavn : ''}. Din plads er holdt.`;
     $('tak-tekst').textContent = `Vi har sendt en bekræftelse til ${f.mail.value}.`;
-    // Billedet og detaljerne hentes fra det, der er booket
+    
     if (p.billede) { $('tak-bill').src = 'img/' + p.billede; $('tak-bill').alt = p.navn; $('tak-bill').dataset.projekt = p.navn; } else $('tak-bill').closest('.tak-bill').classList.add('uden');
     $('tak-projekt').textContent = p.navn; $('tak-dato').textContent = dato(sd.value); $('tak-uger').textContent = su.value + ' uger';
     $('tak-projektlink').href = 'projekt.html?id=' + encodeURIComponent(p.id);
@@ -425,7 +423,7 @@ f.onsubmit = e => {
 };
 $('tilbage').onclick = () => glat(() => { nu--; vis(true); });
 
-// Kun til præsentationen: udfyld det aktuelle trin med et eksempel
+
 const EKS = {kost:'nej', navn:'Ida Jensen', foedt:'2005-04-12', koen:'Kvinde', helbred:'ja', straf:'ja', eng:'3', mail:'ida@eksempel.dk', tlf:'20 30 40 50', adr:'Vestergade 12', postnr:'8600', by:'Silkeborg', nnavn:'Hanne Jensen', ntlf:'30 40 50 60', nmail:'hanne@eksempel.dk', rel:'Mor', om:'Jeg er student fra i sommer og vil gerne bruge mit sabbatår på at gøre noget for andre, før jeg læser til pædagog.', harmakker:'nej', afb:'ja', fly:'ja', rf:'ja', flyafb:'nej'};
 $('demo').onclick = () => {
   if (nu === 0) { $('klar').querySelectorAll('[data-k=ja]').forEach(b => b.click()); return; }
@@ -444,6 +442,6 @@ $('demo').onclick = () => {
 vis(false); pris();
 }
 </script>
-<script src="js/komponenter.js?v=7"></script>
+<script src="js/komponenter.js?v=8"></script>
 </body>
 </html>
