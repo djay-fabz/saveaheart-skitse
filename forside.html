@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <html lang="da">
-<head><meta name="robots" content="noindex,nofollow">
+<head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Frivilligt arbejde og praktik i udlandet | Save a Heart</title>
 <meta name="description" content="64 projekter i 14 lande fra 1 uge. Dansk kontaktperson hele vejen, kick-off kursus før afrejse.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Billedet, vi foreslår Google og Facebook at vise (Google vælger selv, det kan kun påvirkes). Skal være fuld adresse, når siden går live. -->
+<meta property="og:image" content="img/ddceb0_IMG_4354.JPG">
+<link rel="icon" href="logo/save-a-heart_favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="logo/save-a-heart_favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css?v=25">
 <style>
@@ -75,17 +79,11 @@
   <a class="udt-alle" href="https://www.saveaheart.dk/rejseberetninger/">Læs alle historier <span aria-hidden="true">›</span></a>
 </div></section>
 
-<section class="sek film" id="film"><div class="w film-w">
-  <div class="film-tekst">
-    <h2>Se, hvordan det er at være afsted</h2>
-    <p class="lead">Tidligere frivillige fortæller om hverdagen på projektet, om at bo hos en familie, og om hvad de tog med hjem.</p>
-    <button type="button" class="kn" data-film-start>Se filmen <span class="film-tid">1 min.</span></button>
-  </div>
-  <div class="film-ramme">
-    <video class="film-video" playsinline preload="none" data-kilde="pladsholder" poster="img/pladsholder-profilfilm.jpg" src="video/pladsholder-profilfilm.mp4" aria-label="Profilfilm"></video>
-    <button type="button" class="film-afspil" data-film-start aria-label="Afspil filmen"><span aria-hidden="true"></span></button>
-    <span class="pladsholder-maerke">Pladsholder: profilfilm, Jysk Rejsebureau</span>
-  </div>
+<section class="sek film" id="film"><div class="w">
+  <!-- Kilde: Save a Hearts egne film på facebook.com/saveaheartdk. Kenya, Nepal og Peru: opslaget 10/12-2026 "Hvor skal din næste rejse gå hen i 2027?". Rejse alene: 6/10-2026 "Skal man rejse med andre for at være frivillig i udlandet?" -->
+  <h2>Hvor skal din næste rejse gå hen?</h2>
+  <p class="lead">Se en kort film i stedet for at læse.</p>
+  <div id="film-feed"></div>
 </div></section>
 
 <section class="sek" id="projekter"><div class="w">
@@ -131,7 +129,7 @@
   </div>
   <div class="ret">Skitse 10/12-2026. Ikke den rigtige side.</div>
 </div></footer>
-<script src="js/data.js"></script><script src="js/praktik.js?v=3"></script><script src="js/side.js?v=20"></script>
+<script src="js/data.js"></script><script src="js/film.js"></script><script src="js/film-feed.js"></script><script src="js/praktik.js?v=3"></script><script src="js/side.js?v=20"></script>
 <script>
 // Forsidevideo: spiller kun, hvis man ikke har bedt om mindre bevægelse eller sparer data. Kan stoppes (huskes til næste gang).
 (() => {
@@ -151,12 +149,7 @@
 })();
 </script><script src="js/komponenter.js?v=7"></script>
 <script>
-// Profilfilmen: plakat med én stor afspil-knap; filmen starter først, når man trykker (med lyd)
-document.querySelectorAll('[data-film-start]').forEach(b => b.onclick = () => {
-  const r = document.querySelector('.film-ramme'), v = r.querySelector('video');
-  r.classList.add("spiller"); v.controls = true; v.play(); v.focus();
-  if (b.closest('.film-tekst')) r.scrollIntoView({behavior:'smooth', block:'center'});
-});
+document.getElementById('film-feed').innerHTML = filmFeed(filmTil());
 </script>
 </body>
 </html>

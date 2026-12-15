@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="da">
-<head><meta name="robots" content="noindex,nofollow">
+<head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Børnehjem i Kenya | Save a Heart</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="logo/save-a-heart_favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="logo/save-a-heart_favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css?v=25">
 <style>
@@ -132,7 +134,7 @@
   </div>
   <div class="ret">Skitse 10/12-2026. Ikke den rigtige side.</div>
 </div></footer>
-<script src="js/data.js"></script><script src="js/projekttekst.js"></script><script src="js/projektbilleder.js"></script><script src="js/praktik.js?v=3"></script><script src="js/side.js?v=20"></script>
+<script src="js/data.js"></script><script src="js/film.js"></script><script src="js/film-feed.js"></script><script src="js/projekttekst.js"></script><script src="js/projektbilleder.js"></script><script src="js/praktik.js?v=3"></script><script src="js/side.js?v=20"></script>
 <script>
 // Afhentning i lufthavnen (Oscar 10/12: "det kommer an på om man booker fly hos dem", står også på hendes side fly-og-forsikring):
 const FLY = ['Hvis du booker dine flybilletter igennem os, så sørger vi automatisk for, at du bliver afhentet i lufthavnen ved ankomst.', 'Hvis du ikke har booket flybilletter igennem os, så koster en afhentning i lufthavnen 300 kr. pr. person.'];
@@ -349,6 +351,9 @@ function visTryg(){
   if (g) g.insertAdjacentHTML('beforebegin', html); else document.getElementById('p-tekst').insertAdjacentHTML('beforeend', html);
 }
 function fyldBaandTekst(p){
+  // Film-feed: først filmene fra landet, så dem, der gælder alle (indhold/film/)
+  const film = filmTil(p.land), krop = document.querySelector('.p-krop');
+  if (film.length && krop) krop.insertAdjacentHTML('beforebegin', `<section class="p-film"><h2>${film.some(f => (f.lande || []).includes(p.land)) ? 'Se film fra ' + esc(p.land) : 'Se film om at rejse med os'}</h2>${filmFeed(film)}</section>`);
   const b = document.getElementById('p-baand'); if (b && b.isConnected) b.insertAdjacentHTML('afterend', `<p class="baand-tekst">Billeder fra projektet og fra frivilliges rejser i ${esc(p.land)}.</p>`);
 }
 function bygSide(p, T){
