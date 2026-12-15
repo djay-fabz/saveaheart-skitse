@@ -53,7 +53,7 @@ function pynt(sel){
       <span>${tekstOm(vals)}</span><button type="button" class="kal-pil" data-skift="1" aria-label="Næste måned" ${kanFrem?'':'disabled'}>›</button></div><div class="kal-mdr">`;
     for (let i = 0; i < antal; i++){
       const m = new Date(maaned.getFullYear(), maaned.getMonth()+i, 1);
-      html += `<div class="kal-md"><h4>${m.toLocaleDateString('da-DK',{month:'long',year:'numeric'})}</h4><div class="kal-gitter">
+      html += `<div class="kal-md"><h3>${m.toLocaleDateString('da-DK',{month:'long',year:'numeric'})}</h3><div class="kal-gitter">
         ${['ma','ti','on','to','fr','lø','sø'].map(d => `<span class="kal-ugedag">${d}</span>`).join('')}
         ${'<span></span>'.repeat((m.getDay()+6)%7)}`;
       for (let d = 1; d <= new Date(m.getFullYear(), m.getMonth()+1, 0).getDate(); d++){
@@ -75,6 +75,7 @@ function pynt(sel){
     maaned = null; tegn(); v.classList.add('aaben'); knap.setAttribute('aria-expanded','true');
     const f = pop.querySelector('[aria-selected=true],[aria-pressed=true]') || pop.querySelector('button:not([disabled])');
     if (f) f.focus({preventScroll:true});
+    if (!tlf()) pop.scrollIntoView({block:'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}); 
   };
   pop.onclick = e => {
     const sk = e.target.closest('[data-skift]');

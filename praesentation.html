@@ -48,7 +48,7 @@ h2{font-size:clamp(34px,4vw,54px);max-width:22ch;text-wrap:balance}
 .to ul{padding-left:20px;margin:0}
 .lg{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px;max-width:1150px}
 .lg small{display:block;color:var(--svag);font-size:18px;margin-bottom:20px}
-.lg-stor{display:block;height:88px;max-width:100%;object-fit:contain;object-position:left}
+.lg-stor{display:block;width:372px;height:118px;max-width:100%;object-fit:contain;object-position:left}
 .lg-smaa{display:flex;align-items:center;gap:12px;margin-top:28px;font-size:16px;color:var(--svag)}
 .lg-ikon{width:28px;height:28px;object-fit:contain}.lg-ikon.gl{width:auto;height:22px}
 .lg-dom{font-size:20px;margin:28px 0 0;max-width:40ch}
@@ -179,7 +179,7 @@ body.moerk .nav{color:#fff}
 .bid>.bid-h{border-top:0;color:var(--svag);font-size:16px;padding:12px 0 8px}
 .bid b{font:600 22px Gabarito;color:var(--blomme)}
 @media (max-width:900px){
-.lg{grid-template-columns:1fr;gap:40px;margin-top:28px}.lg-stor{height:72px}.lg small{margin-bottom:12px}.lg-smaa,.lg-dom{margin-top:16px}
+.lg{grid-template-columns:1fr;gap:40px;margin-top:28px}.lg-stor{width:300px;height:96px}.lg small{margin-bottom:12px}.lg-smaa,.lg-dom{margin-top:16px}
 .har{grid-template-columns:1fr 1fr;justify-content:stretch}.har b{font-size:44px}.har-l{grid-template-columns:1fr}
 .vaelg{grid-template-columns:1fr;gap:12px}.vaelg>div{padding:16px}.vaelg h3{margin-bottom:12px}.v-k:not(#v-hvad){grid-template-columns:1fr 1fr}.v-k button{padding:8px 12px;font-size:16px}
 .bid{padding:4px 16px}.bid>.bid-h{display:none}.bid>.bid-h+div{border-top:0}.bid>div{grid-template-columns:1fr;gap:6px}
@@ -321,9 +321,10 @@ body.moerk .nav{color:#fff}
   <h2>Behold dit logo, eller gør det skarpere</h2>
   <div class="lg">
     <div><small>Dit logo i dag</small>
-      <img class="lg-stor" src="logo/gammelt-logo.png" alt="Det gamle logo">
+      
+      <img class="lg-stor" src="logo/gammelt-logo-film.png" alt="Logoet fra dine film">
       <div class="lg-smaa"><img class="lg-ikon" src="logo/gammelt-fane-ikon.png" alt=""><span>Ikonet på Google og i fanen</span></div>
-      <p class="lg-dom">To figurer, der danner et hjerte. På Google bliver ikonet sløret, og den tynde skrift er svær at læse, når logoet er lille.</p></div>
+      <p class="lg-dom">Sådan ser det ud i din film. På hjemmesiden har det en anden skrift, og på Google bliver ikonet sløret. Beholder du det, bruger vi den her udgave alle steder.</p></div>
     <div><small>Et forslag</small>
       <img class="lg-stor" src="logo/save-a-heart_vandret-med-undertekst_farve.svg" alt="Det nye logo med by committing yours">
       <div class="lg-smaa"><img class="lg-ikon" src="logo/save-a-heart_maerke_farve.svg" alt=""><span>Ikonet på Google og i fanen</span></div>
@@ -468,7 +469,7 @@ body.moerk .nav{color:#fff}
 <div class="nav"><span id="nr"></span><button id="tilbage" aria-label="Forrige slide">‹</button><button id="frem" aria-label="Næste slide">›</button><button id="fuld" title="Tast F">Fuld skærm</button></div>
 <img class="logo" id="logo" src="logo/save-a-heart_vandret_farve.svg" alt="Save a Heart">
 
-<script src="js/data.js"></script><script src="js/side.js?v=21"></script>
+<script src="js/data.js"></script><script src="js/side.js?v=27"></script>
 <script>
 
 (() => {

@@ -23,10 +23,10 @@ function kravLinje(p){
   if (!t || !(udd || /praktik/i.test(t) || (window.SAHP && window.SAHP.projekter[p.id]))) return '';
   return `<p class="rk-krav${udd ? ' er-udd' : ''}" data-kilde="${esc(t)}">${esc(t.replace(/\.?$/, '.'))}</p>`;
 }
-function resultatkort(p, tid, ugr){ 
+function resultatkort(p, tid, ugr, valgt){ 
   const k = p.kort || {};
   const alle = p.datoer.filter(d => d >= iDag);
-  const kommende = alle.filter(d => !tid || d.startsWith(tid)).slice(0, 3);
+  const kommende = alle.filter(d => !tid || d.startsWith(tid)).slice(0, 2);
   
   const iMd = tid ? ' i ' + new Date(tid + '-15').toLocaleDateString('da-DK', {month:'long'}) : '';
   const flere = alle.length - kommende.length;
@@ -43,22 +43,26 @@ function resultatkort(p, tid, ugr){
     hus: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
     seng: '<path d="M3 18V7M3 14h18v4M21 14v-2.5a3 3 0 0 0-3-3h-7v5.5"/><circle cx="7" cy="11" r="1.8"/>',
     hat: '<path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4M21.5 9.5v5"/>', 
+    kalender: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
     arbejde: '<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/>',
   };
   const ik = n => `<svg class="rk-ik" viewBox="0 0 24 24" aria-hidden="true">${IK[n]}</svg>`;
   const boligIk = b => /^værtsfamilie/i.test(b) ? 'familie' : /^hostel/i.test(b) ? 'seng' : 'hus';
   const link = 'projekt.html?id=' + encodeURIComponent(p.id) + (ugr && fra ? '&uger=' + fra.uger : '') + (tid ? '&md=' + tid : ''); 
+  
+  const afrejser = kommende.length
+    ? `Mulige afrejser${iMd} ${kommende.map(d => dato(d,{day:'numeric',month:'short'})).join(', ')}${flere > 0 ? ` <a class="rk-flere" href="${link}#book" aria-label="Se flere afrejsedatoer">+ flere</a>` : ''}`
+    : 'Ingen afrejser i den periode';
   return `<article class="rk">
     <a class="rk-bill" href="${link}" tabindex="-1" aria-hidden="true">${p.billede ? `<img src="img/${esc(p.billede)}" data-projekt="${esc(p.navn)}" alt="" loading="lazy">` : ''}</a>
     <div class="rk-ind">
-      <div class="rk-sted">${esc(p.land)}${k.by ? ' · ' + esc(k.by) : ''}</div>
       <h2><a href="${link}">${esc(p.navn)}</a></h2>
+      <div class="rk-sted">${esc(p.land)}${k.by ? ' · ' + esc(k.by) : ''}</div>
       ${kravLinje(p)}
-      <ul class="rk-fakta">${window.SAHP && window.SAHP.projekter[p.id] ? `<li class="rk-pr">${ik('hat')}Kan bruges som praktik</li>` : ''}${laengde ? `<li>${ik('tid')}${esc(laengde)}</li>` : ''}${k.bolig ? `<li>${ik(boligIk(k.bolig))}${esc(k.bolig)}</li>` : ''}${p.omraader.slice(0,2).map(o => `<li>${ik('arbejde')}${esc(o)}</li>`).join('')}</ul>
+      <ul class="rk-fakta">${window.SAHP && window.SAHP.projekter[p.id] ? `<li class="rk-pr">${ik('hat')}Kan bruges som praktik</li>` : ''}${laengde ? `<li>${ik('tid')}${esc(laengde)}</li>` : ''}${k.bolig ? `<li>${ik(boligIk(k.bolig))}${esc(k.bolig)}</li>` : ''}${p.omraader.slice(0,2).map(o => `<li>${ik('arbejde')}${esc(o)}</li>`).join('')}<li class="rk-datoer">${ik('kalender')}<span>${afrejser}</span></li></ul>
       ${k.beskrivelse ? `<p class="rk-tekst">${esc(k.beskrivelse)}</p>` : ''}
       <div class="rk-bund">
-        <div><div class="rk-pris">${pris}</div>
-          ${kommende.length ? `<div class="rk-datoer">Mulige afrejser${iMd} ${kommende.map(d => `<span>${dato(d,{day:'numeric',month:'short'})}</span>`).join('')}${flere > 0 ? `<a class="rk-flere" href="${link}#book">+ ${flere} ${flere === 1 ? 'anden dato' : 'andre datoer'}</a>` : ''}</div>` : '<div class="rk-datoer">Ingen afrejser i den periode</div>'}</div>
+        <div class="rk-pris">${pris}${valgt && fra ? `<span class="rk-valgt">Du valgte ${esc(valgt.toLowerCase())}</span>` : ''}</div>
         <a class="kn" href="${link}">Se projekt</a>
       </div>
     </div></article>`;
@@ -97,7 +101,16 @@ window.glat = glat;
 window.SAHU = {kraeverUdd, kravLinje, glat, kr, iDag, tidligst, TIDLIGST_DAGE, dato, projekt, naeste, esc, flertal, resultatkort, HVAD, iOmr, omrValg};
 
 const b = document.querySelector('.burger');
-if (b) b.onclick = () => document.body.classList.toggle('menu-aaben');
+if (b) {
+  const menu = til => { document.body.classList.toggle('menu-aaben', til); const a = document.body.classList.contains('menu-aaben'); b.setAttribute('aria-expanded', a); b.setAttribute('aria-label', a ? 'Luk menu' : 'Menu'); };
+  b.setAttribute('aria-expanded', 'false'); b.onclick = () => menu();
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-aaben')) { menu(false); b.focus(); } });
+  document.querySelectorAll('nav.hov a').forEach(a => a.addEventListener('click', () => menu(false)));
+}
+
+const aabnLande = () => { if (location.hash !== '#lande') return; const k = document.querySelector('.soeg-lille .vlg-knap'); if (k) k.click(); };
+addEventListener('load', aabnLande); addEventListener('hashchange', aabnLande);
+document.querySelectorAll('a[href$="#lande"]').forEach(a => a.addEventListener('click', e => { if (location.hash === '#lande' && document.querySelector('.soeg-lille .vlg-knap')) { e.preventDefault(); e.stopPropagation(); aabnLande(); } }));
 
 
 const grid = document.getElementById('populaere');

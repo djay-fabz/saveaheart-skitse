@@ -1,24 +1,27 @@
 <!DOCTYPE html>
 <html lang="da">
-<head><meta name="robots" content="noindex,nofollow">
+<head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Find det rette projekt | Save a Heart</title>
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="I tvivl om, hvor du skal hen? Svar på 4 spørgsmål, så viser vi de projekter, der passer til dig.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="logo/save-a-heart_favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="logo/save-a-heart_favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="stil.css?v=32">
+<link rel="stylesheet" href="stil.css?v=48">
 </head>
 <body class="guide-side">
+<a class="spring" href="#indhold">Spring til indhold</a>
 <header class="top"><div class="hd">
   <a class="logo" href="forside.html"><picture><source media="(max-width:820px)" srcset="logo/save-a-heart_vandret_farve.svg"><img src="logo/save-a-heart_vandret-med-undertekst_farve.svg" data-kilde="logo" alt="Save a Heart, by committing yours"></picture></a>
   <nav class="hov" aria-label="Hovedmenu" style="display:flex"><a href="forside.html">Forsiden</a><a href="projekter.html">Se alle projekter</a></nav>
 </div></header>
 <div class="g-fremdrift" aria-hidden="true"><span id="g-bar"></span></div>
 
-<main class="w guide">
+<main id="indhold" class="w guide">
   <section id="g-trin" aria-live="polite"></section>
   <section id="g-resultat" hidden>
     <p class="g-tael">Dine projekter</p>
@@ -34,7 +37,7 @@
   <button type="button" class="g-tilbage" id="g-tilbage">Tilbage</button>
 </div></div>
 
-<script src="js/data.js"></script><script src="js/praktik.js?v=3"></script><script src="js/side.js?v=21"></script>
+<script src="js/data.js"></script><script src="js/praktik.js?v=3"></script><script src="js/side.js?v=27"></script>
 <script>
 {
 const D = window.SAH, {esc, flertal, resultatkort, iDag} = window.SAHU;
@@ -133,7 +136,7 @@ function resultat(){
   $('g-ialt').textContent = alle.length === D.projekter.length ? `Det er alle vores ${D.projekter.length} projekter.`
     : alle.length ? `Det var ${alle.length === 1 ? 'det ene projekt, der' : 'de ' + alle.length + ' projekter, der'} passer til dine svar. Vi har ${D.projekter.length} projekter i alt.`
     : `Vi har ${D.projekter.length} projekter i alt.`;
-  const kortet = p => resultatkort(p, tid, svar.laengde && svar.laengde !== VED ? LAENGDE[svar.laengde] : null).replace('<div class="rk-ind">', '<div class="rk-ind">' + match(p));
+  const kortet = p => resultatkort(p, tid, svar.laengde && svar.laengde !== VED ? LAENGDE[svar.laengde] : null, svar.laengde !== VED ? svar.laengde : '').replace('<div class="rk-ind">', '<div class="rk-ind">' + match(p));
   $('g-liste').innerHTML = aabne.map(kortet).join('') + (udd.length && aabne.length ? `<h2 class="g-udd">${udd.length === 1 ? 'Det her' : 'De her ' + udd.length} kræver en relevant uddannelse</h2>` : '') + udd.map(kortet).join('');
 }
 tegn();
