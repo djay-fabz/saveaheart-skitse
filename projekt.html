@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="da">
-<head>
-<meta name="robots" content="noindex, nofollow">
+<head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Børnehjem i Kenya | Save a Heart</title>
@@ -10,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="logo/save-a-heart_favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="logo/save-a-heart_favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="stil.css?v=48">
+<link rel="stylesheet" href="stil.css?v=50">
 <style>
 .galleri{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative;border-radius:var(--r)}.galleri::-webkit-scrollbar{display:none}
 .galleri img{flex:none;width:calc(50% - 8px);aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:var(--r);scroll-snap-align:start}
@@ -139,7 +138,7 @@
   </div>
   <div class="ret">Skitse 10/12-2026. Ikke den rigtige side.</div>
 </div></footer>
-<script src="js/data.js"></script><script src="js/film.js"></script><script src="js/film-feed.js?v=3"></script><script src="js/projekttekst.js"></script><script src="js/projektbilleder.js"></script><script src="js/praktik.js?v=3"></script><script src="js/side.js?v=27"></script>
+<script src="js/data.js"></script><script src="js/film.js"></script><script src="js/film-feed.js?v=3"></script><script src="js/projekttekst.js?v=2"></script><script src="js/projektbilleder.js"></script><script src="js/praktik.js?v=3"></script><script src="js/side.js?v=28"></script>
 <script>
 
 const FLY = ['Hvis du booker dine flybilletter igennem os, så sørger vi automatisk for, at du bliver afhentet i lufthavnen ved ankomst.', 'Hvis du ikke har booket flybilletter igennem os, så koster en afhentning i lufthavnen 300 kr. pr. person.'];
@@ -150,7 +149,8 @@ const {kr, dato, projekt, iDag, esc, flertal} = window.SAHU;
 const p = projekt(new URLSearchParams(location.search).get('id') || '') || projekt('boernehjem-i-kenya');
 fyldBaand(p);
 visPraktik(p);
-if (p.id !== 'boernehjem-i-kenya') bygSide(p, (window.SAHT || {})[p.id]);
+window.SAHT = window.SAHU.udenLinks(window.SAHT || {}); 
+bygSide(p, (window.SAHT || {})[p.id]);
 const ugerValgt = +new URLSearchParams(location.search).get('uger'); 
 
 let uger = p.priser.some(x => x.uger === ugerValgt) ? ugerValgt : (p.priser[0] || {}).uger;
@@ -369,7 +369,7 @@ function fyldBaandTekst(p){
   const b = document.getElementById('p-baand'); if (b && b.isConnected) b.insertAdjacentHTML('afterend', `<p class="baand-tekst">Billeder fra projektet og fra frivilliges rejser i ${esc(p.land)}.</p>`);
 }
 function bygSide(p, T){
-  T = T || {intro: [], afsnit: []};
+  T = window.SAHU.udenLinks(T || {intro: [], afsnit: []}); const tl = window.SAHU.medLinks; 
   const k = p.kort || {}, $ = id => document.getElementById(id);
   const harPris = p.priser.length > 0, min = p.priser[0] || {}, max = p.priser[p.priser.length - 1] || {};
   const dage = [...new Set(p.datoer.map(d => new Date(d + 'T12:00:00').getDay()))];
@@ -394,7 +394,7 @@ function bygSide(p, T){
   $('mtekst').textContent = laengde + (ugedag ? ' · ankomst hver ' + ugedag : '');
 
   
-  const blok = bl => bl.map(b => b.h ? `<h3>${esc(b.h)}</h3>` : `<p>${esc(b.p)}</p>`).join('');
+  const blok = bl => bl.map(b => b.h ? `<h3>${esc(b.h)}</h3>` : `<p>${tl(b.p)}</p>`).join('');
   const kort = bl => { 
     let n = 0, i = 0;
     for (; i < bl.length; i++) { if (bl[i].p) n += bl[i].p.length; if (n >= 250 && bl[i].p) { i++; break; } }
@@ -405,7 +405,7 @@ function bygSide(p, T){
   const godt = [];
   for (const a of afs) {
     if (a.pris) {
-      const li = xs => xs.map(x => `<li>${esc(x)}</li>`).join('');
+      const li = xs => xs.map(x => `<li>${tl(x)}</li>`).join('');
       html += `<section class="sek"><h2 id="pris">Pris</h2><table class="pristabel" id="pristabel"></table><div id="medpris"></div></section>`;
       if (a.pris.rabat.length) godt.push(['Rabataftaler', `<ul>${li(a.pris.rabat)}</ul>`]);
     } else if (a.faelles || /^praktisk/i.test(a.titel)) {
@@ -416,7 +416,7 @@ function bygSide(p, T){
         if (b.h && g && /^(ankomst|afrejse):?$/i.test(b.h.trim())) g[1] += `<h3>${esc(b.h)}</h3>`; 
         else if (b.h && (!g || g[1])) { g = [b.h, '']; godt.push(g); }
         else if (b.h) g[1] += `<h3>${esc(b.h)}</h3>`;
-        else { if (!g) { g = [a.titel, '']; godt.push(g); } g[1] += `<p>${esc(b.p)}</p>`; }
+        else { if (!g) { g = [a.titel, '']; godt.push(g); } g[1] += `<p>${tl(b.p)}</p>`; }
       }
     } else {
       html += `<h2${/^indkvartering/i.test(a.titel) ? ' id="bolig"' : ''}>${esc(a.titel)}</h2>` + kort(a.blokke) + foto();

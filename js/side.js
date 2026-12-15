@@ -98,7 +98,15 @@ function omrValg(grund, nu){
 
 const glat = fn => (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) ? fn() : document.startViewTransition(fn);
 window.glat = glat;
-window.SAHU = {kraeverUdd, kravLinje, glat, kr, iDag, tidligst, TIDLIGST_DAGE, dato, projekt, naeste, esc, flertal, resultatkort, HVAD, iOmr, omrValg};
+
+const LINKET = {}, LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+const linkHtml = s => { let ud = '', i = 0; for (const m of s.matchAll(LINK)) { const foer = s.slice(i, m.index); ud += esc(foer); i = m.index + m[0].length;
+  const ud_af_siden = /^https?:/.test(m[2]), vagt = /^(her|link)$/i.test(m[1]) ? ` aria-label="${esc(m[1] + ': ' + foer.trim().split(/(?<=[.!?])\s+/).pop().replace(/:$/, ''))}"` : '';
+  ud += `<a href="${esc(m[2])}"${vagt}${ud_af_siden ? ' target="_blank" rel="noopener"' : ''}>${esc(m[1])}</a>`; } return ud + esc(s.slice(i)); };
+const udenLinks = o => { if (typeof o === 'string') { const r = o.replace(LINK, '$1'); if (r !== o) LINKET[r] = linkHtml(o); return r; }
+  if (Array.isArray(o)) return o.map(udenLinks); if (o && typeof o === 'object') return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, udenLinks(v)])); return o; };
+const medLinks = s => LINKET[s] || esc(s);
+window.SAHU = {udenLinks, medLinks, linkHtml, kraeverUdd, kravLinje, glat, kr, iDag, tidligst, TIDLIGST_DAGE, dato, projekt, naeste, esc, flertal, resultatkort, HVAD, iOmr, omrValg};
 
 const b = document.querySelector('.burger');
 if (b) {

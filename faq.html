@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="da">
-<head>
-<meta name="robots" content="noindex, nofollow">
+<head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spørgsmål og svar | Save a Heart</title>
@@ -11,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="logo/save-a-heart_favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="logo/save-a-heart_favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="stil.css?v=48">
+<link rel="stylesheet" href="stil.css?v=50">
 </head>
 <body>
 <a class="spring" href="#indhold">Spring til indhold</a>
@@ -61,22 +60,22 @@
   </div>
   <div class="ret">Skitse 10/12-2026. Ikke den rigtige side.</div>
 </div></footer>
-<script src="js/faq.js"></script><script src="js/side.js?v=27"></script>
+<script src="js/faq.js?v=3"></script><script src="js/side.js?v=28"></script>
 <script>
 {
 
-const F = window.FAQ, $ = id => document.getElementById(id), esc = window.SAHU.esc;
+const F = window.FAQ, $ = id => document.getElementById(id), {esc, linkHtml, udenLinks} = window.SAHU;
 
 const MEST = ['Hvad koster det at deltage?', 'Hvor mange timer skal jeg arbejde?', 'Hvad sker der, når jeg lander i lufthavnen?',
   'Hvor skal jeg bo, og hvad får jeg at spise?', 'Hvad sker der, hvis jeg bliver syg eller kommer til skade?', 'Bør jeg vaccineres?'];
-let emne = 'Alle';
-const svarHtml = x => x.svar.map(a => a.startsWith('• ') ? `<ul>${a.split('\n').map(l => `<li>${esc(l.replace(/^•\s*/, ''))}</li>`).join('')}</ul>` : `<p>${esc(a)}</p>`).join('');
+const oensket = new URLSearchParams(location.search).get('emne'); let emne = F.emner.includes(oensket) ? oensket : 'Alle'; 
+const svarHtml = x => x.svar.map(a => a.startsWith('• ') ? `<ul>${a.split('\n').map(l => `<li>${linkHtml(l.replace(/^•\s*/, ''))}</li>`).join('')}</ul>` : a.startsWith('## ') ? `<h3>${esc(a.slice(3))}</h3>` : `<p>${linkHtml(a)}</p>`).join('');
 const punkt = x => `<details class="faq-p"><summary>${esc(x.s)}</summary><div class="faq-svar">${svarHtml(x)}</div></details>`;
 $('faq-emner').innerHTML = ['Alle', ...F.emner].map(e => `<button type="button" role="tab" class="faq-emne" aria-selected="${e === emne}" data-e="${esc(e)}">${esc(e)}</button>`).join('');
 $('faq-mest').innerHTML = MEST.map(s => F.sp.find(x => x.s === s)).filter(Boolean).map(punkt).join('');
 function tegn(){
   const q = $('faq-q').value.trim().toLowerCase();
-  const passer = x => (emne === 'Alle' || x.emne === emne) && (!q || (x.s + ' ' + x.svar.join(' ')).toLowerCase().includes(q));
+  const passer = x => (emne === 'Alle' || x.emne === emne) && (!q || (x.s + ' ' + udenLinks(x.svar).join(' ')).toLowerCase().includes(q));
   $('faq-top').hidden = !!q || emne !== 'Alle';
   const grupper = F.emner.map(e => [e, F.sp.filter(x => x.emne === e && passer(x))]).filter(([, l]) => l.length);
   $('faq-alle').innerHTML = grupper.map(([e, l]) => `<h2 class="faq-h">${esc(e)} <span>${l.length}</span></h2><div class="faq-liste">${l.map(punkt).join('')}</div>`).join('');
