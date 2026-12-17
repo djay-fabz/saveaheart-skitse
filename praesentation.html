@@ -7,7 +7,7 @@
 <title>Ny side til Save a Heart</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="icon" href="logo/save-a-heart_eget_ikon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="logo/save-a-heart_fane.png" type="image/png" sizes="192x192">
 <style>
 
 :root{--blomme:#5e1b50;--orange-tekst:#a85200;--fersken:#feeddd;--sand:#f3ece4;--bg:#fbf7f3;--tekst:#2a1f28;--svag:#6b5e68;--linje:#e6dcd8;--lilla:#b798b0;--graa:#cbb7c4;
@@ -38,10 +38,7 @@ h1{font-size:var(--xl)}h2{font-size:var(--l)}h3{font-size:var(--m)}
 .sp .tal{font-size:var(--xl);line-height:1}
 .sp span{display:block;color:var(--svag);line-height:1.45}.sp small{display:block;font-size:var(--s);color:var(--svag);margin-bottom:4px}
 .sp .ud{border-top:3px solid var(--blomme);padding-top:14px}
-.film-baand{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px}.film-baand img{display:block;width:100%;height:264px;object-fit:cover;object-position:50% 62%;border-radius:12px}
-@media (max-height:760px) and (min-width:901px){.film-baand img{height:232px}}
-@media (max-height:860px) and (min-width:901px){.vaelg img{height:calc(100vh - 468px);object-fit:cover;object-position:top}}
-.film-kilde{margin:12px 0 0;font-size:var(--s);color:var(--svag)}.film-baand~.sp{margin-top:28px}.film-baand~.note{margin-top:24px}
+.film-kilde{margin:12px 0 0;font-size:var(--s);color:var(--svag)}
 .sp ul{margin:0;padding-left:20px}.sp li{margin-bottom:8px}
 .om{margin:0 0 12px;color:var(--svag)}
 /* Det, hun har */
@@ -50,7 +47,7 @@ h1{font-size:var(--xl)}h2{font-size:var(--l)}h3{font-size:var(--m)}
 .har-l{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px 24px}
 .har-l b{display:inline-block;width:32px;font:500 var(--b) Gabarito;color:var(--blomme)}
 /* Vælg lidt ad gangen */
-.vaelg{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px}.vaelg h3{margin:0}.vaelg p{margin:4px 0 16px;color:var(--svag)}.vaelg img{display:block;width:100%;border:1px solid var(--linje);border-radius:12px}
+.vaelg{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px}.vaelg h3{margin:0}.vaelg p{margin:4px 0 16px;color:var(--svag)}.rul{height:var(--rul-h,360px);overflow-y:auto;scrollbar-width:none;border:1px solid var(--linje);border-radius:12px;background:#fff}.rul::-webkit-scrollbar{display:none}.rul img{display:block;width:100%}
 .vaelg i,.bid i{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:var(--fersken);color:var(--blomme);font:500 var(--s) Gabarito}
 /* Fem små opgaver */
 .bid{margin-top:28px;background:#fff;border-radius:16px;padding:8px 24px;box-shadow:var(--skygge)}
@@ -69,15 +66,7 @@ h1{font-size:var(--xl)}h2{font-size:var(--l)}h3{font-size:var(--m)}
 .fliser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--linje)}
 .fliser b{display:block;padding:16px 16px 4px;font:500 var(--m)/1.2 Gabarito;color:var(--blomme)}
 .fliser span{display:block;padding:0 16px 16px;color:var(--svag);font-size:var(--s);line-height:1.4}
-.fliser .fl-b{position:relative;padding:0}.fliser .fl-b:after{content:"";position:absolute;inset:0;background:var(--blomme);opacity:0}
-.fliser .fl-v{position:absolute;inset:0;z-index:1;display:none;place-items:center;padding:0;color:var(--blomme)}
-.fliser .fl-v svg{width:72px;height:72px;padding:18px;border-radius:50%;background:#fff}
 .fliser .fl-k{margin:auto 16px 16px;padding:0 8px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--blomme);color:#fff;font-weight:600}
-
-.fliser a.er-set{background:var(--sand);box-shadow:none}
-.fliser a.er-set .fl-b:after{opacity:.6}.fliser a.er-set .fl-b img{filter:grayscale(1)}.fliser a.er-set .fl-v{display:grid}
-.fliser a.er-set .fl-k,.fliser a.er-set:hover .fl-k{background:transparent;color:var(--blomme)}
-.se-status{margin:20px 0 0;color:var(--svag)}.se-status b{color:var(--blomme)}
 /* Før og efter */
 .bk-t{margin:40px 0 0;color:var(--svag)}
 .bk-r{display:flex;align-items:center;gap:16px;margin-top:16px}.bk-n{width:96px;flex:none;color:var(--svag)}
@@ -87,9 +76,14 @@ h1{font-size:var(--xl)}h2{font-size:var(--l)}h3{font-size:var(--m)}
 /* Google */
 .fe{margin-top:32px;display:grid;gap:32px}.fe-t{margin:0;color:var(--svag)}.fe-dom{margin:0 0 12px;font:500 var(--m)/1.25 Gabarito;color:var(--tekst)}
 .fe-bar{display:flex;gap:3px;height:44px}.fe-seg{border-radius:6px}
-.fe-kal{background:var(--graa)}.fe-and{background:var(--linje)}.fe-ber{background:var(--lilla)}.fe-proj{background:var(--blomme)}
+.fe-kal{background:#fff;border:2px dashed var(--svag)}.fe-and{background:var(--linje)}.fe-ber{background:var(--lilla)}.fe-proj{background:var(--blomme)}
 .fe-lab{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:12px;color:var(--svag)}
 .fe-lab i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px}.fe-lab b{color:var(--tekst)}
+/* Google-resultat */
+.gs{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px}.gs>div{display:flex;flex-direction:column}.gs h3{margin:0 0 16px}
+.gs-r{flex:1;background:#fff;border:1px solid var(--linje);border-radius:12px;padding:24px}.gs p{margin:0}
+.gs-a{display:flex;align-items:center;gap:12px;line-height:1.3}.gs-a img{width:32px;height:32px}.gs-a small{display:block;font-size:var(--s);color:var(--svag)}
+.gs .gs-t{margin:16px 0 8px;font:500 var(--m)/1.25 Gabarito;color:var(--blomme)}.gs-b{color:var(--svag)}.gs .gs-n{margin-top:16px;color:var(--svag)}
 /* Logo */
 .lg-stor{display:block;width:372px;height:118px;max-width:100%;object-fit:contain;object-position:left}
 .lg-smaa{display:flex;align-items:center;gap:12px;margin:20px 0 16px;color:var(--svag)}.lg-ikon{width:28px;height:28px;object-fit:contain}
@@ -115,10 +109,10 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:84px;backgroun
 .logo{left:6vw;top:20px;height:36px}
 .nav{left:0;right:0;bottom:0;padding:12px 16px;justify-content:flex-end;background:var(--bg);border-top:1px solid var(--linje)}
 .vs-grid,.vs-lige{grid-template-columns:1fr;gap:24px}.vs-foto{height:auto;aspect-ratio:4/3;order:-1}
-.sp3,.sp5,.har-l{grid-template-columns:1fr 1fr}.sp{gap:24px;margin-top:28px}.film-baand{grid-template-columns:repeat(3,1fr);gap:8px}.film-baand img{height:auto;aspect-ratio:9/14}.film-baand img:nth-child(1),.film-baand img:nth-child(5){display:none}
+.sp3,.sp5,.har-l{grid-template-columns:1fr 1fr}.sp{gap:24px;margin-top:28px}
 .har{display:grid;grid-template-columns:1fr 1fr}
 .fliser{grid-template-columns:1fr 1fr}
-.vaelg{grid-template-columns:1fr;gap:32px}
+.vaelg{grid-template-columns:1fr;gap:32px}.gs{grid-template-columns:minmax(0,1fr)}.gs-a small span{white-space:nowrap}
 .bid{padding:4px 16px}.bid>.bid-h{display:none}.bid>.bid-h+div{border-top:0}.bid>div{grid-template-columns:1fr;gap:6px}
 .bid>div span:nth-child(2):before{content:"Vi: "}.bid>div span:nth-child(3):before{content:"Du: "}.bid>div span:before{color:var(--svag)}
 .bk-r{flex-wrap:wrap;gap:4px 12px}.bk-n{width:100%}.bk-trin span{flex:1 1 0;width:auto}
@@ -164,9 +158,9 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:84px;backgroun
   <h2>Man vælger hvor og hvad</h2>
   <p class="note" style="margin-top:16px">I dag er der en liste med 12 lande og en med 14 interesser. Nu er det én søgning. <a href="forside.html" target="_blank" rel="noopener">Prøv søgningen</a></p>
   <div class="vaelg">
-    <div><h3><i>1</i>Hvor?</h3><p>En verdensdel eller et land</p><img src="billeder-af-skitsen/praes-hvor.jpg?v=3" alt="Listen Hvor på telefon: Hele verden, tre verdensdele og så landene"></div>
-    <div><h3><i>2</i>Hvad?</h3><p>Et område eller et fag</p><img src="billeder-af-skitsen/praes-hvad.jpg?v=3" alt="Listen Hvad på telefon: områder og fag"></div>
-    <div><h3><i>3</i>Projekterne</h3><p>Kun dem, der passer</p><img src="billeder-af-skitsen/praes-svar.jpg?v=3" alt="Projekterne med børn og unge i Afrika"></div>
+    <div><h3><i>1</i>Hvor?</h3><p>En verdensdel eller et land</p><div class="rul" tabindex="0" role="region" aria-label="Listen Hvor"><img src="billeder-af-skitsen/praes-hvor.jpg?v=4" alt="Listen Hvor på telefon: Hele verden, tre verdensdele og 14 lande"></div></div>
+    <div><h3><i>2</i>Hvad?</h3><p>Et område eller et fag</p><div class="rul" tabindex="0" role="region" aria-label="Listen Hvad"><img src="billeder-af-skitsen/praes-hvad.jpg?v=4" alt="Listen Hvad på telefon: områder og fag"></div></div>
+    <div><h3><i>3</i>Projekterne</h3><p>Kun dem, der passer</p><div class="rul" tabindex="0" role="region" aria-label="Projekterne"><img src="billeder-af-skitsen/praes-svar.jpg?v=4" alt="Projekterne med børn og unge i Afrika, med pris, længde og bolig"></div></div>
   </div>
 </div></section>
 
@@ -236,12 +230,12 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:84px;backgroun
 <p class="oejen">Skitsen</p>
   <h2>Se den selv</h2>
   <div class="fliser">
-    <a href="forside.html" target="_blank" rel="noopener" data-se="forside" data-aabn="Åbn forsiden"><img src="billeder-af-skitsen/praes-forside.jpg?v=6" alt=""><b>Forsiden</b><span>Vælg hvor og hvad i én søgning</span></a>
-    <a href="projekt.html?id=boernehjem-i-kenya" target="_blank" rel="noopener" data-se="projekt" data-aabn="Åbn projektet"><img src="billeder-af-skitsen/praes-projekt.jpg?v=6" alt=""><b>Et projekt</b><span>Pris, bolig og krav står øverst</span></a>
-    <a href="tilmelding.html?p=boernehjem-i-kenya&amp;uger=4&amp;dato=2027-02-17" target="_blank" rel="noopener" data-se="booking" data-aabn="Åbn tilmeldingen"><img src="billeder-af-skitsen/praes-tilmelding.jpg?v=6" alt=""><b>Tilmelding</b><span>8 korte trin i stedet for 36 spørgsmål på én side</span></a>
-    <a href="praktik.html?fag=Sygeplejerske" target="_blank" rel="noopener" data-se="praktik" data-aabn="Åbn praktik"><img src="billeder-af-skitsen/praes-praktik.jpg?v=6" alt=""><b>Praktik</b><span>Vælg din uddannelse, og se stederne</span></a>
+    <a href="forside.html" target="_blank" rel="noopener" data-aabn="Åbn forsiden"><img src="billeder-af-skitsen/praes-forside.jpg?v=6" alt=""><b>Forsiden</b><span>Vælg hvor og hvad i én søgning</span></a>
+    <a href="projekt.html?id=boernehjem-i-kenya" target="_blank" rel="noopener" data-aabn="Åbn projektet"><img src="billeder-af-skitsen/praes-projekt.jpg?v=6" alt=""><b>Et projekt</b><span>Pris, bolig og krav står øverst</span></a>
+    <a href="tilmelding.html?p=boernehjem-i-kenya&amp;uger=4&amp;dato=2027-02-17" target="_blank" rel="noopener" data-aabn="Åbn tilmeldingen"><img src="billeder-af-skitsen/praes-tilmelding.jpg?v=6" alt=""><b>Tilmelding</b><span>8 korte trin i stedet for 36 spørgsmål på én side</span></a>
+    <a href="praktik.html?fag=Sygeplejerske" target="_blank" rel="noopener" data-aabn="Åbn praktik"><img src="billeder-af-skitsen/praes-praktik.jpg?v=6" alt=""><b>Praktik</b><span>Vælg din uddannelse, og se stederne</span></a>
   </div>
-  <p class="se-status" aria-live="polite">Tryk på hver af dem.</p>
+  <p class="note">Tryk på hver af dem. De åbner for sig, så du kan komme tilbage hertil.</p>
 </div></section>
 
 <section class="slide"><div class="ind">
@@ -277,15 +271,31 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:84px;backgroun
 <section class="slide"><div class="ind">
 
   
+  
   <p class="oejen">Google</p>
   <h2>Alle 64 projekter bliver meldt til Google</h2>
   <div class="fe">
-    <div><p class="fe-t">I dag</p><p class="fe-dom">Din side giver Google en liste med 394 sider. Ingen af dem er projekter.</p><div class="fe-bar" aria-hidden="true"><div class="fe-seg fe-kal" style="flex:324"></div><div class="fe-seg fe-ber" style="flex:47"></div><div class="fe-seg fe-and" style="flex:23"></div></div>
-      <div class="fe-lab"><span><i class="fe-kal"></i><b>324</b> kalendersider med få ord</span><span><i class="fe-ber"></i><b>47</b> rejseberetninger og nyheder</span><span><i class="fe-and"></i><b>23</b> andre sider</span></div></div>
-    <div><p class="fe-t">Ny side</p><p class="fe-dom">Alle projekter og alle rejseberetninger kommer på listen.</p><div class="fe-bar" aria-hidden="true" style="width:88%"><div class="fe-seg fe-proj" style="flex:64"></div><div class="fe-seg fe-ber" style="flex:278"></div><div class="fe-seg fe-and" style="flex:5"></div></div>
+    <div><p class="fe-t">I dag</p><p class="fe-dom">Din side giver Google en liste med 394 sider. 324 af dem er næsten tomme, og ingen er projekter.</p><div class="fe-bar" aria-hidden="true"><div class="fe-seg fe-kal" style="flex:324"></div><div class="fe-seg fe-ber" style="flex:47"></div><div class="fe-seg fe-and" style="flex:23"></div></div>
+      <div class="fe-lab"><span><i class="fe-kal"></i><b>324</b> næsten tomme sider. Der står kun en dato og et navn, fx <span class="nb" style="display:inline">“23. december 2026, Vietnam”</span></span><span><i class="fe-ber"></i><b>47</b> rejseberetninger og nyheder</span><span><i class="fe-and"></i><b>23</b> andre sider</span></div></div>
+    <div><p class="fe-t">Ny side</p><p class="fe-dom">Alle projekter og rejseberetninger kommer på listen. De tomme sider gør ikke.</p><div class="fe-bar" aria-hidden="true" style="width:88%"><div class="fe-seg fe-proj" style="flex:64"></div><div class="fe-seg fe-ber" style="flex:278"></div><div class="fe-seg fe-and" style="flex:5"></div></div>
       <div class="fe-lab"><span><i class="fe-proj"></i><b>64</b> projekter</span><span><i class="fe-ber"></i><b>278</b> rejseberetninger og nyheder</span><span><i class="fe-and"></i><b>5</b> andre sider, fx praktik</span></div></div>
   </div>
-  <p class="note" style="margin-top:28px">Listen hjælper Google med at finde siderne og se, når de bliver ændret.</p>
+  <p class="note" style="margin-top:28px">Listen hjælper Google med at finde siderne og se, når de bliver ændret. Talt 10. december 2026.</p>
+</div></section>
+
+<section class="slide"><div class="ind">
+
+  <p class="oejen">Google</p>
+  <h2>Sådan kan det se ud på Google</h2>
+  <div class="gs">
+    <div><h3>En af de tomme sider i dag</h3>
+      <div class="gs-r"><p class="gs-a"><img src="logo/save-a-heart_fane.png" alt=""><span>Save a Heart<small>saveaheart.dk <span>› mcalendar › 273794</span></small></span></p><p class="gs-t">Vietnam</p><p class="gs-b">23. december 2026</p></div>
+      <p class="gs-n">Man kan ikke se, hvad siden handler om.</p></div>
+    <div><h3>Et projekt på den nye side</h3>
+      <div class="gs-r"><p class="gs-a"><img src="logo/save-a-heart_fane.png" alt=""><span>Save a Heart<small>saveaheart.dk <span>› boernehjem-i-kenya</span></small></span></p><p class="gs-t">Børnehjem i Kenya <span class="nb">| Save a Heart</span></p><p class="gs-b">Børnehjem i Kenya: læs om arbejdet, boligen, prisen og de mulige ankomstdage, og book din plads.</p></div>
+      <p class="gs-n">Man kan se stedet, og hvad man kan læse om.</p></div>
+  </div>
+  <p class="note">Det er et eksempel, for Google vælger selv, hvilken tekst der bliver vist. Dine projekter kan også findes i dag, men de står ikke på listen.</p>
 </div></section>
 
 <section class="slide"><div class="ind">
@@ -377,21 +387,20 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:84px;backgroun
 
 <section class="slide"><div class="ind">
 <p class="oejen">Det skal vi bruge fra dig</p>
-  <h2>10 spørgsmål, kun du kan svare på</h2>
+  
+  <h2>8 spørgsmål, kun du kan svare på</h2>
   <div class="sp sp2">
     <div><h3>Tilmelding og praktik</h3><ul>
-      <li>Hvad skal dine partnere bruge for at godkende en tilmelding?</li>
-      <li>Bruger du køn til at fordele værelser?</li>
-      <li>Har du rejsende, der bor i udlandet?</li>
-      <li>Skal man kunne betale på siden eller kun tilmelde sig?</li>
-      <li>Kan man tage praktik på alle projekter eller kun på de 21?</li>
-      <li>2 praktiksteder nævner ingen uddannelse. Hvem kan komme?</li>
+      <li>Hvad skal dine partnere vide for at godkende en tilmelding?</li>
+      <li>Du spørger om køn i tilmeldingen i dag. Hvad bruger du det til?</li>
+      <li>På 21 projekter skriver du, at man kan komme i praktik. Kan man også det på nogle af de andre?</li>
+      <li>Hospital i Zimbabwe og NGO i Vietnam: Hvilke uddannelser kan komme i praktik der?</li>
     </ul></div>
-    <div><h3>Logo og tekster</h3><ul>
+    <div><h3>Logo og aftaler</h3><ul>
       <li>Vil du beholde dit logo, eller skal vi bruge forslaget?</li>
       <li>Ghana og Zambia har projekter, men mangler i listen over lande på din side i dag. Skal de stadig med?</li>
-      <li>På projekterne har vi gjort din liste over, hvad der er med i prisen, kortere. Er ordene rigtige?</li>
-      <li>Hvad betaler du om året for den side, du har nu?</li>
+      <li>Hvilket firma har du aftale med om betaling med kort og MobilePay?</li>
+      <li>Hvad betaler du om året til MCB for din side, og hvornår kan du sige den op?</li>
     </ul></div>
   </div>
 </div></section>
@@ -412,10 +421,25 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:84px;backgroun
 <script>
 const S = [...document.querySelectorAll('.slide')];
 let i = Math.min(Math.max(parseInt(location.hash.slice(1)) - 1 || 0, 0), S.length - 1);
+
+let rulNr = 0;
+async function rulNed(){
+  const mit = ++rulNr, R = [...S[i].querySelectorAll('.rul')]; if (!R.length) return; R.forEach(e => e.scrollTop = 0);
+  if (document.body.classList.contains('pdf') || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const vent = ms => new Promise(ok => setTimeout(ok, ms)), synlig = e => { const b = e.getBoundingClientRect(); return b.top < innerHeight * .6 && b.bottom > innerHeight * .4; };
+  await vent(1200);
+  for (const e of R) {
+    while (mit === rulNr && !synlig(e)) await vent(200);
+    const vej = e.scrollHeight - e.clientHeight, tid = Math.min(9000, Math.max(2500, vej * 9)); let start;
+    await new Promise(ok => { const trin = t => { if (mit !== rulNr) return ok(); start ??= t; const x = Math.min(1, (t - start) / tid); e.scrollTop = vej * (x < .5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x)); x < 1 ? requestAnimationFrame(trin) : ok(); }; requestAnimationFrame(trin); });
+    if (mit !== rulNr) return; await vent(600);
+  }
+}
+['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(h => document.querySelectorAll('.rul').forEach(e => e.addEventListener(h, () => rulNr++, {passive: true})));
 function vis(){
   S.forEach((s, k) => s.classList.toggle('nu', k === i));
   document.getElementById('nr').textContent = (i + 1) + ' / ' + S.length;
-  S[i].scrollTop = 0;
+  S[i].scrollTop = 0; rulNed();
   history.replaceState(null, '', '#' + (i + 1));
 }
 const gaa = d => { i = Math.min(Math.max(i + d, 0), S.length - 1); vis(); };
@@ -429,22 +453,13 @@ let x0 = null, y0 = 0;
 addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
 addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; const dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) gaa(dx < 0 ? 1 : -1); x0 = null; });
 
-(function(){
-  const N='sah-set', kort=[...document.querySelectorAll('.fliser a[data-se]')], st=document.querySelector('.se-status');
-  const hent=()=>{try{return JSON.parse(localStorage.getItem(N)||'[]')}catch(e){return []}};
-  const HAK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
-  kort.forEach(a=>{const b=document.createElement('span');b.className='fl-b';const im=a.querySelector('img');im.before(b);b.append(im);b.insertAdjacentHTML('beforeend','<span class="fl-v">'+HAK+'</span>');a.insertAdjacentHTML('beforeend','<span class="fl-k"></span>')});
-  function opdater(){const set=hent();let n=0;kort.forEach(a=>{const ja=set.includes(a.dataset.se);a.classList.toggle('er-set',ja);a.querySelector('.fl-k').textContent=ja?'Set. Åbn igen':a.dataset.aabn;if(ja)n++});
-    if(!st)return; st.innerHTML=n===0?'Tryk på hver af dem. De åbner for sig, så du kan komme tilbage hertil.':n<kort.length?'<b>'+n+' af '+kort.length+' set.</b> Tryk på de andre for at se dem.':'<b>Du har set alle '+kort.length+'.</b>';}
-  kort.forEach(a=>a.addEventListener('click',()=>{const set=hent();if(!set.includes(a.dataset.se)){set.push(a.dataset.se);try{localStorage.setItem(N,JSON.stringify(set))}catch(e){}}opdater()}));
-  addEventListener('focus',opdater);opdater();
-})();
+document.querySelectorAll('.fliser a').forEach(a => a.insertAdjacentHTML('beforeend', '<span class="fl-k">' + a.dataset.aabn + '</span>'));
 
 
 function passer(){
-  const I = S.map(s => s.firstElementChild); I.forEach(e => e.style.zoom = ''); document.documentElement.style.removeProperty('--kant'); if (innerWidth <= 900) return;
+  const I = S.map(s => s.firstElementChild); I.forEach(e => e.style.zoom = ''); document.documentElement.style.removeProperty('--kant'); document.documentElement.style.removeProperty('--rul-h'); if (innerWidth <= 900) return; document.documentElement.style.setProperty('--rul-h', '300px');
   const h = Math.max(...S.map(s => { const foer = s.style.cssText; s.style.cssText = 'display:block;visibility:hidden;animation:none'; const x = s.firstElementChild.getBoundingClientRect().height; s.style.cssText = foer; return x; }));
-  const z = Math.max(.85, Math.min((innerHeight - 200) / h, innerWidth * .84 / 1150, 1.6)); I.forEach(e => e.style.zoom = z); document.documentElement.style.setProperty('--kant', Math.round(Math.max(innerWidth * .08, (innerWidth - 1150 * z) / 2)) + 'px');
+  const z = Math.max(.85, Math.min((innerHeight - 200) / h, innerWidth * .84 / 1150, 1.6)); I.forEach(e => e.style.zoom = z); const r3 = S.find(s => s.querySelector('.rul')), f3 = r3.style.cssText; r3.style.cssText = 'display:block;visibility:hidden;animation:none'; const fri = innerHeight - 200 - r3.firstElementChild.getBoundingClientRect().height; r3.style.cssText = f3; document.documentElement.style.setProperty('--rul-h', Math.round(Math.min(640, Math.max(300, 300 + fri / z))) + 'px'); document.documentElement.style.setProperty('--kant', Math.round(Math.max(innerWidth * .08, (innerWidth - 1150 * z) / 2)) + 'px');
 }
 if (location.search.includes('pdf')) document.body.classList.add('pdf');
 addEventListener('resize', passer); document.fonts.ready.then(passer); addEventListener('load', passer); passer();
