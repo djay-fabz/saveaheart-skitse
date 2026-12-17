@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Book din plads | Save a Heart</title>
+<meta name="description" content="Book din plads i 8 korte trin. Du betaler et depositum på 1.500 kr. og får svar inden 14 dage.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="logo/save-a-heart_favicon-192.png" type="image/png" sizes="192x192">
-<link rel="icon" href="logo/save-a-heart_favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="stil.css?v=50">
+<link rel="icon" href="logo/save-a-heart_eget_ikon-192.png" type="image/png" sizes="192x192">
+<link rel="stylesheet" href="stil.css?v=65">
 </head>
 <body>
 <a class="spring" href="#indhold">Spring til indhold</a>
 <header class="top"><div class="hd">
-  <a class="logo" href="forside.html"><picture><source media="(max-width:820px)" srcset="logo/save-a-heart_vandret_farve.svg"><img src="logo/save-a-heart_vandret-med-undertekst_farve.svg" data-kilde="logo" alt="Save a Heart, by committing yours"></picture></a>
-  <nav class="hov" aria-label="Hovedmenu"><a href="projekt.html">Tilbage til projektet</a></nav>
+  <a class="logo" href="forside.html"><picture><source media="(max-width:700px)" srcset="logo/save-a-heart_eget_lille.png" width="553" height="118"><img src="logo/save-a-heart_eget_farve.png" width="532" height="168" data-kilde="logo" alt="Save a Heart, by committing yours"></picture></a>
+  <nav class="hov" aria-label="Hovedmenu"><a id="til-projekt" href="projekter.html">Tilbage til projektet</a></nav>
 </div></header>
 
 
@@ -33,19 +33,19 @@
       
       <section class="tf-trin" data-navn="Før du går i gang">
         <h2>Før du går i gang</h2>
-        <p class="hj">Bookingen tager 8 små trin. Hav det her klar, så du ikke går i stå undervejs.</p>
+        <p class="hj">Bookingen har 8 korte trin. Hav det her klar, så du ikke går i stå undervejs.</p>
         <ul class="tf-klar" id="klar">
           <li data-tip="Det skal bruges i trin 7. Du kan tage et med telefonen, når du kommer dertil.">
             <div class="tf-klar-tekst"><b>Et billede af dig</b><span>Et almindeligt foto, hvor man kan se dit ansigt</span></div>
             <div class="tf-jn"><button type="button" data-k="ja">Har det</button><button type="button" data-k="nej">Ikke endnu</button></div>
           </li>
-          <li data-tip="Det kommer i trin 6. Spørg fx en forælder, om du må skrive dem på.">
-            <div class="tf-klar-tekst"><b>Din nødkontakt</b><span>Navn, telefon og e-mail på en, vi kan ringe til</span></div>
+          <li data-tip="Det kommer i trin 6. Spørg fx din mor eller far, om du må skrive dem på.">
+            <div class="tf-klar-tekst"><b>Din nødkontakt</b><span>Navn og telefonnummer på en, vi kan ringe til</span></div>
             <div class="tf-jn"><button type="button" data-k="ja">Har det</button><button type="button" data-k="nej">Ikke endnu</button></div>
           </li>
           <li id="klar-makker" data-tip="Hav din rejsemakkers navn klar. Det skal bruges i trin 7.">
             <div class="tf-klar-tekst"><b>Rejser du med nogen?</b><span>Så skal du bruge din rejsemakkers navn</span></div>
-            <div class="tf-jn"><button type="button" data-k="alene">Nej</button><button type="button" data-k="sammen">Ja</button></div>
+            <div class="tf-jn"><button type="button" data-k="sammen">Ja</button><button type="button" data-k="alene">Nej</button></div>
           </li>
           <li data-tip="Det skal først bruges til allersidst, når du betaler depositum.">
             <div class="tf-klar-tekst"><b>Kort eller MobilePay</b><span>Til depositum på 1.500 kr.</span></div>
@@ -58,11 +58,12 @@
       
       <section class="tf-trin" data-navn="Din rejse" hidden>
         <h2>Din rejse</h2>
-        <p class="hj">Tjek at dato og længde passer. Du kan ændre dem her.</p>
+        <p class="hj">Tjek, at dato og længde passer. Du kan ændre dem her.</p>
         <div class="tf-kun-tlf" id="rejse-tlf"></div>
-        <div class="tf-fakta"><span>Bolig</span><b id="bolig"></b></div>
+        <div class="tf-fakta" id="bolig-fast"><span>Bolig</span><b id="bolig"></b></div>
+        <div class="felt" id="bolig-valg" data-kilde="What type of accommodation do you prefer? (Volunteer House or Host Family)" hidden><span>Hvor vil du helst bo?</span><div class="valg2" id="bolig-knapper" role="radiogroup" aria-label="Hvor vil du helst bo?"></div></div>
         <div class="felt"><span>Har du særlige kostbehov?</span>
-          <div class="valg2" data-vis="kost-tekst"><label><input type="radio" name="kost" value="nej" required>Nej</label><label><input type="radio" name="kost" value="ja">Ja</label></div></div>
+          <div class="valg2" role="radiogroup" aria-label="Har du særlige kostbehov?" data-vis="kost-tekst"><label><input type="radio" name="kost" value="ja" required>Ja</label><label><input type="radio" name="kost" value="nej">Nej</label></div></div>
         <label class="felt" id="kost-tekst" hidden><span>Hvilke?</span><input name="kosttekst" required placeholder="Fx vegetar eller glutenfri"></label>
       </section>
 
@@ -73,19 +74,19 @@
         <label class="felt"><span>Fødselsdato</span><input id="foedt-vis" data-dato type="text" inputmode="numeric" autocomplete="bday" placeholder="DD / MM / ÅÅÅÅ" maxlength="14" required><input name="foedt" type="hidden"></label>
         <p class="tf-afledt" id="alder" hidden></p>
         <div class="felt"><span>Køn</span>
-          <div class="valg2"><label><input type="radio" name="koen" value="Kvinde" required>Kvinde</label><label><input type="radio" name="koen" value="Mand">Mand</label><label><input type="radio" name="koen" value="Ønsker ikke at oplyse">Ønsker ikke at oplyse</label></div></div>
+          <div class="valg2" role="radiogroup" aria-label="Køn"><label><input type="radio" name="koen" value="Kvinde" required>Kvinde</label><label><input type="radio" name="koen" value="Mand">Mand</label><label><input type="radio" name="koen" value="Ønsker ikke at oplyse">Ønsker ikke at oplyse</label></div></div>
       </section>
 
       
       <section class="tf-trin" data-navn="Helbred og straffeattest" hidden>
         <h2>Helbred og straffeattest</h2>
-        <p class="hj">To hurtige ja eller nej.</p>
+        <p class="hj">Svar ja eller nej til to spørgsmål.</p>
         <div class="felt"><span>Er du sund og rask og klar til at rejse?</span>
-          <div class="valg2" data-nej="helbred-nej"><label><input type="radio" name="helbred" value="ja" required>Ja</label><label><input type="radio" name="helbred" value="nej">Nej</label></div></div>
+          <div class="valg2" role="radiogroup" aria-label="Er du sund og rask og klar til at rejse?" data-nej="helbred-nej"><label><input type="radio" name="helbred" value="ja" required>Ja</label><label><input type="radio" name="helbred" value="nej">Nej</label></div></div>
         <p class="tf-ok" id="helbred-nej" hidden>Ring til os på <a href="tel:+4571995343">71 99 53 43</a>, så finder vi ud af det sammen, før du booker.</p>
         <div class="felt"><span>Har du en ren <span class="tf-sammen">straffeattest? <button type="button" class="tf-hj" aria-expanded="false" aria-controls="hj-straf" aria-label="Hjælp">?</button></span></span>
           <p class="tf-hjtekst" id="hj-straf" hidden>Mange steder skal du vise en ren straffeattest på engelsk, når du ankommer, især når du arbejder med udsatte børn. Du kan bestille den online. Det tager 1-5 dage.</p>
-          <div class="valg2" data-nej="straf-nej"><label><input type="radio" name="straf" value="ja" required>Ja</label><label><input type="radio" name="straf" value="nej">Nej</label></div></div>
+          <div class="valg2" data-nej="straf-nej" role="radiogroup" aria-label="Har du en ren straffeattest?"><label><input type="radio" name="straf" value="ja" required>Ja</label><label><input type="radio" name="straf" value="nej">Nej</label></div></div>
         <p class="tf-ok" id="straf-nej" hidden>Ring til os på <a href="tel:+4571995343">71 99 53 43</a>, så taler vi om det.</p>
       </section>
 
@@ -93,32 +94,32 @@
       <section class="tf-trin" data-navn="Sprog" hidden>
         <h2>Sprog</h2>
         <div class="felt"><span>Hvor godt taler du engelsk?</span>
-          <div class="valg2"><label><input type="radio" name="eng" value="0" required>Slet ikke</label><label><input type="radio" name="eng" value="1">Begynder</label><label><input type="radio" name="eng" value="2">Lidt samtale</label><label><input type="radio" name="eng" value="3">Godt</label><label><input type="radio" name="eng" value="4">Flydende</label></div></div>
+          <div class="valg2" role="radiogroup" aria-label="Hvor godt taler du engelsk?"><label><input type="radio" name="eng" value="0" required>Slet ikke</label><label><input type="radio" name="eng" value="1">Begynder</label><label><input type="radio" name="eng" value="2">Lidt samtale</label><label><input type="radio" name="eng" value="3">Godt</label><label><input type="radio" name="eng" value="4">Flydende</label></div></div>
         <div class="tf-latam" hidden>
           <div class="felt"><span>Hvor godt taler du spansk?</span>
-            <div class="valg2"><label><input type="radio" name="spa" value="0" required>Slet ikke</label><label><input type="radio" name="spa" value="1">Begynder</label><label><input type="radio" name="spa" value="2">Lidt samtale</label><label><input type="radio" name="spa" value="3">Godt</label><label><input type="radio" name="spa" value="4">Flydende</label></div></div>
+            <div class="valg2" role="radiogroup" aria-label="Hvor godt taler du spansk?"><label><input type="radio" name="spa" value="0" required>Slet ikke</label><label><input type="radio" name="spa" value="1">Begynder</label><label><input type="radio" name="spa" value="2">Lidt samtale</label><label><input type="radio" name="spa" value="3">Godt</label><label><input type="radio" name="spa" value="4">Flydende</label></div></div>
           <div class="felt"><span>Vil du gå på en af vores sprogskoler?</span>
-            <div class="valg2" data-vis="sprogskole"><label><input type="radio" name="skole" value="ja" required>Ja</label><label><input type="radio" name="skole" value="nej">Nej</label></div></div>
+            <div class="valg2" role="radiogroup" aria-label="Vil du gå på en af vores sprogskoler?" data-vis="sprogskole"><label><input type="radio" name="skole" value="ja" required>Ja</label><label><input type="radio" name="skole" value="nej">Nej</label></div></div>
           <div id="sprogskole" hidden>
             <div class="felt"><span>Hvor mange timer om ugen?</span>
-              <div class="valg2"><label><input type="radio" name="timer" value="10" required>10 timer</label><label><input type="radio" name="timer" value="20">20 timer</label><label><input type="radio" name="timer" value="30">30 timer</label></div></div>
+              <div class="valg2" role="radiogroup" aria-label="Hvor mange timer om ugen?"><label><input type="radio" name="timer" value="10" required>10 timer</label><label><input type="radio" name="timer" value="20">20 timer</label><label><input type="radio" name="timer" value="30">30 timer</label></div></div>
             <label class="felt tf-kort"><span>Hvor mange uger?</span><input name="skoleuger" inputmode="numeric" maxlength="2" autocomplete="off" required></label>
             <div class="felt"><span>Hold eller alene?</span>
-              <div class="valg2"><label><input type="radio" name="hold" value="hold" required>På hold</label><label><input type="radio" name="hold" value="alene">Alene med læreren</label></div></div>
+              <div class="valg2" role="radiogroup" aria-label="Hold eller alene?"><label><input type="radio" name="hold" value="hold" required>På hold</label><label><input type="radio" name="hold" value="alene">Alene med læreren</label></div></div>
           </div>
         </div>
       </section>
 
       
-      <section class="tf-trin" data-navn="Sådan får vi fat i dig" hidden>
-        <h2>Hvor kan vi skrive og ringe?</h2>
+      <section class="tf-trin" data-navn="Dine kontaktoplysninger" hidden>
+        <h2>Dine kontaktoplysninger</h2>
         <div class="r2">
           <label class="felt"><span>E-mail</span><input name="mail" type="email" autocomplete="email" required></label>
           <label class="felt"><span>Telefon</span><input name="tlf" type="tel" autocomplete="tel" required></label>
         </div>
         <label class="felt"><span>Adresse</span><input name="adr" autocomplete="street-address" required></label>
         <div class="tf-postnr">
-          <label class="felt"><span>Postnr.</span><input name="postnr" inputmode="numeric" autocomplete="postal-code" maxlength="4" required></label>
+          <label class="felt"><span>Postnummer</span><input name="postnr" inputmode="numeric" autocomplete="postal-code" maxlength="4" required></label>
           <label class="felt"><span>By</span><input name="by" autocomplete="address-level2" required></label>
         </div>
       </section>
@@ -130,24 +131,24 @@
         <label class="felt"><span>Navn</span><input name="nnavn" autocomplete="off" required></label>
         <div class="r2">
           <label class="felt"><span>Telefon</span><input name="ntlf" type="tel" autocomplete="off" required></label>
-          <label class="felt"><span>E-mail <i>valgfri</i></span><input name="nmail" type="email" autocomplete="off"></label>
+          <label class="felt"><span>E-mail <i>(valgfrit)</i></span><input name="nmail" type="email" autocomplete="off"></label>
         </div>
         <div class="felt"><span>Hvem er det for dig?</span>
-          <div class="valg2" data-vis-vaerdi="Andet:rel-andet"><label><input type="radio" name="rel" value="Mor" required>Mor</label><label><input type="radio" name="rel" value="Far">Far</label><label><input type="radio" name="rel" value="Søskende">Søskende</label><label><input type="radio" name="rel" value="Kæreste">Kæreste</label><label><input type="radio" name="rel" value="Andet">Andet</label></div></div>
+          <div class="valg2" role="radiogroup" aria-label="Hvem er det for dig?" data-vis-vaerdi="Andet:rel-andet"><label><input type="radio" name="rel" value="Mor" required>Mor</label><label><input type="radio" name="rel" value="Far">Far</label><label><input type="radio" name="rel" value="Søskende">Søskende</label><label><input type="radio" name="rel" value="Kæreste">Kæreste</label><label><input type="radio" name="rel" value="Andet">Andet</label></div></div>
         <label class="felt" id="rel-andet" hidden><span>Hvem?</span><input name="reltekst" autocomplete="off" required></label>
       </section>
 
       
       <section class="tf-trin" data-navn="Lidt om dig" hidden>
         <h2>Lidt om dig</h2>
-        <p class="hj">Det bruger vores partner til at tage godt imod dig.</p>
+        <p class="hj">Det bruger vores partner til at tage godt imod dig. Skriv gerne på engelsk, hvis du kan.</p>
         <label class="felt"><span>Fortæl lidt om dig selv</span><textarea name="om" rows="4" required placeholder="Hvad laver du til daglig, og hvorfor vil du afsted?"></textarea><small class="tf-sm">Søger du praktik, så skriv, hvad du studerer.</small></label>
         <div class="felt"><span>Et billede af dig</span>
           <label class="tf-fil"><input type="file" name="foto" accept="image/*,.heic,.heif" required><span class="tf-fil-ind"><img id="foto-vis" alt="" hidden><span id="foto-tekst">Vælg et billede</span></span></label><small class="tf-sm">Et billede direkte fra din telefon er fint, også fra iPhone.</small></div>
         <div class="felt"><span>Rejser du sammen med nogen?</span>
-          <div class="valg2" data-vis="makker"><label><input type="radio" name="harmakker" value="nej" required>Nej</label><label><input type="radio" name="harmakker" value="ja">Ja</label></div></div>
+          <div class="valg2" role="radiogroup" aria-label="Rejser du sammen med nogen?" data-vis="makker"><label><input type="radio" name="harmakker" value="ja" required>Ja</label><label><input type="radio" name="harmakker" value="nej">Nej</label></div></div>
         <label class="felt" id="makker" hidden><span>Din rejsemakkers navn</span><input name="makker" autocomplete="off" required><small class="tf-sm">Så ved vi, at I hører sammen.</small></label>
-        <label class="felt"><span>Andet, vi skal vide? <i>valgfri</i></span><input name="kommentar"></label>
+        <label class="felt"><span>Andet, vi skal vide? <i>(valgfrit)</i></span><input name="kommentar"></label>
       </section>
 
       
@@ -155,21 +156,22 @@
         <h2>Forsikring og betaling</h2>
         <div class="felt"><span>Vil du have en afbestillingsforsikring på <span class="tf-sammen">opholdet? <button type="button" class="tf-hj" aria-expanded="false" aria-controls="hj-afb" aria-label="Hjælp">?</button></span></span>
           <p class="tf-hjtekst" id="hj-afb" hidden>Tjek, om du allerede er dækket af din egen forsikring. Fortryder du, koster det et administrationsgebyr på 100 kr.</p>
-          <div class="afb-valg"><label><input type="radio" name="afb" value="ja" required><span class="afb-t">Ja tak <em>Anbefalet</em></span><b id="afbpris"></b><span class="afb-u">Dækker, hvis du må aflyse før afrejse</span></label><label><input type="radio" name="afb" value="nej"><span class="afb-t">Nej tak</span><b>0 kr.</b><span class="afb-u">Du har din egen eller vil ikke have en</span></label></div>
+          <div class="afb-valg" role="radiogroup" aria-label="Afbestillingsforsikring på opholdet"><label><input type="radio" name="afb" value="ja" required><span class="afb-t">Ja tak <em>Anbefalet</em></span><b id="afbpris"></b><span class="afb-u" data-kilde="hvis du endnu ikke har forladt Danmark, og er nødsaget til at aflyse - eksempelvis grundet ulykke eller dødsfald af nær relation">Dækker, hvis du er nødt til at aflyse, før du er rejst, fx på grund af en ulykke eller et dødsfald tæt på dig</span></label><label><input type="radio" name="afb" value="nej"><span class="afb-t">Nej tak</span><b>0 kr.</b><span class="afb-u">Du har din egen eller vil ikke have en</span></label></div>
           <small class="tf-sm" id="afb-regn"></small></div>
-        <div class="felt"><span>Skal vi sende dig et tilbud? <i>valgfri, sæt kryds ved det, du vil have</i></span>
+        <div class="felt"><span>Skal vi sende dig et tilbud? <i>(valgfrit, sæt gerne flere krydser)</i></span>
           <div class="tf-tilbud">
             <label class="chk"><input type="checkbox" name="fly" value="ja"><span>Flybilletter <button type="button" class="tf-hj" aria-expanded="false" aria-controls="hj-fly" aria-label="Hjælp">?</button></span></label>
             <p class="tf-hjtekst" id="hj-fly" hidden>Køber du flybilletterne gennem os, er afhentning i lufthavnen gratis. Ellers koster den 300 kr. pr. person.</p>
             <label class="chk"><input type="checkbox" name="rf" value="ja"><span>Rejseforsikring</span></label>
             <label class="chk"><input type="checkbox" name="flyafb" value="ja"><span>Afbestillingsforsikring på flybilletten</span></label>
           </div></div>
-        <label class="felt"><span>Hvordan hørte du om os? <i>valgfri</i></span>
+        <label class="felt"><span>Hvordan hørte du om os? <i>(valgfrit)</i></span>
           <select name="hoert" class="tf-vaelg"><option value="">Vælg</option><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>Google</option><option>En AI-tjeneste</option><option>En tidligere rejsende</option><option>Andet</option></select></label>
-        <label class="chk"><input type="checkbox" name="betingelser" required><span>Jeg har læst <a href="https://www.saveaheart.dk/generelle-betingelser.html" target="_blank" rel="noopener">betingelserne</a> og ved, at depositum kun betales tilbage, hvis tilmeldingen afvises.</span></label>
+        <label class="chk"><input type="checkbox" name="betingelser" required><span>Jeg har læst <a href="https://www.saveaheart.dk/generelle-betingelser.html" target="_blank" rel="noopener">betingelserne</a> og <a href="https://www.saveaheart.dk/persondatapolitik.html" target="_blank" rel="noopener">persondatapolitikken</a>, og jeg ved, at depositum kun betales tilbage, hvis tilmeldingen afvises.</span></label>
       </section>
 
-      <p class="tf-fejl" id="fejl" hidden></p>
+      <div class="tf-ring" id="ring" hidden><p><b>Ring til os, før du går videre</b></p><p>Så finder vi ud af det sammen. Du har ikke betalt noget endnu.</p><a class="kn" href="tel:+4571995343">Ring 71 99 53 43</a></div>
+      <p class="tf-fejl" id="fejl" role="status" hidden></p>
       <div class="tf-knapper">
         <button class="tf-tilbage" type="button" id="tilbage" hidden>‹ Tilbage</button>
         <button class="kn" type="submit" id="videre">Jeg er klar</button>
@@ -187,6 +189,7 @@
           <div><dt>Projekt</dt><dd id="tak-projekt"></dd></div>
           <div><dt>Ankomst</dt><dd id="tak-dato"></dd></div>
           <div><dt>Længde</dt><dd id="tak-uger"></dd></div>
+          <div><dt>Bolig</dt><dd id="tak-bolig"></dd></div>
           <div><dt>Depositum</dt><dd>1.500 kr. betalt</dd></div>
         </dl>
         <h3 class="tak-h3">Det sker nu</h3>
@@ -194,7 +197,7 @@
           <li class="gjort"><b>Nu</b><span>Vi sender din tilmelding til vores partner i <span class="tak-land"></span>.</span></li>
           <li><b>Inden 14 dage</b><span>Du får svar, oftest efter 3-5 dage. Afviser vi tilmeldingen, får du depositum tilbage.</span></li>
           <li><b>Resten af prisen</b><span id="tak-rest"></span></li>
-          <li><b>Senest 4 uger før</b><span>Dine flydetaljer, hvis du vil hentes i lufthavnen.</span></li>
+          <li data-kilde="Senest 4 uger forinden afrejse skal vi bruge dine fly- og rejseforsikringsdetaljer. | Det er et krav, at du har en gyldig rejseforsikring"><b>Senest 4 uger før</b><span>Send os dine fly- og rejseforsikringsdetaljer. En rejseforsikring er et krav.</span></li>
         </ol>
         <div class="tak-knapper"><a class="kn" id="tak-projektlink" href="projekter.html">Se dit projekt igen</a><a class="kn lys" href="forside.html">Til forsiden</a></div>
         <p class="smaat">Skitse: her kommer betalingen (kort eller MobilePay) før denne side.</p>
@@ -207,6 +210,7 @@
         <div class="felt"><select id="dato" class="pynt" data-vis="kalender" data-label="Ankomst" aria-label="Ankomst"></select></div>
         <div class="felt"><select id="uger" class="pynt" data-label="Længde" aria-label="Længde"></select></div>
       </div>
+      <div class="linje"><span>Bolig</span><span id="op-bolig"></span></div>
       <div class="linje"><span>Opholdet</span><span id="opris"></span></div>
       <div class="linje" id="afblinje" hidden><span>Afbestillingsforsikring</span><span id="afbpris2"></span></div>
       <div class="nu-betal">
@@ -217,13 +221,19 @@
     </aside>
   </div>
 </main>
-<script src="js/data.js"></script><script src="js/side.js?v=28"></script>
+<script src="js/data.js?v=4"></script><script src="js/linjeskift.js?v=4"></script><script src="js/side.js?v=31"></script>
 <script>
 {
 const {kr, dato, projekt, iDag, flertal} = window.SAHU;
 const $ = id => document.getElementById(id);
 const q = new URLSearchParams(location.search);
-const p = projekt(q.get('p') || 'boernehjem-i-kenya');
+const p = q.get('p') ? projekt(q.get('p')) : projekt('boernehjem-i-kenya');
+if (!p || !p.priser.length) { 
+  $('indhold').innerHTML = `<div class="tom"><h1>${p ? 'Spørg os om prisen først' : 'Projektet findes ikke'}</h1><p>${p ? 'Der står ingen priser på ' + window.SAHU.esc(p.navn) + ' endnu, så skriv til os, før du booker.' : 'Linket er måske gammelt eller skrevet forkert.'}</p>${p ? '<a class="kn" href="mailto:info@saveaheart.dk">Skriv til os</a>' : '<a class="kn" href="projekter.html">Se alle projekter</a>'}</div>`;
+  throw new Error('Kan ikke bookes: ' + q.get('p'));
+}
+$('til-projekt').href = 'projekt.html?id=' + encodeURIComponent(p.id);
+const roligt = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 const k = p.kort || {};
 
 const LATAM = ['Peru','Ecuador'];
@@ -231,28 +241,35 @@ document.querySelector('.tf-latam').hidden = !LATAM.includes(p.land);
 
 $('pnavn').textContent = p.navn;
 if (p.billede) { $('pbill').src = 'img/' + p.billede; $('pbill').dataset.projekt = p.navn; } else $('pbill').hidden = true;
+
+const boliger = (k.bolig || '').split(' eller ');
+if (boliger.length === 2) { $('bolig-fast').hidden = true; $('bolig-valg').hidden = false;
+  $('bolig-knapper').innerHTML = boliger.map((b, i) => { const t = window.SAHU.esc(b.charAt(0).toUpperCase() + b.slice(1)); return `<label><input type="radio" name="boligvalg" value="${t}"${t === q.get('bolig') ? ' checked' : ''}${i ? '' : ' required'}>${t}</label>`; }).join(''); }
 $('bolig').textContent = p.id === 'boernehjem-i-kenya' ? 'Hos Rachel og Steven' : (k.bolig || 'Står på projektsiden');
 document.querySelectorAll('.tak-land').forEach(e => e.textContent = p.land);
 
-const datoer = p.datoer.filter(d => d >= iDag).slice(0, 26);
+const datoer = p.datoer.filter(d => d >= iDag); 
 const sd = $('dato'), su = $('uger');
 sd.innerHTML = datoer.map(d => `<option value="${d}">${dato(d)}</option>`).join('');
-su.innerHTML = p.priser.map(x => `<option value="${x.uger}" data-sub="${kr(x.kr)}">${flertal(x.uger, 'uge', 'uger')}</option>`).join('');
+const valgtBolig = () => ($('form').boligvalg || {}).value || '', prisNu = () => window.SAHU.pris(p, +su.value, valgtBolig());
+su.innerHTML = p.priser.map(x => `<option value="${x.uger}" data-sub="${p.boliger && !valgtBolig() ? 'fra ' : ''}${kr(window.SAHU.pris(p, x.uger, valgtBolig()))}">${flertal(x.uger, 'uge', 'uger')}</option>`).join('');
 sd.value = datoer.includes(q.get('dato')) ? q.get('dato') : (datoer[7] || datoer[0]);
 su.value = p.priser.some(x => x.uger === +q.get('uger')) ? q.get('uger') : (p.priser.some(x => x.uger === 4) ? '4' : String(p.priser[0].uger));
 
-const plusMd = (s, m) => {const d = new Date(s+'T12:00:00'); d.setMonth(d.getMonth()+m); return d};
+const plusMd = (s, m) => {const d = new Date(s+'T12:00:00'), dag = d.getDate(); d.setDate(1); d.setMonth(d.getMonth()+m); d.setDate(Math.min(dag, new Date(d.getFullYear(), d.getMonth()+1, 0).getDate())); return d}; 
 const f = $('form');
 function restTekst(){
-  const pr = p.priser.find(x => x.uger === +su.value).kr, ank = new Date(sd.value+'T12:00:00'), rest = kr(pr - 1500);
+  const pr = prisNu(), ank = new Date(sd.value+'T12:00:00'), rest = (p.boliger && !valgtBolig() ? 'fra ' : '') + kr(pr - 1500);
   
   if (plusMd(iDag, 1) > ank) return rest + ', betales inden 3 dage';
   if (plusMd(iDag, 3) > ank) return rest + ', betales inden 7 dage';
-  return rest + ', faktura ' + plusMd(sd.value, -3).toLocaleDateString('da-DK', {day:'numeric', month:'long'});
+  return rest + ', faktura ' + plusMd(sd.value, -3).toLocaleDateString('da-DK', {day:'numeric', month:'long', year:'numeric'});
 }
 function pris(){
-  const pr = p.priser.find(x => x.uger === +su.value).kr, afb = Math.round(pr * 0.07 / 10) * 10, med = f.afb.value === 'ja';
-  $('opris').textContent = kr(pr);
+  const pr = prisNu(), afb = Math.round(pr * 0.07 / 10) * 10, med = f.afb.value === 'ja';
+  $('opris').textContent = (p.boliger && !valgtBolig() ? 'fra ' : '') + kr(pr);
+  if (p.boliger) [...su.options].forEach(o => { const t = (valgtBolig() ? '' : 'fra ') + kr(window.SAHU.pris(p, +o.value, valgtBolig())); if (o.dataset.sub !== t) o.dataset.sub = t; });
+  $('op-bolig').textContent = valgtBolig() || (boliger.length === 2 ? 'Ikke valgt endnu' : $('bolig').textContent);
   $('afbpris').textContent = 'ca. ' + kr(afb);
   
   $('afb-regn').textContent = 'Forsikringen skal vælges nu og kan ikke tilkøbes senere.';
@@ -263,18 +280,26 @@ function pris(){
   alder();
 }
 
+let alderNej = false;
+function ringTjek(){
+  const t = document.body.dataset.trin, stop = (t === '2' && alderNej) || (t === '3' && (f.helbred.value === 'nej' || f.straf.value === 'nej'));
+  $('ring').hidden = !stop; $('videre').classList.toggle('lys', stop);
+  if (stop) $('videre').textContent = 'Vi har talt sammen, gå videre'; else if (t === '2' || t === '3') $('videre').textContent = 'Videre';
+}
+
 function alder(){
-  const v = f.foedt.value; if (!v) { $('alder').hidden = true; return; }
+  const v = f.foedt.value; if (!v) { $('alder').hidden = true; alderNej = false; ringTjek(); return; }
   const b = new Date(v+'T12:00:00'), a = new Date(sd.value+'T12:00:00');
   let n = a.getFullYear() - b.getFullYear(); if (a < new Date(a.getFullYear(), b.getMonth(), b.getDate())) n--;
   if (n < 0 || n > 110) { $('alder').hidden = true; return; }
-  const krav = /over (\d+)/.exec(k.krav || ''), min = krav ? +krav[1] : 18;
+  const krav = /over (\d+)/.exec(k.krav || ''), min = krav ? +krav[1] : 18, medVoksen = p.under18 && n >= min && n < 18;
+  alderNej = n < min; ringTjek();
   $('alder').hidden = false;
-  $('alder').className = 'tf-afledt' + (n < min ? ' adv' : '');
+  $('alder').className = 'tf-afledt' + (n < 18 ? ' adv' : '');
   
-  $('alder').innerHTML = n < min ? `Du er ${n} år, når du rejser. Du skal være fyldt ${min} for at rejse alene. Er du yngre, kan du rejse sammen med en forælder eller værge. <a href="tel:+4571995343">Ring til os</a>, så finder vi en familierejse.` : `Du er ${n} år, når du rejser.`;
+  $('alder').innerHTML = n < min && p.under18 ? `Du er ${n} år, når du rejser. Her skal du være mindst ${min} år, og under 18 år rejser du sammen med en forælder eller værge. <a href="tel:+4571995343">Ring til os</a>, så hjælper vi jer videre.` : n < min ? `Du er ${n} år, når du rejser. Du skal være fyldt ${min} for at rejse alene. Er du yngre, kan du rejse sammen med en forælder eller værge. <a href="tel:+4571995343">Ring til os</a>, så finder vi en familierejse.` : medVoksen ? `Du er ${n} år, når du rejser. Her kan du deltage under 18, når du rejser sammen med en forælder eller værge. <a href="tel:+4571995343">Ring til os</a>, hvis I er i tvivl.` : `Du er ${n} år, når du rejser.`;
 }
-[sd, su].forEach(x => x.addEventListener('change', () => glat(pris)));
+[sd, su, $('bolig-knapper')].forEach(x => x.addEventListener('change', () => glat(pris)));
 const fv = $('foedt-vis');
 
 const toCifre = n => String(n).padStart(2, '0');
@@ -345,11 +370,12 @@ fv.addEventListener('blur', datoFaerdig);
 
 
 f.addEventListener('change', e => {
+  if (e.target.name === 'afb') glat(pris); 
+  if (e.target.name === 'helbred' || e.target.name === 'straf') ringTjek();
   const g = e.target.closest('.valg2'); if (!g) return;
   if (g.dataset.vis) $(g.dataset.vis).hidden = e.target.value !== 'ja';
   if (g.dataset.nej) $(g.dataset.nej).hidden = e.target.value !== 'nej';
   if (g.dataset.visVaerdi) { const [v, id] = g.dataset.visVaerdi.split(':'); $(id).hidden = e.target.value !== v; }
-  if (e.target.name === 'afb') glat(pris);
   visFejl(e.target, ''); fejlTal();
 });
 
@@ -402,8 +428,10 @@ function vis(fokus){
   
   (nu === 1 ? $('rejse-tlf') : document.querySelector('#opsum .mini')).after($('valg-flyt'));
   $('fejl').hidden = true;
+  ringTjek();
   t.classList.remove('g-ind'); void t.offsetWidth; t.classList.add('g-ind');
-  if (fokus) { const top = $('form').getBoundingClientRect().top + scrollY - 110; if (scrollY > top) scrollTo({top, behavior: 'smooth'}); }
+  if (fokus) { const h = t.querySelector('h2'); h.tabIndex = -1; h.focus({preventScroll: true}); 
+    const top = $('form').getBoundingClientRect().top + scrollY - 110; if (scrollY > top) scrollTo({top, behavior: roligt}); }
 }
 
 const TOM = {navn:'Skriv dit fulde navn.', kosttekst:'Skriv, hvad du ikke spiser.', skoleuger:'Skriv antal uger.', mail:'Skriv din e-mail.', tlf:'Skriv dit telefonnummer.', adr:'Skriv vej og nummer.', postnr:'Skriv 4 tal.', by:'Skriv din by.', nnavn:'Skriv navnet på din nødkontakt.', ntlf:'Skriv telefonnummeret på din nødkontakt.', reltekst:'Skriv, hvem det er.', om:'Skriv et par linjer om dig selv.', makker:'Skriv navnet på din rejsemakker.'};
@@ -427,9 +455,9 @@ function visFejl(el, besked){
   let p = efter ? (box.nextElementSibling && box.nextElementSibling.classList.contains('tf-felt-fejl') ? box.nextElementSibling : null) : box.querySelector(':scope > .tf-felt-fejl');
   box.classList.toggle('tf-mangler', !!besked);
   if (besked) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
-  if (!besked) { if (p) p.remove(); return; }
+  if (!besked) { if (p) p.remove(); el.removeAttribute('aria-describedby'); return; }
   if (!p) { p = document.createElement('p'); p.className = 'tf-felt-fejl'; p.setAttribute('role', 'alert'); efter ? box.after(p) : box.append(p); }
-  p.textContent = besked;
+  p.textContent = besked; p.id = 'fejl-' + (el.name || el.id); el.setAttribute('aria-describedby', p.id); 
 }
 function mangler(){
   const m = [], set = new Set();
@@ -454,7 +482,7 @@ f.onsubmit = e => {
   if (m.length) {
     $('fejl').hidden = false; fejlTal();
     const el = m[0].querySelector('input,textarea,select'); if (el) el.focus({preventScroll: true});
-    m[0].scrollIntoView({block: 'center', behavior: 'smooth'});
+    m[0].scrollIntoView({block: 'center', behavior: roligt});
     return;
   }
   if (nu < ANTAL) { glat(() => { nu++; history.pushState({trin: nu}, ''); vis(true); }); return; }
@@ -466,10 +494,10 @@ f.onsubmit = e => {
     $('tak-tekst').textContent = `Vi har sendt en bekræftelse til ${f.mail.value}.`;
     
     if (p.billede) { $('tak-bill').src = 'img/' + p.billede; $('tak-bill').alt = p.navn; $('tak-bill').dataset.projekt = p.navn; } else $('tak-bill').closest('.tak-bill').classList.add('uden');
-    $('tak-projekt').textContent = p.navn; $('tak-dato').textContent = dato(sd.value); $('tak-uger').textContent = flertal(+su.value, 'uge', 'uger');
+    $('tak-projekt').textContent = p.navn; $('tak-dato').textContent = dato(sd.value); $('tak-uger').textContent = flertal(+su.value, 'uge', 'uger'); $('tak-bolig').textContent = $('op-bolig').textContent;
     $('tak-projektlink').href = 'projekt.html?id=' + encodeURIComponent(p.id);
     $('tak-rest').textContent = restTekst() + '.';
-    $('tak').hidden = false; scrollTo({top: 0});
+    $('tak').hidden = false; scrollTo({top: 0}); $('tak-h').tabIndex = -1; $('tak-h').focus({preventScroll: true});
   });
 };
 $('tilbage').onclick = () => history.back();
@@ -478,7 +506,7 @@ history.replaceState({trin: 0}, '');
 addEventListener('popstate', e => { if (document.body.dataset.trin === 'tak') return; const n = (e.state && e.state.trin) || 0; if (n <= nu) glat(() => { nu = n; vis(true); }); else history.go(nu - n); });
 
 
-const EKS = {kost:'nej', navn:'Ida Jensen', foedt:'2005-04-12', koen:'Kvinde', helbred:'ja', straf:'ja', eng:'3', mail:'ida@eksempel.dk', tlf:'20 30 40 50', adr:'Vestergade 12', postnr:'8600', by:'Silkeborg', nnavn:'Hanne Jensen', ntlf:'30 40 50 60', nmail:'hanne@eksempel.dk', rel:'Mor', om:'Jeg er student fra i sommer og vil gerne bruge mit sabbatår på at gøre noget for andre, før jeg læser til pædagog.', harmakker:'nej', afb:'ja', fly:'ja', rf:'ja', flyafb:'nej'};
+const EKS = {boligvalg: boliger[0] && boliger[0].charAt(0).toUpperCase() + boliger[0].slice(1), kost:'nej', navn:'Ida Jensen', foedt:'2005-04-12', koen:'Kvinde', helbred:'ja', straf:'ja', eng:'3', mail:'ida@eksempel.dk', tlf:'20 30 40 50', adr:'Vestergade 12', postnr:'8600', by:'Silkeborg', nnavn:'Hanne Jensen', ntlf:'30 40 50 60', nmail:'hanne@eksempel.dk', rel:'Mor', om:'Jeg er student fra i sommer og vil gerne bruge mit sabbatår på at gøre noget for andre, før jeg læser til pædagog.', harmakker:'nej', afb:'ja', fly:'ja', rf:'ja', flyafb:'nej'};
 $('demo').onclick = () => {
   if (nu === 0) { $('klar').querySelectorAll('[data-k=ja]').forEach(b => b.click()); return; }
   trin[nu].querySelectorAll('input,textarea').forEach(el => {
@@ -496,6 +524,6 @@ $('demo').onclick = () => {
 vis(false); pris();
 }
 </script>
-<script src="js/komponenter.js?v=11"></script>
+<script src="js/komponenter.js?v=13"></script>
 </body>
 </html>

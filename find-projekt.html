@@ -8,14 +8,13 @@
 <meta name="description" content="I tvivl om, hvor du skal hen? Svar på 4 spørgsmål, så viser vi de projekter, der passer til dig.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="logo/save-a-heart_favicon-192.png" type="image/png" sizes="192x192">
-<link rel="icon" href="logo/save-a-heart_favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="stil.css?v=50">
+<link rel="icon" href="logo/save-a-heart_eget_ikon-192.png" type="image/png" sizes="192x192">
+<link rel="stylesheet" href="stil.css?v=65">
 </head>
 <body class="guide-side">
 <a class="spring" href="#indhold">Spring til indhold</a>
 <header class="top"><div class="hd">
-  <a class="logo" href="forside.html"><picture><source media="(max-width:820px)" srcset="logo/save-a-heart_vandret_farve.svg"><img src="logo/save-a-heart_vandret-med-undertekst_farve.svg" data-kilde="logo" alt="Save a Heart, by committing yours"></picture></a>
+  <a class="logo" href="forside.html"><picture><source media="(max-width:700px)" srcset="logo/save-a-heart_eget_lille.png" width="553" height="118"><img src="logo/save-a-heart_eget_farve.png" width="532" height="168" data-kilde="logo" alt="Save a Heart, by committing yours"></picture></a>
   <nav class="hov" aria-label="Hovedmenu" style="display:flex"><a href="forside.html">Forsiden</a><a href="projekter.html">Se alle projekter</a></nav>
 </div></header>
 <div class="g-fremdrift" aria-hidden="true"><span id="g-bar"></span></div>
@@ -28,15 +27,15 @@
     <div class="g-svar" id="g-svar"></div>
     <div id="g-liste" class="res-liste"></div>
     <p class="g-ialt" id="g-ialt"></p>
-    <div class="g-bund-links"><button class="kn lys" type="button" id="g-forfra">Svar igen</button><a class="kn lys" href="projekter.html">Se alle projekter</a><a class="g-til-forside" href="forside.html">‹ Til forsiden</a></div>
+    <div class="g-bund-links"><button class="kn lys" type="button" id="g-forfra">Start forfra</button><a class="kn lys" href="projekter.html">Se alle projekter</a><a class="g-til-forside" href="forside.html">‹ Til forsiden</a></div>
   </section>
 </main>
 
 <div class="g-fod" id="g-fod"><div class="w">
-  <button type="button" class="g-tilbage" id="g-tilbage">Tilbage</button>
+  <button type="button" class="g-tilbage" id="g-tilbage">‹ Tilbage</button>
 </div></div>
 
-<script src="js/data.js"></script><script src="js/praktik.js?v=3"></script><script src="js/side.js?v=28"></script>
+<script src="js/data.js?v=4"></script><script src="js/praktik.js?v=4"></script><script src="js/linjeskift.js?v=4"></script><script src="js/side.js?v=31"></script>
 <script>
 {
 const D = window.SAH, {esc, flertal, resultatkort, iDag} = window.SAHU;
@@ -63,7 +62,7 @@ const SP = [
   {k:'laengde', q:'Hvor længe vil du være væk?', valg: Object.keys(LAENGDE).map(v => ({v, t:v}))},
   {k:'hvornaar', q:'Hvornår vil du gerne afsted?', valg: maaneder.map(m => ({v:m, t: mNavn(m).replace(/^./, c => c.toUpperCase()), aar: m.slice(0, 4)})).concat([{v:'senere', t:'Senere', aar:' '}])}, 
 ];
-let trin = 0, retEt = false; const svar = {};
+let trin = 0, retEt = false, harSvaret = false; const svar = {};
 
 
 const glid = el => { el.classList.remove('g-ind'); void el.offsetWidth; el.classList.add('g-ind'); };
@@ -82,18 +81,19 @@ function tegn(){
         <b>${esc(o.t)}</b></button>`;
   
   const valg = s.valg.filter(o => svar[s.k] === o.v || tael(s.k, o.v) > 0), skjult = s.valg.length - valg.length;
-  const tidl = SP.filter(x => x.k !== s.k && svar[x.k] && svar[x.k] !== VED).map(x => x.k === 'hvornaar' ? (svar[x.k] === 'senere' ? 'senere afrejse' : 'afrejse i ' + mNavn(svar[x.k])) : x.k === 'hvor' ? 'i ' + svar[x.k] : svar[x.k].toLowerCase());
+  const tidl = SP.filter(x => x.k !== s.k && svar[x.k] && svar[x.k] !== VED).map(x => x.k === 'hvornaar' ? (svar[x.k] === 'senere' ? 'senere ankomst' : 'ankomst i ' + mNavn(svar[x.k])) : x.k === 'hvor' ? 'i ' + svar[x.k] : svar[x.k].toLowerCase());
   const note = skjult ? `<p class="g-note">${skjult} ${skjult === 1 ? 'valg er' : 'valg er'} skjult, fordi der ikke er projekter med ${esc(tidl.join(', '))}.</p>` : '';
   const aar = [...new Set(valg.map(o => o.aar).filter(Boolean))]; 
   $('g-trin').innerHTML = `<p class="g-tael">Spørgsmål ${trin+1} af ${SP.length}</p><h1>${s.q}</h1>` + (aar.length
     ? `<div class="g-tidslinje" role="radiogroup" aria-label="${esc(s.q)}">${aar.map(a => `<div class="g-aar"><h3>${a}</h3><div class="g-mdr">${valg.filter(o => o.aar === a).map(mdFlise).join('')}</div></div>`).join('')}</div>
        <div class="g-valg g-ved" role="radiogroup" aria-label="${esc(s.q)}">${flise(ved)}</div>`
     : `<div class="g-valg" role="radiogroup" aria-label="${esc(s.q)}">${valg.concat([ved]).map(flise).join('')}</div>`);
+  $('g-trin').querySelector('h1').tabIndex = -1; if (trin || harSvaret) $('g-trin').querySelector('h1').focus({preventScroll: true}); 
   $('g-fod').hidden = trin === 0; 
 }
 $('g-trin').onclick = e => {
   const b = e.target.closest('.g-flise'); if (!b) return;
-  svar[SP[trin].k] = b.dataset.v;
+  svar[SP[trin].k] = b.dataset.v; harSvaret = true;
   $('g-trin').querySelectorAll('.g-flise').forEach(x => x.setAttribute('aria-checked', x === b));
   
   setTimeout(() => { trin = retEt ? SP.length : trin + 1; retEt = false; tegn(); window.scrollTo(0, 0); }, 220);
@@ -118,15 +118,15 @@ function resultat(){
   }
   const tid = svar.hvornaar && svar.hvornaar !== VED && svar.hvornaar !== 'senere' ? svar.hvornaar : svar.hvornaar === 'senere' ? efter : '';
   liste.sort((a, b) => (a.datoer.find(d => d >= iDag && (!tid || d.startsWith(tid))) || '9').localeCompare(b.datoer.find(d => d >= iDag && (!tid || d.startsWith(tid))) || '9'));
-  $('g-titel').textContent = titel;
+  $('g-titel').textContent = titel; $('g-titel').tabIndex = -1; $('g-titel').focus({preventScroll: true});
   
-  const OVER = {hvad:'Arbejde', hvor:'Hvor', laengde:'Længde', hvornaar:'Afrejse'};
+  const OVER = {hvad:'Arbejde', hvor:'Hvor', laengde:'Længde', hvornaar:'Ankomst'};
   const ALLE = {hvad:'Alle typer arbejde', hvor:'Hele verden', laengde:'Alle længder', hvornaar:'Alle måneder'};
   const vist = s => svar[s.k] === VED ? ALLE[s.k] : s.k === 'hvornaar' ? (svar[s.k] === 'senere' ? 'Senere' : mNavn(svar[s.k]).replace(/^./, c => c.toUpperCase()) + ' ' + svar[s.k].slice(0, 4)) : svar[s.k];
   $('g-svar').innerHTML = `<span class="g-svar-tekst">Dine svar</span>` + SP.map((s, i) =>
     `<button type="button" class="g-svar-kort" data-ret="${i}" aria-label="Ret ${OVER[s.k].toLowerCase()}: ${esc(vist(s))}"><b>${esc(vist(s))}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></button>`).join('');
   
-  const navnPaa = s => s.k === 'hvornaar' ? (svar[s.k] === 'senere' ? 'senere afrejse' : mNavn(svar[s.k])) : s.k === 'hvor' ? svar[s.k] : svar[s.k].toLowerCase();
+  const navnPaa = s => s.k === 'hvornaar' ? (svar[s.k] === 'senere' ? 'senere ankomst' : mNavn(svar[s.k])) : s.k === 'hvor' ? svar[s.k] : svar[s.k].toLowerCase();
   const match = p => valgt.length && point(p) < valgt.length
     ? `<div class="rk-match">${[...valgt].sort((x, y) => passer[y.k](p, svar[y.k]) - passer[x.k](p, svar[x.k])).map(s => passer[s.k](p, svar[s.k]) ? `<span class="ja">${esc(navnPaa(s))}</span>` : `<span class="nej">Ikke ${esc(navnPaa(s))}</span>`).join('')}</div>` : '';
   

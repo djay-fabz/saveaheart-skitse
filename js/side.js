@@ -7,7 +7,11 @@ const iDag = (()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMon
 
 const TIDLIGST_DAGE = 14;
 const tidligst = (()=>{const d=new Date();d.setDate(d.getDate()+TIDLIGST_DAGE);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
-if (D) D.projekter.forEach(p => { p.datoer = p.datoer.filter(d => d >= tidligst); }); 
+
+const pris = (p, uger, bolig) => { const b = (p.boliger || []).find(x => x.navn === bolig); return ((b ? b.priser : p.priser).find(x => x.uger === uger) || {}).kr; };
+if (D) D.projekter.forEach(p => { if (p.priser2) { p.boliger = [{navn: p.priser_bolig, priser: p.priser}, {navn: p.priser2_bolig, priser: p.priser2}]; p.priser = p.priser.map(x => ({uger: x.uger, kr: Math.min(x.kr, p.priser2.find(y => y.uger === x.uger).kr)})); }
+  p.datoer = p.datoer.filter(d => d >= tidligst); 
+  if (p.min_uger) p.priser = p.priser.filter(x => x.uger >= p.min_uger.uger); }); 
 const dato = (s, o) => new Date(s+'T12:00:00').toLocaleDateString('da-DK', o||{weekday:'short',day:'numeric',month:'long',year:'numeric'});
 const projekt = id => D.projekter.find(p => p.id === id);
 const naeste = p => p.datoer.find(d => d >= iDag);
@@ -20,8 +24,8 @@ const flertal = (n, en, fl) => n + ' ' + (n === 1 ? en : fl);
 const kraeverUdd = p => /relevant uddannelsesbaggrund/i.test((p.kort || {}).krav || '');
 function kravLinje(p){
   const t = ((p.kort || {}).krav || '').trim(), udd = kraeverUdd(p);
-  if (!t || !(udd || /praktik/i.test(t) || (window.SAHP && window.SAHP.projekter[p.id]))) return '';
-  return `<p class="rk-krav${udd ? ' er-udd' : ''}" data-kilde="${esc(t)}">${esc(t.replace(/\.?$/, '.'))}</p>`;
+  if (!t || !(udd || p.under18 || /praktik/i.test(t) || (window.SAHP && window.SAHP.projekter[p.id]))) return '';
+  return `<p class="rk-krav${udd ? ' er-udd' : ''}" data-kilde="${esc(t)}">${esc(t.replace(/\.?$/, '.'))}${p.under18 ? ' ' + esc(p.under18.tekst) + '.' : ''}</p>`;
 }
 function resultatkort(p, tid, ugr, valgt){ 
   const k = p.kort || {};
@@ -51,13 +55,13 @@ function resultatkort(p, tid, ugr, valgt){
   const link = 'projekt.html?id=' + encodeURIComponent(p.id) + (ugr && fra ? '&uger=' + fra.uger : '') + (tid ? '&md=' + tid : ''); 
   
   const afrejser = kommende.length
-    ? `Mulige afrejser${iMd} ${kommende.map(d => dato(d,{day:'numeric',month:'short'})).join(', ')}${flere > 0 ? ` <a class="rk-flere" href="${link}#book" aria-label="Se flere afrejsedatoer">+ flere</a>` : ''}`
-    : 'Ingen afrejser i den periode';
+    ? `Mulig${alle.length === 1 ? '' : 'e'} ankomst${alle.length === 1 ? '' : 'dage'}${iMd} ${kommende.map(d => dato(d,{day:'numeric',month:'short'})).join(', ')}${flere > 0 ? ` <a class="rk-flere" href="${link}#book" aria-label="Se flere ankomstdage">+ flere</a>` : ''}`
+    : 'Ingen ankomstdage i den periode';
   return `<article class="rk">
     <a class="rk-bill" href="${link}" tabindex="-1" aria-hidden="true">${p.billede ? `<img src="img/${esc(p.billede)}" data-projekt="${esc(p.navn)}" alt="" loading="lazy">` : ''}</a>
     <div class="rk-ind">
       <h2><a href="${link}">${esc(p.navn)}</a></h2>
-      <div class="rk-sted">${esc(p.land)}${k.by ? ' · ' + esc(k.by) : ''}</div>
+      <div class="rk-sted">${esc(p.land)}${k.by && k.by !== p.land ? ' · ' + esc(k.by) : ''}</div>
       ${kravLinje(p)}
       <ul class="rk-fakta">${window.SAHP && window.SAHP.projekter[p.id] ? `<li class="rk-pr">${ik('hat')}Kan bruges som praktik</li>` : ''}${laengde ? `<li>${ik('tid')}${esc(laengde)}</li>` : ''}${k.bolig ? `<li>${ik(boligIk(k.bolig))}${esc(k.bolig)}</li>` : ''}${p.omraader.slice(0,2).map(o => `<li>${ik('arbejde')}${esc(o)}</li>`).join('')}<li class="rk-datoer">${ik('kalender')}<span>${afrejser}</span></li></ul>
       ${k.beskrivelse ? `<p class="rk-tekst">${esc(k.beskrivelse)}</p>` : ''}
@@ -106,7 +110,11 @@ const linkHtml = s => { let ud = '', i = 0; for (const m of s.matchAll(LINK)) { 
 const udenLinks = o => { if (typeof o === 'string') { const r = o.replace(LINK, '$1'); if (r !== o) LINKET[r] = linkHtml(o); return r; }
   if (Array.isArray(o)) return o.map(udenLinks); if (o && typeof o === 'object') return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, udenLinks(v)])); return o; };
 const medLinks = s => LINKET[s] || esc(s);
-window.SAHU = {udenLinks, medLinks, linkHtml, kraeverUdd, kravLinje, glat, kr, iDag, tidligst, TIDLIGST_DAGE, dato, projekt, naeste, esc, flertal, resultatkort, HVAD, iOmr, omrValg};
+
+const ankomstdag = p => { const d = [...new Set(p.datoer.map(x => new Date(x + 'T12:00:00').getDay()))]; if (d.length !== 1) return '';
+  const navn = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'][d[0]], uge = p.datoer.some((x, i) => i && Math.round((new Date(x) - new Date(p.datoer[i - 1])) / 864e5) === 7);
+  return uge ? 'hver ' + navn : 'udvalgte ' + navn + 'e'; };
+window.SAHU = {pris, ankomstdag, udenLinks, medLinks, linkHtml, kraeverUdd, kravLinje, glat, kr, iDag, tidligst, TIDLIGST_DAGE, dato, projekt, naeste, esc, flertal, resultatkort, HVAD, iOmr, omrValg};
 
 const b = document.querySelector('.burger');
 if (b) {
@@ -116,7 +124,8 @@ if (b) {
   document.querySelectorAll('nav.hov a').forEach(a => a.addEventListener('click', () => menu(false)));
 }
 
-const aabnLande = () => { if (location.hash !== '#lande') return; const k = document.querySelector('.soeg-lille .vlg-knap'); if (k) k.click(); };
+window.vilLande = location.hash === '#lande';
+const aabnLande = () => { if (location.hash !== '#lande' && !window.vilLande) return; window.vilLande = false; const k = document.querySelector('.soeg-lille .vlg-knap'); if (k) k.click(); };
 addEventListener('load', aabnLande); addEventListener('hashchange', aabnLande);
 document.querySelectorAll('a[href$="#lande"]').forEach(a => a.addEventListener('click', e => { if (location.hash === '#lande' && document.querySelector('.soeg-lille .vlg-knap')) { e.preventDefault(); e.stopPropagation(); aabnLande(); } }));
 
@@ -124,12 +133,12 @@ document.querySelectorAll('a[href$="#lande"]').forEach(a => a.addEventListener('
 const grid = document.getElementById('populaere');
 function kort(p){
   const fra = p.priser[0], til = p.priser[p.priser.length-1], n = naeste(p);
-  const varighed = fra ? `${fra.uger}-${til.uger} uger` : '';
+  const varighed = fra ? (fra.uger === til.uger ? flertal(fra.uger, 'uge', 'uger') : `${fra.uger}-${til.uger} uger`) : '';
   const pris = fra ? `<small>Fra</small> ${kr(fra.kr)} <small>for ${fra.uger} ${fra.uger===1?'uge':'uger'}</small>` : '<small>Pris: spørg os</small>';
   return `<a class="pk" href="projekt.html?id=${encodeURIComponent(p.id)}">
     <div class="bill">${p.billede ? `<img src="img/${esc(p.billede)}" data-projekt="${esc(p.navn)}" alt="${esc(p.navn)}" loading="lazy">` : ''}<span class="land">${esc(p.land)}</span></div>
     <div class="ind"><h3>${esc(p.navn)}</h3>
-      <div class="meta">${varighed}${n ? (varighed?' · ':'') + 'næste afrejse ' + dato(n,{day:'numeric',month:'short'}) : ''}</div>
+      <div class="meta">${varighed}${n ? (varighed?' · ':'') + 'næste ankomst ' + dato(n,{day:'numeric',month:'short'}) : ''}</div>
       <div class="pris">${pris}</div></div></a>`;
 }
 function visKort(land){

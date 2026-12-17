@@ -96,8 +96,14 @@ document.querySelectorAll('select.pynt').forEach(pynt);
 
 const mb = document.querySelector('.mobilbar a[href="#book"]'), boks = document.getElementById('book');
 if (mb && boks){
-  const lukArk = () => document.body.classList.remove('book-aaben');
-  mb.onclick = e => { if (!tlf()) return; e.preventDefault(); document.body.classList.add('book-aaben'); };
+  const lukArk = () => { if (!document.body.classList.contains('book-aaben')) return; document.body.classList.remove('book-aaben'); fra.focus({preventScroll: true}); };
+  
+  let fra = mb;
+  document.addEventListener('click', e => { const a = e.target.closest('a[href="#book"]'); if (!a || !tlf()) return; e.preventDefault(); fra = a; document.body.classList.add('book-aaben'); x.focus({preventScroll: true}); });
+  
+  boks.addEventListener('keydown', e => { if (e.key !== 'Tab' || !document.body.classList.contains('book-aaben')) return;
+    const t = [...boks.querySelectorAll('button,a[href]')].filter(y => y.offsetParent && !y.disabled), i = t.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); t[t.length - 1].focus(); } else if (!e.shiftKey && i === t.length - 1) { e.preventDefault(); t[0].focus(); } });
   const x = document.createElement('button'); x.type = 'button'; x.className = 'ark-luk'; x.setAttribute('aria-label','Luk'); x.textContent = '×'; x.onclick = lukArk;
   boks.prepend(x);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lukArk(); });

@@ -4,43 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Børnehjem i Kenya | Save a Heart</title>
+<meta name="description" content="Børnehjem i Kenya: læs om arbejdet, boligen, prisen og de mulige ankomstdage, og book din plads.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="logo/save-a-heart_favicon-192.png" type="image/png" sizes="192x192">
-<link rel="icon" href="logo/save-a-heart_favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="stil.css?v=50">
+<link rel="icon" href="logo/save-a-heart_eget_ikon-192.png" type="image/png" sizes="192x192">
+<link rel="stylesheet" href="stil.css?v=65">
 <style>
 .galleri{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative;border-radius:var(--r)}.galleri::-webkit-scrollbar{display:none}
 .galleri img{flex:none;width:calc(50% - 8px);aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:var(--r);scroll-snap-align:start}
 .kar-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px}.kar-bar .smaat{margin:0}.kar-nav{display:flex;align-items:center;gap:8px;flex:none}.kar-tal{font-size:14px;color:var(--svag);margin-right:8px;font-variant-numeric:tabular-nums}.kar-nav .kal-pil{width:44px;height:44px}
 @media (max-width:820px){.p-krop .boks{order:-1;position:static;margin-bottom:8px}.galleri img{width:86%}}
 
-.p-krop .sek{padding:0;margin:64px 0 0}.sek>h2{margin:0 0 12px}.sek>.ind{color:var(--svag);margin:0 0 18px;font-size:16px}
+.p-krop .sek{padding:0;margin:64px 0 0}.sek>h2{margin:0 0 12px}.sek>.ind{color:var(--svag);margin:0 0 16px;font-size:16px}
 #p-tekst>.sek:first-child{margin-top:0}
-.tekst .kort ul.raekker{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
-.kort ul.raekker li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--linje);padding:9px 0;margin:0;font-size:16px}
+.tekst .kort ul.raekker{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.kort ul.raekker li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--linje);padding:8px 0;margin:0;font-size:16px}
 .kort ul.raekker li b{font-weight:600}
+.pris2{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:16px}.pris2 th{font-weight:400;text-align:left}.pris2 td,.pris2 th{padding:8px 0;border-top:1px solid var(--linje)}.pris2 thead th{border-top:0;font-weight:500}.pris2 td,.pris2 thead th+th{text-align:right;font-variant-numeric:tabular-nums}.pris2 td{font-weight:500}
 .skift{display:grid;margin:0}
 .skift figure{grid-area:1/1;margin:0;opacity:0;transform:translateY(8px);transition:opacity .25s ease-in,transform 0s .25s;align-self:center}.skift figure.vis{opacity:1;transform:none;transition:opacity .4s ease-out .3s,transform .4s ease-out .3s}.skift p{font-size:16px;color:var(--tekst);margin:0}
 @media (prefers-reduced-motion:reduce){.skift figure,.skift figure.vis{transition:none;transform:none}}
-.kort .note{font-size:13px}
+.kort .note{font-size:14px}
 /* Med i prisen og "betaler du selv" i samme kort som resten */
 .mp-boks:first-child{background:#fff;color:var(--tekst)}.mp-boks:first-child>p{color:var(--svag)}
 .mp-boks:first-child .mp-ikon{background:var(--fersken)}.mp-boks:first-child .mp-ikon svg{stroke:var(--orange-tekst)}
 .mp-boks:first-child li{border-color:var(--linje)}
 .mp-ikke{margin-top:24px;background:#fff;border-radius:var(--r);padding:24px;box-shadow:var(--skygge)}
 .tekst .mp-ikke ul{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
-.mp-ikke li{background:none;border-radius:0;padding:9px 0;border-top:1px solid var(--linje);font-size:16px}
-.mp-ikke .ind{font-size:16px;color:var(--svag);margin:0 0 6px}.mp-ikke .navn{display:block;font-weight:600;color:var(--tekst)}.mp-ikke .mp-hj{font-size:16px;line-height:1.45;color:var(--svag);margin:3px 0 0}
-.tekst .mp-ikke ul{display:block}.tekst .mp-ikke li{display:grid;grid-template-columns:190px 1fr;gap:4px 20px;align-items:baseline;padding:13px 0}.mp-ikke .mp-hj{margin:0!important}
+.mp-ikke li{background:none;border-radius:0;padding:8px 0;border-top:1px solid var(--linje);font-size:16px}
+.mp-ikke .ind{font-size:16px;color:var(--svag);margin:0 0 8px}.mp-ikke .navn{display:block;font-weight:600;color:var(--tekst)}.mp-ikke .mp-hj{font-size:16px;line-height:1.45;color:var(--svag);margin:3px 0 0}
+.tekst .mp-ikke ul{display:block}.tekst .mp-ikke li{display:grid;grid-template-columns:190px 1fr;gap:4px 20px;align-items:baseline;padding:12px 0}.mp-ikke .mp-hj{margin:0!important}
 @media (max-width:700px){.tekst .mp-ikke li{grid-template-columns:1fr}}
-.mp-fase{font-family:Gabarito,sans-serif;font-size:20px;letter-spacing:0;text-transform:none;color:var(--tekst);font-weight:700;margin:0 0 6px}
+.mp-fase{font-family:Gabarito,sans-serif;font-size:20px;letter-spacing:0;text-transform:none;color:var(--tekst);font-weight:700;margin:0 0 8px}
 .boks h3{margin-bottom:20px}.boks .felt{margin-bottom:12px}.boks .vlg-punkt>span{display:flex;justify-content:space-between;gap:16px}.boks .vlg-punkt small{font-size:16px}
-.boks .sum{border:0;padding:0;margin:20px 0 16px}.boks .sum b{font-size:28px}
-.bk-trin{list-style:none;padding:0;margin:20px 0 16px;font-size:15px}.bk-trin li{display:flex;justify-content:space-between;gap:16px;margin:0;padding:8px 0}.bk-trin li+li{border-top:1px solid var(--linje)}.bk-trin b{font-weight:500}.boks .bk-trin+.smaat{margin:0}
-.baand-tekst{font-size:13px;color:var(--svag);margin:-30px 0 36px}
-@media (max-width:820px){.kort-g,.kort-g.kol2{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:4px 18px 14px;scrollbar-width:none}
+.boks .sum{border:0;padding:0;margin:20px 0 16px}.boks .sum b{font-size:24px}
+.bk-trin{list-style:none;padding:0;margin:20px 0 16px;font-size:16px}.bk-trin li{display:flex;justify-content:space-between;gap:16px;margin:0;padding:8px 0}.bk-trin li+li{border-top:1px solid var(--linje)}.bk-trin b{font-weight:500}.boks .bk-trin+.smaat{margin:0}
+.baand-tekst{font-size:14px;color:var(--svag);margin:-32px 0 36px}
+@media (max-width:820px){.kort-g,.kort-g.kol2{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 16px;scrollbar-width:none}
   .kort-g>.kort{flex:none;width:80%;scroll-snap-align:center;align-self:flex-start}.tryg .kort-g{display:grid;grid-template-columns:1fr;overflow:visible}.tryg .kort-g>.kort,.tryg .kort-g>.kort.bred{width:auto}.kort-g>.kort.bred{width:80%}
   .tekst .kort ul.raekker,.tekst .mp-ikke ul{grid-template-columns:1fr}}
 </style>
@@ -48,7 +49,7 @@
 <body>
 <a class="spring" href="#indhold">Spring til indhold</a>
 <header class="top"><div class="hd">
-  <a class="logo" href="forside.html"><picture><source media="(max-width:820px)" srcset="logo/save-a-heart_vandret_farve.svg"><img src="logo/save-a-heart_vandret-med-undertekst_farve.svg" data-kilde="logo" alt="Save a Heart, by committing yours"></picture></a>
+  <a class="logo" href="forside.html"><picture><source media="(max-width:700px)" srcset="logo/save-a-heart_eget_lille.png" width="553" height="118"><img src="logo/save-a-heart_eget_farve.png" width="532" height="168" data-kilde="logo" alt="Save a Heart, by committing yours"></picture></a>
   <nav class="hov" aria-label="Hovedmenu">
     <a href="projekter.html">Projekter</a><a href="projekter.html#lande">Lande</a><a href="praktik.html">Praktik</a><a href="forside.html#saadan">Sådan foregår det</a><a href="https://www.saveaheart.dk/om-os.html" target="_blank" rel="noopener">Om os</a>
     <a class="kn" href="projekter.html">Find dit projekt</a>
@@ -72,7 +73,7 @@
         <a href="#krav"><b>Krav: mindst 18 år</b><span>Godt helbred og rejseforsikring</span></a>
       </div>
     </div>
-    <div class="bill"><img id="p-bill" src="img/f60b34_Sk__rmbillede_2024_09_24_kl._11.28.22.png" data-projekt="Børnehjem i Kenya" alt="Frivillig med børn på børnehjemmet i Kenya"></div>
+    <div class="bill"><img id="p-bill" src="img/f60b34_Sk__rmbillede_2024_09_24_kl._11.28.22.jpg" data-projekt="Børnehjem i Kenya" alt="Frivillig med børn på børnehjemmet i Kenya"></div>
   </section>
   <div class="billedbaand" id="p-baand"></div>
 
@@ -118,6 +119,7 @@
     <aside class="boks" id="book">
       <h3>Book din plads</h3>
       <div class="felt"><select id="uger" class="pynt" data-label="Hvor længe?" aria-label="Hvor længe?"></select></div>
+      <div class="felt"><select id="boligvalg" class="pynt" data-label="Bolig" aria-label="Bolig"></select></div>
       <div class="felt"><select id="dato" class="pynt" data-vis="kalender" data-label="Ankomst" aria-label="Ankomst"></select></div>
       <div class="sum"><span>Pris i alt</span><b id="pris-i-alt"></b></div>
       <a class="kn bred" id="bookknap" href="tilmelding.html">Book din plads</a>
@@ -131,14 +133,14 @@
 
 <footer class="bund" style="margin-top:64px"><div class="w">
   <div class="kol">
-    <div><img class="fodlogo" src="logo/save-a-heart_vandret-med-undertekst_hvid-orange.svg" data-kilde="logo" alt="Save a Heart, by committing yours"><p style="margin:0">Frivilligt arbejde og praktik i udlandet</p></div>
+    <div><img class="fodlogo" src="logo/save-a-heart_eget_hvid.png" data-kilde="logo" alt="Save a Heart, by committing yours"><p style="margin:0">Frivilligt arbejde og praktik i udlandet</p></div>
     <div><h3>Kontakt</h3><a href="mailto:info@saveaheart.dk">info@saveaheart.dk</a><a href="https://www.instagram.com/saveaheart.dk" target="_blank" rel="noopener">Instagram</a></div>
     <div><h3>Kick-off kursus</h3><span>Pilestræde 61, København</span><br><span>Eckersbergsgade 17, Aarhus</span></div>
-    <div><h3>Godt at vide</h3><a href="faq.html">Ofte stillede spørgsmål</a><a href="https://www.saveaheart.dk/generelle-betingelser.html" target="_blank" rel="noopener">Betingelser</a><a href="https://www.saveaheart.dk/persondatapolitik.html" target="_blank" rel="noopener">Persondatapolitik</a><a href="https://www.saveaheart.dk/om-os.html" target="_blank" rel="noopener">Om os</a></div>
+    <div><h3>Godt at vide</h3><a href="faq.html">Spørgsmål og svar</a><a href="https://www.saveaheart.dk/generelle-betingelser.html" target="_blank" rel="noopener">Betingelser</a><a href="https://www.saveaheart.dk/persondatapolitik.html" target="_blank" rel="noopener">Persondatapolitik</a><a href="https://www.saveaheart.dk/om-os.html" target="_blank" rel="noopener">Om os</a></div>
   </div>
-  <div class="ret">Skitse 10/12-2026. Ikke den rigtige side.</div>
+  <div class="ret">Skitse fra 17. december 2026. Ikke den rigtige side.</div>
 </div></footer>
-<script src="js/data.js"></script><script src="js/film.js"></script><script src="js/film-feed.js?v=3"></script><script src="js/projekttekst.js?v=2"></script><script src="js/projektbilleder.js"></script><script src="js/praktik.js?v=3"></script><script src="js/side.js?v=28"></script>
+<script src="js/data.js?v=4"></script><script src="js/film.js"></script><script src="js/film-feed.js?v=3"></script><script src="js/projekttekst.js?v=5"></script><script src="js/projektbilleder.js"></script><script src="js/praktik.js?v=4"></script><script src="js/linjeskift.js?v=4"></script><script src="js/side.js?v=31"></script>
 <script>
 
 const FLY = ['Hvis du booker dine flybilletter igennem os, så sørger vi automatisk for, at du bliver afhentet i lufthavnen ved ankomst.', 'Hvis du ikke har booket flybilletter igennem os, så koster en afhentning i lufthavnen 300 kr. pr. person.'];
@@ -146,7 +148,14 @@ const FLY = ['Hvis du booker dine flybilletter igennem os, så sørger vi automa
 const {kr, dato, projekt, iDag, esc, flertal} = window.SAHU;
 
 
-const p = projekt(new URLSearchParams(location.search).get('id') || '') || projekt('boernehjem-i-kenya');
+const idOensket = new URLSearchParams(location.search).get('id');
+const p = idOensket ? projekt(idOensket) : projekt('boernehjem-i-kenya');
+if (!p) { 
+  document.title = 'Projektet findes ikke | Save a Heart';
+  document.querySelector('.mobilbar').remove();
+  document.getElementById('indhold').innerHTML = '<div class="sek"><div class="tom"><h1>Projektet findes ikke</h1><p>Linket er måske gammelt eller skrevet forkert.</p><a class="kn" href="projekter.html">Se alle projekter</a></div></div>';
+  throw new Error('Ukendt projekt: ' + idOensket);
+}
 fyldBaand(p);
 visPraktik(p);
 window.SAHT = window.SAHU.udenLinks(window.SAHT || {}); 
@@ -232,9 +241,12 @@ function hjaelpTil(t, p){
     const T = (window.SAHT || {})[p.id] || {afsnit: []}, ss = [];
     for (const a of T.afsnit) { let i = false; for (const x of (a.blokke || [])) { if (x.h) i = /transport/i.test(x.h); else if (i && x.p) ss.push(x.p); } }
     const alt = ss.join(' '), ud = [], k = [];
+    const gaa = alt.match(/[^.]*Du vil kunne gå til og fra dit arbejde[^.]*\./); if (gaa) return ['Du kan gå til og fra arbejdet.', gaa[0].trim()];
     const f = alt.match(/[^.]*fulgt til din arbejdsplads den første dag[^.]*\./); if (f) { ud.push('Du bliver fulgt til arbejdet den første dag.'); k.push(f[0].trim()); }
-    const kr = alt.match(/[^.]*?(\d+\s*[-–]\s*\d+|\d+) kroner/); if (kr) { ud.push(`Ca. ${kr[1].replace(/\s/g, '').replace(/[-–]/, '\u2011')}\u00a0kr. om dagen.`); k.push(kr[0].trim()); }
+    const kr = /\bkr\b/.test(t) ? null : alt.match(/[^.]*?(\d+\s*[-–]\s*\d+|\d+)\s*(?:kroner|kr\b)/); if (kr) { ud.push(`Ca. ${kr[1].replace(/\s/g, '').replace(/[-–]/, '\u2011')}\u00a0kr. om dagen.`); k.push(kr[0].trim()); }
+    if (!f && !ud.length) { const g = T.afsnit.flatMap(a => (a.blokke || []).map(b => b.p || '')).join(' ').match(/Du vil blive fulgt til arbejde den første dag[^.]*\./); if (g) return ['Du bliver fulgt til arbejdet den første dag og får vejledning i at komme frem og tilbage.', g[0]]; }
     if (ud.length) return [ud.join(' '), k.join(' | ')];
+    if (/\bkr\b/.test(t)) return null; 
   }
   if (/transport/i.test(t)) return ['Spørg os, så hjælper vi dig med transporten.', 'Husk at du altid er velkommen til at stille spørgsmål under vejs.'];
   return null;
@@ -272,7 +284,8 @@ function fyldMedPris(p){
   const KAT = [['Sikkerhed', 'Du er aldrig alene derude', 'hjaelp'], ['Bolig og mad', 'Du har et sted at lande', 'bolig'], ['Hjælp før og efter', 'Vi klarer det praktiske med dig', 'fly']];
   const f = [[], [], []], selv = [];
   f[1].push(`<li data-kilde="${esc(FLY.join(' | '))}">Afhentning i lufthavnen<span class="mp-vilk">Gratis, når du booker fly gennem os. Ellers koster den 300 kr. pr. person.</span></li>`); 
-  const li = (t, k) => `<li data-kilde="${esc(k)}">${esc(t)}</li>`;
+  const li = (t, k) => `<li data-kilde="${esc(k)}">${esc(t.charAt(0).toUpperCase() + t.slice(1))}</li>`;
+  const selvIListen = a.pris.med.find(x => /lufthavn/i.test(x)); 
   for (const x of a.pris.med) {
     if (/lufthavn/i.test(x)) continue; 
     if (/^måltider/i.test(x)) { 
@@ -290,12 +303,16 @@ function fyldMedPris(p){
     f[r[1]].push(li(r[2] || x.replace(/\.$/, ''), x)); 
   }
   
-  const ikke = a.pris.ikke.join(' ').trim(), dele = (/\(/.test(ikke) ? [ikke] : ikke.replace(/\.$/, '').split(/,\s*|\s+og\s+/).filter(Boolean)).map(t => ({t, k: ikke})).concat(selv);
+  
+  const ikke = a.pris.ikke.join(' ').trim(), liste1 = (/^.*?vaccinationer\./.exec(ikke) || [ikke])[0], rest = ikke.slice(liste1.length).trim();
+  const tp = /toiletpapir og håndsæbe/i.exec(rest);
+  const dele = liste1.replace(/\.$/, '').split(/,\s*|\s+og\s+/).filter(Boolean).map(t => ({t, k: ikke})).concat(
+    rest ? [tp ? {t: tp[0], k: ikke, hj: 'Er ikke inkluderet hos værtsfamilien. Det kan nemt indkøbes i Jinja.'} : {t: rest, k: ikke}] : [], selv);
   el.className = 'medpris';
   el.innerHTML = `<h3>Det er med i prisen</h3><div class="mp-kat">` +
     f.map((li, k) => li.length ? `<div class="mp-boks"><span class="mp-ikon"><svg viewBox="0 0 24 24" aria-hidden="true">${I[KAT[k][2]]}</svg></span>` +
-      `<h3>${KAT[k][0]}</h3><p>${KAT[k][1]}</p><ul>${li.join('')}</ul></div>` : '').join('') + `</div>` +
-    (ikke ? `<div class="mp-ikke"><p class="mp-fase">Det betaler du selv</p><p class="ind" data-kilde="Husk at du altid er velkommen til at stille spørgsmål under vejs. | Det er derfor vi er her!">Du er altid velkommen til at spørge undervejs. Det er derfor, vi er her.</p><ul>${dele.map(d => { const h = hjaelpTil(d.t, p);
+      `<h3>${KAT[k][0]}</h3><p>${KAT[k][1]}</p><ul>${li.join('')}</ul>${k === 1 && selvIListen ? `<p class="smaat skitse-spoerg" data-kilde="${esc(selvIListen)}">Skitse, spørg Sanne: projektets egen liste siger, at I møder gæsten i lufthavnen, uden at nævne et gebyr. Er det altid med her?</p>` : ''}</div>` : '').join('') + `</div>` +
+    (ikke ? `<div class="mp-ikke"><p class="mp-fase">Det betaler du selv</p><p class="ind" data-kilde="Husk at du altid er velkommen til at stille spørgsmål under vejs. | Det er derfor vi er her!">Du er altid velkommen til at spørge undervejs. Det er derfor, vi er her.</p><ul>${dele.map(d => { const h = d.hj ? [d.hj, d.k] : hjaelpTil(d.t, p);
       return `<li data-kilde="${esc(d.k)}"><span class="navn">${esc(d.t.charAt(0).toUpperCase() + d.t.slice(1))}</span>${h ? `<p class="mp-hj" data-kilde="${esc(h[1])}">${esc(h[0])}</p>` : ''}</li>`; }).join('')}</ul></div>` : '');
 }
 
@@ -339,13 +356,14 @@ function UDT(){ return [
   ['Der har været styr på det hele lige fra starten af forløbet og så til jeg er kommet hjem til Danmark igen.', 'Ditte Lyhne'],
   ['Alt er i orden, der er hjælp at hente og omgivelserne, familie og placering er perfekt udvalgt!', 'Camilla Malmberg'],
   ['Jeg vil helt sikkert anbefale Save A Heart til alle, der går med en drøm om at komme ud og opleve verden.', 'Sarah Wenstrup'],
-  ['Det var gode lærepenge og en uforglemmelig lektie.', 'Elias Rasmussen'],
 ]; }
 function skiftUdtalelser(){
-  const bq = document.querySelector('blockquote.skift'); if (!bq) return;
-  const f = [...bq.querySelectorAll('figure')]; let n = 0, stop = false;
-  bq.addEventListener('mouseenter', () => stop = true); bq.addEventListener('mouseleave', () => stop = false);
-  setInterval(() => { if (stop || document.hidden) return; f[n].classList.remove('vis'); n = (n + 1) % f.length; f[n].classList.add('vis'); }, 5000);
+  const bq = document.querySelector('.skift-kort'); if (!bq) return;
+  
+  const f = [...bq.querySelectorAll('figure')], tal = bq.querySelector('.kar-tal'); let n = 0;
+  const vis = i => { f[n].classList.remove('vis'); f[n].setAttribute('aria-hidden', 'true'); n = (i + f.length) % f.length; f[n].classList.add('vis'); f[n].removeAttribute('aria-hidden'); tal.textContent = `${n + 1} af ${f.length}`; };
+  f.forEach((x, i) => { if (i) x.setAttribute('aria-hidden', 'true'); }); vis(0);
+  const [a, b] = bq.querySelectorAll('.kal-pil'); a.onclick = () => vis(n - 1); b.onclick = () => vis(n + 1);
 }
 function visTryg(){
   const g = [...document.querySelectorAll('#p-tekst h2')].find(h => /^godt at vide/i.test(h.textContent)) || null;
@@ -358,7 +376,7 @@ function visTryg(){
   const html = `<section class="sek tryg"><h2>Derfor kan du være tryg</h2><div class="kort-g kol2">` +
     P.map(([b, s, k]) => `<div class="kort" data-kilde="${esc(k)}"><h3>${esc(b)}</h3><p>${esc(s)}</p></div>`).join('') +
     `<div class="kort bred sanne" data-kilde="Jeg har besøgt alle vores destinationer og du kan derfor spørge mig til råds om alt! | Sanne Bisballe | 71995343 | Derfor garanterer vi, at du får svar på dine henvendelser inden for 24 timer på almindelige hverdage."><img src="img/sanne-bisballe.jpg" alt="Sanne Bisballe"><div><h3>”Jeg har besøgt alle vores destinationer, og du kan derfor spørge mig til råds om alt!”</h3><cite>Sanne Bisballe · svar inden 24 timer på hverdage</cite><div class="kn-raekke"><a class="kn lys" href="tel:+4571995343">Ring 71 99 53 43</a><a class="kn lys" href="mailto:info@saveaheart.dk">Skriv til os</a></div></div></div>` +
-    `<blockquote class="kort bred skift" aria-live="polite">${UDT().map((u, n) => `<figure class="${n ? '' : 'vis'}" data-kilde="${esc(u[0])}"><p>”${esc(u[0])}”</p><cite>${esc(u[1])}</cite></figure>`).join('')}</blockquote>` +
+    `<div class="kort bred skift-kort" role="group" aria-label="Udtalelser fra frivillige"><div class="skift" aria-live="polite">${UDT().map((u, n) => `<figure class="${n ? '' : 'vis'}" data-kilde="${esc(u[0])}"><p>”${esc(u[0])}”</p><cite>${esc(u[1])}</cite></figure>`).join('')}</div><div class="kar-nav"><span class="kar-tal"></span><button type="button" class="kal-pil" aria-label="Forrige udtalelse">‹</button><button type="button" class="kal-pil" aria-label="Næste udtalelse">›</button></div></div>` +
     `</div></section>`;
   if (g) g.insertAdjacentHTML('beforebegin', html); else document.getElementById('p-tekst').insertAdjacentHTML('beforeend', html);
 }
@@ -372,10 +390,10 @@ function bygSide(p, T){
   T = window.SAHU.udenLinks(T || {intro: [], afsnit: []}); const tl = window.SAHU.medLinks; 
   const k = p.kort || {}, $ = id => document.getElementById(id);
   const harPris = p.priser.length > 0, min = p.priser[0] || {}, max = p.priser[p.priser.length - 1] || {};
-  const dage = [...new Set(p.datoer.map(d => new Date(d + 'T12:00:00').getDay()))];
-  const ugedag = dage.length === 1 ? ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'][dage[0]] : '';
+  const ankomst = window.SAHU.ankomstdag(p);
   const laengde = !harPris ? (k.varighed || 'Spørg os') : min.uger === max.uger ? flertal(min.uger, 'uge', 'uger') : `${min.uger}-${max.uger} uger`;
   document.title = p.navn + ' | Save a Heart';
+  document.querySelector('meta[name=description]').content = `${p.navn}: læs om arbejdet, boligen, prisen og de mulige ankomstdage, og book din plads.`;
   $('p-h1').textContent = p.navn;
   $('p-lead').textContent = T.intro[0] || k.beskrivelse || '';
   $('p-sti').innerHTML = `<a href="forside.html">Forside</a> / <a href="projekter.html?land=${encodeURIComponent(p.land)}">${esc(p.land)}</a> / ${esc(p.navn)}`;
@@ -384,24 +402,24 @@ function bygSide(p, T){
   const afs = T.afsnit, find = re => afs.find(a => re.test(a.titel));
   const bolig = find(/^indkvartering/i), krav = /over (\d+) år/i.exec(k.krav || '');
   $('p-fakta').innerHTML = [
-    [`${k.by ? esc(k.by) + ', ' : ''}${esc(p.land)}`, 'Læs om projektet', '#om'],
-    [laengde, ugedag ? 'Ankomst hver ' + ugedag : 'Se ankomstdage', '#book'],
+    [`${k.by && k.by !== p.land ? esc(k.by) + ', ' : ''}${esc(p.land)}`, 'Læs om projektet', '#om'],
+    [laengde, ankomst ? 'Ankomst ' + ankomst : 'Se ankomstdage', '#book'],
     harPris ? [`Fra ${kr(min.kr)}`, `For ${flertal(min.uger, 'uge', 'uger')}`, '#pris'] : ['Pris: spørg os', 'Vi giver dig en pris', '#book'],
     k.bolig ? [esc(k.bolig), bolig ? 'Læs om boligen' : '', bolig ? '#bolig' : '#om'] : null,
-    [krav ? `Mindst ${krav[1]} år` : window.SAHU.kraeverUdd(p) ? 'Relevant uddannelse' : 'Krav til dig', krav ? 'Se alle krav' : window.SAHU.kraeverUdd(p) ? 'Det er et krav her' : esc(k.krav || ''), '#krav'],
+    [krav ? `Mindst ${krav[1]} år` : window.SAHU.kraeverUdd(p) ? 'Relevant uddannelse' : 'Krav til dig', p.under18 ? esc(p.under18.tekst) : krav ? 'Se alle krav' : window.SAHU.kraeverUdd(p) ? 'Det er et krav her' : esc(k.krav || ''), '#krav'],
   ].filter(Boolean).map(([b, s, h]) => `<a href="${h}"><b>${b}</b><span>${s}</span></a>`).join('');
   $('mpris').textContent = harPris ? `Fra ${kr(min.kr)}` : 'Pris: spørg os';
-  $('mtekst').textContent = laengde + (ugedag ? ' · ankomst hver ' + ugedag : '');
+  $('mtekst').textContent = laengde + (ankomst ? ' · ankomst ' + ankomst : '');
 
   
   const blok = bl => bl.map(b => b.h ? `<h3>${esc(b.h)}</h3>` : `<p>${tl(b.p)}</p>`).join('');
-  const kort = bl => { 
+  const kort = (bl, om) => { 
     let n = 0, i = 0;
     for (; i < bl.length; i++) { if (bl[i].p) n += bl[i].p.length; if (n >= 250 && bl[i].p) { i++; break; } }
-    return i >= bl.length ? blok(bl) : blok(bl.slice(0, i)) + `<details class="mere"><summary>Læs mere</summary><div>${blok(bl.slice(i))}</div></details>`;
+    return i >= bl.length ? blok(bl) : blok(bl.slice(0, i)) + `<details class="mere"><summary>Læs mere om ${om}</summary><div>${blok(bl.slice(i))}</div></details>`;
   };
   const egne = new Set(((window.SAHB || {})[p.id] || {egne: []}).egne), fotos = billederTil(p), foto = () => { const i = fotos.findIndex(x => egne.has(x)); if (i < 0) return ''; const f = fotos.splice(i, 1)[0]; return f ? `<figure class="p-foto"><img src="img/${esc(f)}" data-land="${esc(p.land)}" alt="Fra en frivilligs rejse i ${esc(p.land)}"></figure>` : ''; };
-  let html = `<h2 id="om">Om projektet</h2>` + kort(T.intro.slice(1).map(t => ({p: t}))) + foto();
+  let html = `<h2 id="om">Om projektet</h2>` + kort(T.intro.slice(1).map(t => ({p: t})), 'projektet') + foto();
   const godt = [];
   for (const a of afs) {
     if (a.pris) {
@@ -419,7 +437,7 @@ function bygSide(p, T){
         else { if (!g) { g = [a.titel, '']; godt.push(g); } g[1] += `<p>${tl(b.p)}</p>`; }
       }
     } else {
-      html += `<h2${/^indkvartering/i.test(a.titel) ? ' id="bolig"' : ''}>${esc(a.titel)}</h2>` + kort(a.blokke) + foto();
+      html += `<h2${/^indkvartering/i.test(a.titel) ? ' id="bolig"' : ''}>${esc(a.titel)}</h2>` + kort(a.blokke, /^arbejd/i.test(a.titel) ? 'arbejdet' : /^indkvartering/i.test(a.titel) ? 'boligen' : /^spansk/i.test(a.titel) ? 'spanskundervisningen' : /^oplev/i.test(a.titel) ? 'fritiden' : 'det') + foto();
     }
   }
   if (!afs.some(a => a.pris)) html += `<h2 id="pris">Pris</h2><table class="pristabel" id="pristabel"></table>`;
@@ -433,17 +451,20 @@ function bygSide(p, T){
   if (!document.getElementById('krav')) $('p-fakta').querySelector('a[href="#krav"]').href = '#om';
 }
 const md = new URLSearchParams(location.search).get('md') || ''; 
-const datoer = p.datoer.filter(d => d >= iDag).filter((d, i) => i < 26 || (md && d.slice(0, 7) <= md));
-document.getElementById('dato').dataset.fod = 'Tidligste afrejse er ' + window.SAHU.TIDLIGST_DAGE + ' dage fra i dag.'; 
+const datoer = p.datoer.filter(d => d >= iDag); 
+document.getElementById('dato').dataset.fod = 'Tidligste ankomst er ' + window.SAHU.TIDLIGST_DAGE + ' dage fra i dag.'; 
 
-document.getElementById('pristabel').outerHTML = '<div class="kort" id="pristabel"><h3>Pris for opholdet</h3><ul class="raekker">' +
-  (p.priser.length ? p.priser.map(x => `<li><span>${flertal(x.uger, 'uge', 'uger')}</span><b>${kr(x.kr)}</b></li>`).join('') + `<li><span>Over ${p.priser[p.priser.length-1].uger} uger</span><b>Spørg os</b></li>` : '<li><span>Alle længder</span><b>Spørg os</b></li>') + '</ul></div>';
+document.getElementById('pristabel').outerHTML = (p.spoerg_pris ? `<p class="smaat skitse-spoerg">${esc(p.spoerg_pris)}</p>` : '') + '<div class="kort" id="pristabel"><h3>Pris for opholdet</h3>' + (p.boliger ? `<table class="pris2"><thead><tr><th scope="col">Længde</th>${p.boliger.map(b => `<th scope="col">${esc(b.navn)}</th>`).join('')}</tr></thead><tbody>${p.priser.map(x => `<tr><th scope="row">${flertal(x.uger, 'uge', 'uger')}</th>${p.boliger.map(b => `<td>${kr(window.SAHU.pris(p, x.uger, b.navn))}</td>`).join('')}</tr>`).join('')}<tr><th scope="row">Over ${p.priser[p.priser.length-1].uger} uger</th><td>Spørg os</td><td>Spørg os</td></tr></tbody></table></div>` : '<ul class="raekker">' +
+  (p.priser.length ? p.priser.map(x => `<li><span>${flertal(x.uger, 'uge', 'uger')}</span><b>${kr(x.kr)}</b></li>`).join('') + `<li><span>Over ${p.priser[p.priser.length-1].uger} uger</span><b>Spørg os</b></li>` : '<li><span>Alle længder</span><b>Spørg os</b></li>') + '</ul></div>');
 const sel = document.getElementById('dato');
 sel.innerHTML = datoer.map(d => `<option value="${d}">${dato(d)}</option>`).join('');
 if (md && datoer.some(d => d.startsWith(md))) sel.value = datoer.find(d => d.startsWith(md));
 
 const su = document.getElementById('uger');
-su.innerHTML = p.priser.map(x => `<option value="${x.uger}" data-sub="${kr(x.kr)}"${x.uger === uger ? ' selected' : ''}>${flertal(x.uger, 'uge', 'uger')}</option>`).join('');
+const sb = document.getElementById('boligvalg'); 
+if (p.boliger) { sb.innerHTML = p.boliger.map(b => `<option>${esc(b.navn)}</option>`).join(''); sb.value = p.boliger.slice().sort((a, b) => a.priser[0].kr - b.priser[0].kr)[0].navn; } else sb.closest('.felt').remove();
+const ugerListe = () => { su.innerHTML = p.priser.map(x => `<option value="${x.uger}" data-sub="${kr(window.SAHU.pris(p, x.uger, sb.value))}"${x.uger === uger ? ' selected' : ''}>${flertal(x.uger, 'uge', 'uger')}</option>`).join(''); };
+ugerListe();
 
 function frist(d){ const om = m => { const x = new Date(iDag + 'T12:00:00'); x.setMonth(x.getMonth() + m); return x; }, ank = new Date(d + 'T12:00:00'); return om(1) > ank ? 'Resten inden 3 dage' : om(3) > ank ? 'Resten inden 7 dage' : 'Resten 3 måneder før'; }
 function tegn(){
@@ -452,11 +473,12 @@ function tegn(){
     document.getElementById('pris-i-alt').textContent = 'Spørg os';
     const b = document.getElementById('bookknap'); b.textContent = 'Spørg om pris'; b.href = 'mailto:info@saveaheart.dk?subject=' + encodeURIComponent('Pris: ' + p.navn); return;
   }
-  const pr = p.priser.find(x => x.uger === uger).kr;
+  const pr = window.SAHU.pris(p, uger, sb.value);
   document.getElementById('pris-i-alt').textContent = kr(pr);
   document.getElementById('bk-frist').textContent = frist(sel.value); document.getElementById('bk-rest').textContent = kr(pr - 1500);
-  document.getElementById('bookknap').href = `tilmelding.html?p=${p.id}&uger=${uger}&dato=${sel.value}`;
+  document.getElementById('bookknap').href = `tilmelding.html?p=${p.id}&uger=${uger}&dato=${sel.value}${p.boliger ? '&bolig=' + encodeURIComponent(sb.value) : ''}`;
 }
+sb.onchange = () => { ugerListe(); glat(tegn); };
 su.onchange = () => { uger = +su.value; glat(tegn); };
 sel.onchange = () => glat(tegn);
 
@@ -464,6 +486,6 @@ const kl = document.querySelector('a[href="#krav"]'); if (kl) kl.addEventListene
 tegn();
 }
 </script>
-<script src="js/komponenter.js?v=11"></script>
+<script src="js/komponenter.js?v=13"></script>
 </body>
 </html>

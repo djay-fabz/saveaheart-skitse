@@ -6,230 +6,172 @@
 <meta name="robots" content="noindex">
 <title>Ny side til Save a Heart</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="logo/save-a-heart_favicon-192.png" type="image/png" sizes="192x192">
-<link rel="icon" href="logo/save-a-heart_favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="logo/save-a-heart_eget_ikon-192.png" type="image/png" sizes="192x192">
 <style>
 
-:root{--blomme:#5e1b50;--orange:#f58a1f;--orange-tekst:#b85a00;--fersken:#feeddd;--sand:#f3ece4;--bg:#faf6f1;--tekst:#2a1a26;--svag:#6b5e68;--linje:#e6dcd8}
+:root{--blomme:#5e1b50;--orange-tekst:#a85200;--fersken:#feeddd;--sand:#f3ece4;--bg:#fbf7f3;--tekst:#2a1f28;--svag:#6b5e68;--linje:#e6dcd8;--lilla:#b798b0;--graa:#cbb7c4;
+--s:18px;--b:20px;--m:24px;--l:48px;--xl:64px;--skygge:0 0 0 1px rgba(43,31,41,.08),0 1px 2px rgba(43,31,41,.04)}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--tekst);font-family:Figtree,system-ui,sans-serif;font-size:20px;line-height:1.5}
-h1,h2,h3{font-family:Gabarito,sans-serif;color:var(--blomme);line-height:1.12;margin:0}
-.slide{position:fixed;inset:0;display:none;padding:calc(4vh + 74px) 8vw 10vh;overflow:auto}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tekst);font:400 var(--b)/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3,b{font-weight:600}
+h1,h2,h3{font-family:Gabarito,sans-serif;font-weight:500;color:var(--blomme);line-height:1.15;margin:0}
+h1,h2,h3,.slide b{text-wrap:balance}.slide p,.slide li,.slide span,.slide small{text-wrap:pretty}
+a{color:var(--blomme)}
+:focus-visible{outline:3px solid var(--blomme);outline-offset:3px;border-radius:6px}
+.slide{position:fixed;inset:0;display:none;padding:112px 8vw 88px;overflow:auto}
 .slide.nu{display:flex;flex-direction:column;justify-content:safe center;animation:ind .35s ease}
+.ind{width:1150px;max-width:100%;margin:0 auto}
 @keyframes ind{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.slide.nu{animation:none}}
-.oejen{font-size:14px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--orange-tekst);margin:0 0 14px}
-.stor h1{font-size:clamp(44px,6vw,78px);max-width:19ch}
-.lead{font-size:clamp(20px,1.8vw,26px);color:var(--svag);max-width:44ch;margin:22px 0 0}
-.logo{position:fixed;left:8vw;top:4vh;height:42px;z-index:2}
-.titel{background:var(--blomme);color:#fff}.titel h1{color:#fff}.titel .lead{color:#f3e2ee}.titel .oejen{color:var(--orange)}
-.navne{margin-top:40px;color:#f3e2ee;font-size:18px}
-h2{font-size:clamp(34px,4vw,54px);max-width:22ch;text-wrap:balance}
-.spm{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:16px;max-width:900px;counter-reset:s}
-.spm li{background:#fff;border-radius:18px;padding:22px 26px 22px 78px;position:relative;font-size:clamp(20px,1.7vw,25px);font-weight:600;box-shadow:0 2px 14px rgba(94,27,80,.07)}
-.spm li:before{counter-increment:s;content:counter(s);position:absolute;left:24px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:var(--fersken);color:var(--orange-tekst);display:grid;place-items:center;font-family:Gabarito;font-size:20px}
-.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;max-width:1150px}
-.tre div{background:#fff;border-radius:18px;padding:24px;box-shadow:0 2px 14px rgba(94,27,80,.07)}
-.tre b{display:block;font-family:Gabarito;font-size:26px;color:var(--blomme);margin-bottom:6px}
-.tre span{color:var(--svag);font-size:18px}
-.fliser{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
-.fliser a{display:block;text-decoration:none;color:var(--tekst);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 14px rgba(94,27,80,.08);transition:transform .2s,box-shadow .2s}
-.fliser a:hover{box-shadow:0 8px 26px rgba(94,27,80,.14)}
+.oejen{font-size:var(--s);font-weight:500;color:var(--orange-tekst);margin:0 0 12px}
+h1{font-size:var(--xl)}h2{font-size:var(--l)}h3{font-size:var(--m)}
+.lead{font-size:var(--m);line-height:1.45;color:var(--svag);max-width:46ch;margin:20px 0 0}
+.note{color:var(--svag);max-width:84ch;margin:32px 0 0}
+.navne{margin:32px 0 0;color:var(--svag)}
+.tal{font:500 var(--xl)/1 Gabarito,sans-serif;color:var(--blomme);display:block}
+/* Spalter: hårlinje over, titel, tekst */
+.sp{display:grid;gap:32px 32px;margin:40px 0 0;padding:0;list-style:none}
+.sp2{grid-template-columns:repeat(2,1fr)}.sp3{grid-template-columns:repeat(3,1fr)}.sp5{grid-template-columns:repeat(5,1fr);gap:24px}
+.sp>*{border-top:1px solid var(--graa);padding-top:16px}
+.sp b,.sp h3{display:block;font:500 var(--m)/1.2 Gabarito,sans-serif;color:var(--blomme);margin:0 0 8px}
+.sp .tal{font-size:var(--xl);line-height:1}
+.sp span{display:block;color:var(--svag);line-height:1.45}.sp small{display:block;font-size:var(--s);color:var(--svag);margin-bottom:4px}
+.sp .ud{border-top:3px solid var(--blomme);padding-top:14px}
+.film-baand{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px}.film-baand img{display:block;width:100%;height:264px;object-fit:cover;object-position:50% 62%;border-radius:12px}
+@media (max-height:760px) and (min-width:901px){.film-baand img{height:232px}}
+@media (max-height:860px) and (min-width:901px){.vaelg img{height:calc(100vh - 468px);object-fit:cover;object-position:top}}
+.film-kilde{margin:12px 0 0;font-size:var(--s);color:var(--svag)}.film-baand~.sp{margin-top:28px}.film-baand~.note{margin-top:24px}
+.sp ul{margin:0;padding-left:20px}.sp li{margin-bottom:8px}
+.om{margin:0 0 12px;color:var(--svag)}
+/* Det, hun har */
+.har{display:flex;justify-content:space-between;gap:24px;margin-top:32px}.slide .har span{text-wrap:balance}.har span{display:block;margin-top:8px;color:var(--svag)}
+.har-t{margin:32px 0 0;padding-top:24px;border-top:1px solid var(--graa);font-weight:600}
+.har-l{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px 24px}
+.har-l b{display:inline-block;width:32px;font:500 var(--b) Gabarito;color:var(--blomme)}
+/* Vælg lidt ad gangen */
+.vaelg{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px}.vaelg h3{margin:0}.vaelg p{margin:4px 0 16px;color:var(--svag)}.vaelg img{display:block;width:100%;border:1px solid var(--linje);border-radius:12px}
+.vaelg i,.bid i{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:var(--fersken);color:var(--blomme);font:500 var(--s) Gabarito}
+/* Fem små opgaver */
+.bid{margin-top:28px;background:#fff;border-radius:16px;padding:8px 24px;box-shadow:var(--skygge)}
+.bid>div{display:grid;grid-template-columns:1fr 1.6fr 1.3fr;gap:24px;padding:16px 0;border-top:1px solid var(--linje);align-items:center}
+.bid>.bid-h{border-top:0;color:var(--svag);font-size:var(--s);padding:12px 0 8px}
+.bid b{font:500 var(--m) Gabarito;color:var(--blomme)}
+/* Foto ved siden af tekst */
+.vs-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.vs-foto{width:100%;height:500px;object-fit:cover;border-radius:16px}
+.vs-lige{grid-template-columns:1fr 1fr}.vs-lige .vs-foto{height:auto;aspect-ratio:3/2}
+.vs-top{object-position:50% 0}
+/* Skitsen */
+.fliser{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+.fliser a{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--tekst);background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--skygge)}
+.fliser a:hover .fl-k{background:#4a1940}
 .fliser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--linje)}
-.fliser b{display:block;padding:14px 18px 2px;font-family:Gabarito;font-size:21px;color:var(--blomme)}
-.fliser span{display:block;padding:0 18px 16px;color:var(--svag);font-size:16px}
-.fund{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px;max-width:1000px}
-.fund li{background:#fff;border-radius:16px;padding:18px 22px;border-left:5px solid var(--orange);font-size:19px}
-.fund b{color:var(--blomme)}
-.to{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px;margin-top:30px;max-width:1150px}
-.to li{font-size:18px;margin-bottom:6px}
-.to h3{font-size:22px;margin-bottom:8px}
-.to ul{padding-left:20px;margin:0}
-.lg{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px;max-width:1150px}
-.lg small{display:block;color:var(--svag);font-size:18px;margin-bottom:20px}
-.lg-stor{display:block;width:372px;height:118px;max-width:100%;object-fit:contain;object-position:left}
-.lg-smaa{display:flex;align-items:center;gap:12px;margin-top:28px;font-size:16px;color:var(--svag)}
-.lg-ikon{width:28px;height:28px;object-fit:contain}.lg-ikon.gl{width:auto;height:22px}
-.lg-dom{font-size:20px;margin:28px 0 0;max-width:40ch}
-.kn{display:inline-block;margin-top:30px;background:var(--blomme);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 26px;font-size:18px}
-.kn.lys{background:#fff;color:var(--blomme);border:2px solid var(--blomme);margin-left:10px}
-.tid{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1250px;position:relative}
-.tid li{background:#fff;border-radius:16px;padding:18px 18px 20px;box-shadow:0 2px 14px rgba(94,27,80,.07);border-top:5px solid var(--linje)}
-.tid li.os{border-top-color:var(--blomme)}.tid li.hun{border-top-color:var(--orange)}.tid li.ud{background:var(--blomme);color:#fff;border-top-color:var(--orange)}
-.tid small{display:block;font-weight:700;font-size:14px;color:var(--orange-tekst);letter-spacing:.04em;text-transform:uppercase}
-.tid li.ud small{color:var(--orange)}
-.tid b{display:block;font-family:Gabarito;font-size:21px;color:var(--blomme);margin:4px 0 6px;line-height:1.2}
-.tid li.ud b{color:#fff}
-.tid span{font-size:16px;color:var(--svag)}.tid li.ud span{color:#f3e2ee}
-@media (max-width:900px){.tid{grid-template-columns:1fr 1fr}}
-.sm-graf{margin-top:38px;max-width:1150px}
-.sm-bar{display:flex;gap:3px;height:64px}
-.sm-seg{border-radius:6px}
-.sm-kal{background:#cfc2ca}.sm-and{background:var(--blomme)}
-.sm-lab{display:flex;gap:3px;margin-top:10px;font-size:18px;color:var(--svag)}
-.sm-lab div{min-width:150px}.sm-lab b{font-family:Gabarito;font-size:26px;color:var(--tekst);margin-right:4px}
-.sm-nul{display:flex;align-items:baseline;gap:14px;margin-top:34px;padding-top:24px;border-top:2px dashed var(--linje)}
-.sm-nul b{font-family:Gabarito;font-size:clamp(64px,7vw,96px);line-height:1;color:var(--orange-tekst)}
-.sm-nul span{font-size:clamp(22px,2vw,28px);font-weight:600;color:var(--blomme)}
-.sm-ny{margin-top:28px;font-size:20px;color:var(--svag);max-width:60ch}
-.bk{display:flex;gap:70px;align-items:flex-end;margin-top:48px}.bk .bk-t{margin:12px 0 0}
-.bk-t,.fe-t{margin:0 0 10px;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--svag)}
-.bk-r{display:flex;gap:10px;align-items:flex-end;border-bottom:2px solid var(--linje)}
-.bk-k{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:74px}
-.bk-s{width:100%;background:var(--blomme);border-radius:6px 6px 0 0;position:relative}
-.bk-s span{position:absolute;top:-30px;left:0;right:0;text-align:center;font-family:Gabarito;font-size:22px;color:var(--tekst)}
-.bk-foer{background:#cfc2ca;width:120px}.bk-del:first-child .bk-k{width:120px}
-.bk-k small{margin-top:8px;font-size:13.5px;color:var(--svag);text-align:center;line-height:1.2;height:34px}
-.bk-del:first-child small{position:relative}
-.fe{margin-top:34px;max-width:1150px;display:grid;gap:34px}
-.fe-bar{display:flex;gap:3px;height:44px}
-.fe-seg{border-radius:6px}
-.fe-kal{background:repeating-linear-gradient(135deg,#d8ced4 0 8px,#cbbfc6 8px 16px)}.fe-and{background:#b8abb3}.fe-ber{background:#b0679e}.fe-proj{background:#d9720c}.fe-fast{background:var(--blomme)}.fe-hul{border:2px dashed #d9720c;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 22px Gabarito;color:var(--orange-tekst)}.fe-dom{margin:0 0 12px;font:600 22px Gabarito;color:var(--tekst)}.fe-dom.nej{color:var(--svag)}
-.fe-lab{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:10px;font-size:18px;color:var(--svag)}
-.fe-lab i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px}
-.fe-lab b{font-family:Gabarito;font-size:24px;color:var(--tekst);margin-right:4px}
-.fe-0 b{color:var(--orange-tekst)}
-.bk2{margin-top:40px;max-width:1000px}
-.bk2-r{display:flex;align-items:center;gap:16px;margin-top:16px}.bk2-n{width:110px;flex:none}
-.bk2-n{font-size:18px;font-weight:600;color:var(--svag)}
-.bk2-bar{height:54px;border-radius:6px;background:var(--blomme);flex:none}.bk2-foer{background:#cfc2ca}
-.bk2-r b{font-family:Gabarito;font-size:30px;color:var(--tekst);white-space:nowrap}
-.bk2-trin{display:flex;align-items:center;gap:6px;margin:34px 0 0 126px;flex-wrap:wrap}
-.bk2-trin span{width:46px;height:8px;border-radius:99px;background:var(--linje)}
-.bk2-trin span.f{background:var(--blomme)}.bk2-trin span.nu{background:#d9720c}
-.bk2-trin small{flex-basis:100%;margin-top:10px;font-size:17px;color:var(--svag)}
-.med{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;max-width:1200px}
-.med div{background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 2px 14px rgba(94,27,80,.07);border-top:4px solid var(--blomme)}
-.med b{display:block;font-family:Gabarito;font-size:22px;color:var(--blomme);margin-bottom:6px}
-.med span{font-size:17px;color:var(--svag);line-height:1.45}
-.pris-tal{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-top:28px}
-.pris-tal b{font-family:Gabarito;font-size:clamp(54px,6.5vw,92px);color:var(--blomme);line-height:1}
-.pris-tal span{font-size:20px;color:var(--svag)}
-.mangler{outline:3px dashed var(--orange);outline-offset:6px;border-radius:6px}
-.pris-k{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:34px;max-width:1100px}
-.pris-k h3{font-size:20px;margin-bottom:10px}
-.pris-k ul{margin:0;padding-left:22px;font-size:19px;line-height:1.6;color:var(--tekst)}
-.pris-k .ikke li{color:var(--svag)}
-@media (max-width:900px){.pris-k{grid-template-columns:1fr}}
-.med.fire{grid-template-columns:repeat(2,1fr);max-width:1000px}
-@media (max-width:900px){.med{grid-template-columns:1fr 1fr}}
-.nav{position:fixed;right:3vw;bottom:3vh;display:flex;gap:8px;align-items:center;z-index:3;font-size:15px;color:var(--svag)}
-.nav button{font:inherit;border:1.5px solid var(--linje);background:#fff;border-radius:999px;width:44px;height:44px;cursor:pointer;color:var(--blomme);font-weight:700}
-body.moerk .nav{color:#fff}
-.nav #fuld{width:auto;padding:0 16px;font-weight:600}
-:fullscreen .nav button{opacity:0}:fullscreen .nav:hover button{opacity:1}
-@media print{.nav{display:none}}
-.note{position:fixed;left:8vw;bottom:3vh;font-size:14px;color:var(--svag);max-width:60vw}
-@media (max-width:900px){.tre,.fliser,.to{grid-template-columns:1fr 1fr}.slide{padding:96px 6vw 110px}.slide.nu{justify-content:flex-start}.logo{left:6vw;top:24px;height:36px}}
-.to-om{margin:0 0 16px;color:var(--svag);font-size:18px;max-width:40ch}
-.vh{font-size:clamp(36px,5vw,72px);max-width:16ch}
-.vtal{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px;max-width:1100px}.vtal b{display:block;font-family:Gabarito;font-size:40px;font-weight:600;color:#fff}.vtal span{display:block;margin-top:4px;font-size:18px;color:#f3e2ee}
-@media (max-width:900px){.vtal{grid-template-columns:1fr;gap:20px;margin-top:28px}.vtal b{font-size:28px}}
-@media (min-width:901px) and (max-height:860px){.slide>*{zoom:.86}}
-@media (min-width:901px) and (max-height:740px){.slide>*{zoom:.76}}
-@media (min-width:901px) and (max-height:640px){.slide>*{zoom:.66}}
-.fliser a{position:relative}
-
-.fliser a{display:flex;flex-direction:column}
-.fliser .fl-b{position:relative;display:block;padding:0}.fliser .fl-b:after{content:"";position:absolute;inset:0;background:var(--blomme);opacity:0;transition:opacity .2s}
+.fliser b{display:block;padding:16px 16px 4px;font:500 var(--m)/1.2 Gabarito;color:var(--blomme)}
+.fliser span{display:block;padding:0 16px 16px;color:var(--svag);font-size:var(--s);line-height:1.4}
+.fliser .fl-b{position:relative;padding:0}.fliser .fl-b:after{content:"";position:absolute;inset:0;background:var(--blomme);opacity:0}
 .fliser .fl-v{position:absolute;inset:0;z-index:1;display:none;place-items:center;padding:0;color:var(--blomme)}
 .fliser .fl-v svg{width:72px;height:72px;padding:18px;border-radius:50%;background:#fff}
-.fliser .fl-k{margin:auto 18px 18px;padding:0 8px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--blomme);color:#fff;font-weight:600;font-size:17px;border:1px solid var(--blomme)}
+.fliser .fl-k{margin:auto 16px 16px;padding:0 8px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--blomme);color:#fff;font-weight:600}
+
 .fliser a.er-set{background:var(--sand);box-shadow:none}
 .fliser a.er-set .fl-b:after{opacity:.6}.fliser a.er-set .fl-b img{filter:grayscale(1)}.fliser a.er-set .fl-v{display:grid}
-.fliser a.er-set .fl-k{background:transparent;color:var(--blomme);border-color:transparent}
-.se-status{margin-top:20px;font-size:18px;color:var(--svag)}.se-status b{color:var(--blomme);font-weight:600}
-.vs-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
-.vs-foto{width:100%;height:min(60vh,640px);object-fit:cover;border-radius:16px;box-shadow:0 1px 3px rgba(42,31,40,.10)}
-.vs .vh{font-size:clamp(34px,4vw,56px);max-width:16ch}
-.vs .vtal b{color:var(--blomme);font-size:30px}.vs .vtal span{color:var(--svag)}
-.vs .vtal{grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
-.slut-kort{display:grid;grid-template-columns:1.5fr 1fr;background:var(--blomme);border-radius:16px;overflow:hidden;height:min(58vh,600px)}
-.slut-tekst{padding:48px;align-self:center}
-.slut-kort img{width:100%;height:100%;object-fit:cover;min-height:0}
-.slut .oejen{color:#feeddd}.slut h1{color:#fff;font-size:clamp(34px,4.2vw,60px)}.slut .lead{color:#f3e2ee}
-@media (max-width:900px){.vs-grid{grid-template-columns:1fr;gap:24px}.vs-foto{height:auto;aspect-ratio:16/10;order:-1}.slut-kort{grid-template-columns:1fr;height:auto}.slut-kort img{aspect-ratio:16/10;height:auto;order:-1}.slut-tekst{padding:24px}}
-.forsl h1{color:var(--blomme)}.forsl .navne{color:var(--svag)}
+.fliser a.er-set .fl-k,.fliser a.er-set:hover .fl-k{background:transparent;color:var(--blomme)}
+.se-status{margin:20px 0 0;color:var(--svag)}.se-status b{color:var(--blomme)}
+/* Før og efter */
+.bk-t{margin:40px 0 0;color:var(--svag)}
+.bk-r{display:flex;align-items:center;gap:16px;margin-top:16px}.bk-n{width:96px;flex:none;color:var(--svag)}
+.bk-bar{height:56px;border-radius:6px;background:var(--blomme);flex:none}.bk-foer{background:var(--graa)}
+.bk-r b{font:500 var(--m) Gabarito;white-space:nowrap}
+.bk-trin{display:flex;gap:6px;margin:40px 0 12px}.bk-trin span{width:56px;height:8px;border-radius:6px;background:var(--linje)}.bk-trin .f{background:var(--blomme)}
+/* Google */
+.fe{margin-top:32px;display:grid;gap:32px}.fe-t{margin:0;color:var(--svag)}.fe-dom{margin:0 0 12px;font:500 var(--m)/1.25 Gabarito;color:var(--tekst)}
+.fe-bar{display:flex;gap:3px;height:44px}.fe-seg{border-radius:6px}
+.fe-kal{background:var(--graa)}.fe-and{background:var(--linje)}.fe-ber{background:var(--lilla)}.fe-proj{background:var(--blomme)}
+.fe-lab{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:12px;color:var(--svag)}
+.fe-lab i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px}.fe-lab b{color:var(--tekst)}
+/* Logo */
+.lg-stor{display:block;width:372px;height:118px;max-width:100%;object-fit:contain;object-position:left}
+.lg-smaa{display:flex;align-items:center;gap:12px;margin:20px 0 16px;color:var(--svag)}.lg-ikon{width:28px;height:28px;object-fit:contain}
+.lg p{margin:0}.lg .lg-stor{margin-top:12px}
+/* Pris */
+.pris{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:28px}.pris span:last-child{color:var(--svag);line-height:1.4}
+/* Slut */
+.slut-kort{display:grid;grid-template-columns:1.75fr 1fr;background:var(--blomme);border-radius:16px;overflow:hidden;height:480px}
+.slut-tekst{padding:48px;align-self:center}.slut-kort img{width:100%;height:100%;object-fit:cover;min-height:0}
+.slut .oejen{color:var(--fersken)}.slut h2{color:#fff}.slut .lead{color:#fff}
+/* Faste ting */
+.logo{position:fixed;left:var(--kant,8vw);top:24px;height:64px;z-index:2}
+.nav{position:fixed;right:var(--kant,3vw);bottom:24px;display:flex;gap:8px;align-items:center;z-index:3;font-size:16px;color:var(--svag)}
+.nav button{font:600 16px Figtree,sans-serif;border:1px solid var(--linje);background:#fff;border-radius:10px;width:44px;height:44px;cursor:pointer;color:var(--blomme)}
+.nav #fuld{width:auto;padding:0 16px}
+:fullscreen .nav button{opacity:0}:fullscreen .nav:hover button,:fullscreen .nav button:focus-visible{opacity:1}
+.nb{white-space:nowrap}.kun-pdf{display:none}body.pdf .kun-pdf{display:inline}body.pdf .kun-web,body.pdf .nav{display:none}
 @media (max-width:900px){
-.vs .vtal{grid-template-columns:1fr;gap:16px;margin-top:24px}
-.bk2-r{flex-wrap:wrap;gap:4px 12px}.bk2-n{width:100%}
-.slide{padding-bottom:112px}
-.nav{left:0;right:0;bottom:0;padding:12px 16px;justify-content:flex-end;background:var(--bg,#fbf7f3);border-top:1px solid var(--linje,#e6dcd8)}
-}
-
-.har{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:24px;margin-top:36px;max-width:1150px}
-.har b{display:block;font-family:Gabarito;font-weight:600;font-size:64px;line-height:1;color:var(--blomme)}.har span{display:block;margin-top:8px;font-size:18px;color:var(--svag)}
-.har-t{margin:40px 0 0;padding-top:24px;border-top:1px solid var(--linje);font-size:20px;font-weight:600;max-width:1150px}
-.har-l{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px 24px;max-width:1150px;font-size:18px}
-.har-l b{display:inline-block;width:32px;font-family:Gabarito;font-weight:600;color:var(--blomme)}
-.har-n{margin:16px 0 0;font-size:16px;color:var(--svag)}
-.vaelg{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:20px;margin-top:28px;max-width:1250px;align-items:start}
-.vaelg>div{background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 14px rgba(94,27,80,.07);min-height:100%}
-.vaelg h3{font-size:22px;font-weight:600;margin-bottom:16px}
-.vaelg i,.bid i{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:var(--fersken);color:var(--orange-tekst);font:600 16px Gabarito}
-.v-k{display:grid;gap:8px}
-.v-k button{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;padding:8px 14px;border:1px solid var(--linje);border-radius:10px;background:#fff;font:500 17px Figtree,sans-serif;color:var(--tekst);text-align:left;cursor:pointer}
-.v-k button span{color:var(--svag)}.v-k button:hover{border-color:var(--blomme)}
-.v-k button[aria-pressed=true]{background:var(--blomme);border-color:var(--blomme);color:#fff}.v-k button[aria-pressed=true] span{color:#f3e2ee}
-#v-land{grid-template-columns:1fr 1fr}.v-ind{max-width:none;font-size:20px;margin-top:16px}
-.v-svar{margin:24px 0 0;font-size:20px}.v-svar b{font-weight:600;color:var(--blomme)}.v-svar a{color:var(--blomme);margin-left:8px}
-.bid{margin-top:32px;max-width:1150px;background:#fff;border-radius:16px;padding:8px 24px;box-shadow:0 2px 14px rgba(94,27,80,.07)}
-.bid>div{display:grid;grid-template-columns:1fr 1.6fr 1.3fr;gap:24px;padding:16px 0;border-top:1px solid var(--linje);align-items:center;font-size:18px}
-.bid>.bid-h{border-top:0;color:var(--svag);font-size:16px;padding:12px 0 8px}
-.bid b{font:600 22px Gabarito;color:var(--blomme)}
-@media (max-width:900px){
-.lg{grid-template-columns:1fr;gap:40px;margin-top:28px}.lg-stor{width:300px;height:96px}.lg small{margin-bottom:12px}.lg-smaa,.lg-dom{margin-top:16px}
-.har{grid-template-columns:1fr 1fr;justify-content:stretch}.har b{font-size:44px}.har-l{grid-template-columns:1fr}
-.vaelg{grid-template-columns:1fr;gap:12px}.vaelg>div{padding:16px}.vaelg h3{margin-bottom:12px}.v-k:not(#v-hvad){grid-template-columns:1fr 1fr}.v-k button{padding:8px 12px;font-size:16px}
+:root{--b:18px;--m:22px;--l:34px;--xl:44px}
+.slide{padding:104px 6vw 112px}.slide.nu{justify-content:flex-start}
+/* Fast bund øverst og nederst, så teksten ikke ruller ind i logoet */
+body:before{content:"";position:fixed;left:0;right:0;top:0;height:84px;background:var(--bg);border-bottom:1px solid var(--linje);z-index:1}
+.logo{left:6vw;top:20px;height:36px}
+.nav{left:0;right:0;bottom:0;padding:12px 16px;justify-content:flex-end;background:var(--bg);border-top:1px solid var(--linje)}
+.vs-grid,.vs-lige{grid-template-columns:1fr;gap:24px}.vs-foto{height:auto;aspect-ratio:4/3;order:-1}
+.sp3,.sp5,.har-l{grid-template-columns:1fr 1fr}.sp{gap:24px;margin-top:28px}.film-baand{grid-template-columns:repeat(3,1fr);gap:8px}.film-baand img{height:auto;aspect-ratio:9/14}.film-baand img:nth-child(1),.film-baand img:nth-child(5){display:none}
+.har{display:grid;grid-template-columns:1fr 1fr}
+.fliser{grid-template-columns:1fr 1fr}
+.vaelg{grid-template-columns:1fr;gap:32px}
 .bid{padding:4px 16px}.bid>.bid-h{display:none}.bid>.bid-h+div{border-top:0}.bid>div{grid-template-columns:1fr;gap:6px}
-.bid>div span:nth-child(2):before{content:"Vi: ";color:var(--svag)}.bid>div span:nth-child(3):before{content:"Du: ";color:var(--svag)}
+.bid>div span:nth-child(2):before{content:"Vi: "}.bid>div span:nth-child(3):before{content:"Du: "}.bid>div span:before{color:var(--svag)}
+.bk-r{flex-wrap:wrap;gap:4px 12px}.bk-n{width:100%}.bk-trin span{flex:1 1 0;width:auto}
+.slut-kort{grid-template-columns:1fr;height:auto}.slut-kort img{aspect-ratio:4/3;height:auto;order:-1}.slut-tekst{padding:24px}
 }
+@media (max-width:600px){.sp2,.sp3,.sp5,.har-l{grid-template-columns:minmax(0,1fr)}.lg-stor{width:300px;height:96px}}
+@media (max-width:480px){.fliser{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<section class="slide stor forsl">
-  <div class="vs-grid"><div>
-  <p class="oejen">Skitse · 15. december 2026</p>
+<section class="slide forsl"><div class="ind">
+<div class="vs-grid vs-lige"><div>
+  <p class="oejen">Skitse · 17. december 2026</p>
   <h1>En ny side til Save a Heart</h1>
-  <p class="lead">En ny hjemmeside, bygget på dine egne tekster og 64 projekter. Og film fra fem af jeres projekter derude.</p>
+  <p class="lead">En ny hjemmeside, bygget på dine egne tekster og 64 projekter. Og film, der viser, hvordan det er at være afsted.</p>
   <p class="navne">Oscar og Anton</p>
   </div>
-  <img class="vs-foto" src="img/ddceb0_IMG_4354.JPG" alt="Frivillig med drengene fra projektet Gadebørn i Tanzania"></div>
-</section>
+  <img class="vs-foto" src="img/ddceb0_IMG_4354.jpg" alt="Frivillig med drengene fra projektet Gadebørn i Tanzania"></div>
+</div></section>
 
-<section class="slide">
+<section class="slide"><div class="ind">
+
   
   <p class="oejen">Din side i dag</p>
   <h2>Det her har du, og det hele kommer med</h2>
   <div class="har">
-    <div><b>64</b><span>projekter</span></div>
-    <div><b>14</b><span>lande</span></div>
-    <div><b>20</b><span>praktiksteder</span></div>
-    <div><b>70</b><span>spørgsmål med svar</span></div>
-    <div><b>213</b><span>artikler, mest fra frivillige</span></div>
+    <div><b class="tal">64</b><span>projekter</span></div>
+    <div><b class="tal">14</b><span>lande</span></div>
+    <div><b class="tal">21</b><span>praktiksteder</span></div>
+    <div><b class="tal">75</b><span>spørgsmål med svar</span></div>
+    <div><b class="tal">278</b><span>rejseberetninger og nyheder</span></div>
   </div>
   <p class="har-t">Det kan man lave hos dig, og så mange projekter er der</p>
-  <ul class="har-l"><li><b>20</b> Børn og unge</li><li><b>14</b> Undervisning</li><li><b>11</b> Fysio- og ergoterapi</li><li><b>10</b> Sygepleje og medicin</li><li><b>6</b> Handicappede børn</li><li><b>6</b> Dyr</li><li><b>5</b> Jordemoder</li><li><b>4</b> Administration og jura</li><li><b>4</b> Sport</li><li><b>4</b> Bioanalytiker</li><li><b>4</b> Radiograf</li><li><b>3</b> Ernæring og sundhed</li><li><b>2</b> Socialrådgiver</li><li><b>1</b> HIV/AIDS</li></ul>
-  <p class="har-n">Nogle projekter står under mere end ét område.</p>
-</section>
+  <ul class="har-l"><li><b>22</b> Børn og unge</li><li><b>16</b> Undervisning</li><li><b>11</b> Fysio- og ergoterapi</li><li><b>10</b> Sygepleje og medicin</li><li><b>6</b> Handicappede børn</li><li><b>6</b> Dyr</li><li><b>5</b> Jordemoder</li><li><b>4</b> Administration og jura</li><li><b>4</b> Sport</li><li><b>4</b> Bioanalytiker</li><li><b>4</b> Radiograf</li><li><b>3</b> Ernæring og sundhed</li><li><b>2</b> Socialrådgiver</li><li><b>1</b> HIV/AIDS</li></ul>
+  <p class="note" style="margin-top:16px">Nogle projekter står under mere end ét område.</p>
+</div></section>
 
-<section class="slide">
-  
+<section class="slide"><div class="ind">
+
   <p class="oejen">Find en rejse</p>
-  <h2>Man vælger lidt ad gangen</h2>
-  <p class="lead v-ind">I dag møder man 12 lande og 14 interesser på én gang. Nu starter man bare med en verdensdel. Prøv selv at trykke.</p>
-  <div class="vaelg" id="vaelg">
-    <div><h3><i>1</i>Hvor i verden?</h3><div class="v-k" id="v-del"></div></div>
-    <div><h3><i>2</i>Hvilket land?</h3><div class="v-k" id="v-land"></div></div>
-    <div><h3><i>3</i>Hvad vil du lave?</h3><div class="v-k" id="v-hvad"></div></div>
-  </div>
-  <p class="v-svar" id="v-svar" aria-live="polite"></p>
-</section>
-
-<section class="slide">
   
+  <h2>Man vælger hvor og hvad</h2>
+  <p class="note" style="margin-top:16px">I dag er der en liste med 12 lande og en med 14 interesser. Nu er det én søgning. <a href="forside.html" target="_blank" rel="noopener">Prøv søgningen</a></p>
+  <div class="vaelg">
+    <div><h3><i>1</i>Hvor?</h3><p>En verdensdel eller et land</p><img src="billeder-af-skitsen/praes-hvor.jpg?v=3" alt="Listen Hvor på telefon: Hele verden, tre verdensdele og så landene"></div>
+    <div><h3><i>2</i>Hvad?</h3><p>Et område eller et fag</p><img src="billeder-af-skitsen/praes-hvad.jpg?v=3" alt="Listen Hvad på telefon: områder og fag"></div>
+    <div><h3><i>3</i>Projekterne</h3><p>Kun dem, der passer</p><img src="billeder-af-skitsen/praes-svar.jpg?v=3" alt="Projekterne med børn og unge i Afrika"></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="ind">
+
   <p class="oejen">Sådan gør vi</p>
   <h2>En stor opgave, delt i fem små</h2>
   <div class="bid">
@@ -237,268 +179,243 @@ body.moerk .nav{color:#fff}
     <div><b><i>1</i>Projekterne</b><span>Flytter alle 64 med tekster, priser, datoer og billeder.</span><span>Læser dem igennem og siger ja.</span></div>
     <div><b><i>2</i>Find en rejse</b><span>Gør det nemt at vælge sted og projekt.</span><span>Prøver, om du kan finde det hele.</span></div>
     <div><b><i>3</i>Tilmeldingen</b><span>Laver 36 spørgsmål på én side om til 8 korte trin.</span><span>Fortæller, hvad dine partnere skal vide.</span></div>
-    <div><b><i>4</i>Google</b><span>Sørger for, at de gamle links stadig virker.</span><span>Giver os adgang.</span></div>
+    <div><b><i>4</i>Google</b><span>Sørger for, at de gamle links stadig virker.</span><span>Giver os adgang til dine tal fra Google.</span></div>
     <div><b><i>5</i>Filmene</b><span>Anton rejser ud og laver 15 film.</span><span>Vælger stedet sammen med os.</span></div>
   </div>
-</section>
+</div></section>
 
-<section class="slide">
-  <p class="oejen">Hvem gør hvad</p>
+<section class="slide"><div class="ind">
+<p class="oejen">Hvem gør hvad</p>
   <h2>To personer, én aftale</h2>
-  <div class="to">
+  <div class="sp sp2">
     <div><h3>Oscar · hjemmesiden</h3>
       
-      <p class="to-om">Til daglig DJ. Har lavet Silkeborg Caminoens hjemmeside og hele deres booking helt forfra.</p><ul>
+      <p class="om">Til daglig DJ. Har lavet Silkeborg Caminoens hjemmeside og hele deres booking helt forfra.</p><ul>
       <li>Designer og bygger hele siden</li>
       <li>Flytter den gamle side, uden at du mister noget</li>
-      <li>Sørger for, at I kan findes på Google</li>
-      <li>12 måneders hjælp, drift og sikkerhedskopi</li>
-      <li>Din faste kontakt hele vejen</li>
+      <li>Holder siden kørende og hjælper dig i 12 måneder</li>
+      <li>Er din faste kontakt hele vejen</li>
     </ul></div>
-    <div><h3>Anton, Map Media · video</h3><ul>
-      <li>Én uge ude, hvor han når fem af dine projekter</li>
+    <div><h3>Anton, Map Media · film</h3>
+      <p class="om">Rejser en uge til ét af dine steder og filmer, hvordan det er at være der.</p><ul>
       <li>Filmer og klipper 15 film</li>
       <li>Tager billeder til siden og sociale medier</li>
-      <li>Videoen kommer på siden, når den er klippet</li>
+      <li>Leverer filmene til siden, når de er klippet</li>
     </ul></div>
   </div>
-</section>
+</div></section>
 
-<section class="slide vs">
-  
+<section class="slide"><div class="ind">
+
   <div class="vs-grid"><div>
-  <p class="oejen">Video · Anton, Map Media</p>
-  <h1 class="vh">Anton rejser ud til jeres projekter og filmer</h1>
-  <p class="lead">Han er en uge på stedet og filmer jeres egne frivillige og projekter. Så kan den, der overvejer at rejse, og forældrene se stedet, menneskerne og hverdagen, før de melder sig til.</p>
-  <div class="vtal">
+  <p class="oejen">Film · Anton, Map Media</p>
+  <h2>Anton filmer på et af dine steder</h2>
+  <p class="lead">Han filmer dine egne frivillige og projekter. Så kan den, der overvejer at rejse, og forældrene se stedet, menneskerne og hverdagen, før de melder sig til.</p>
+  <div class="sp sp3" style="gap:24px;margin-top:32px">
     <div><b>1 uge</b><span>på stedet, i marts eller april</span></div>
-    <div><b>15 film</b><span>og stillbilleder fra én tur</span></div>
-    <div><b>Rejsen er med</b><span>til ét sted, hvor Anton kan nå fem af jeres projekter. Vi vælger det sammen. Hans forslag er Cape Town</span></div>
+    <div><b>15 film</b><span>og billeder fra samme tur</span></div>
+    <div><b>Rejsen er med</b><span>til ét sted</span></div>
   </div>
+  <p class="note" style="margin-top:24px">Vi vælger stedet sammen. Antons forslag er Cape Town.</p>
   </div>
-  <img class="vs-foto" src="img/f60b34_Sk__rmbillede_2024_09_24_kl._11.28.22.png" alt="Frivillig med børn på børnehjemmet i Kenya"></div>
-</section>
+  <img class="vs-foto vs-top" src="img/f60b34_Sk__rmbillede_2024_09_24_kl._11.28.22.jpg" alt="Frivillig med børn på børnehjemmet i Kenya"></div>
+</div></section>
 
-<section class="slide">
+<section class="slide"><div class="ind">
+
   <p class="oejen">Det tror vi</p>
   <h2>Siden skal gøre tre ting</h2>
-  <div class="tre">
-    <div><b>Flere booker</b><span>Unge på sabbatår og studerende i praktik finder et projekt og holder pladsen med depositum.</span></div>
-    <div><b>Færre af de samme spørgsmål</b><span>Pris, bolig, mad, krav og ankomstdag står øverst på hvert projekt.</span></div>
-    <div><b>Forældrene ser trygheden</b><span>Dansk kontaktperson, lokal støtte døgnet rundt og kick-off kursus, uden at lede.</span></div>
+  <div class="sp sp3">
+    <div><b>Flere tilmelder sig</b><span>Unge på sabbatår og studerende i praktik finder et projekt, der passer til dem, og melder sig til.</span></div>
+    <div><b>Færre af de samme spørgsmål</b><span>Pris, bolig, krav og ankomstdag står øverst, når man åbner et projekt.</span></div>
+    <div><b>Forældrene ser trygheden</b><span>Det er nemt at finde den danske kontaktperson, den lokale støtte døgnet rundt og kick-off kurset.</span></div>
   </div>
-</section>
+</div></section>
 
-<section class="slide">
-  <p class="oejen">Skitsen</p>
+<section class="slide"><div class="ind">
+<p class="oejen">Skitsen</p>
   <h2>Se den selv</h2>
   <div class="fliser">
-    <a href="forside.html" target="_blank" rel="noopener" data-se="forside"><img src="billeder-af-skitsen/praes-forside.jpg" alt=""><b>Forsiden</b><span>Én søgning: hvor og hvad</span></a>
-    <a href="projekt.html?id=boernehjem-i-kenya" target="_blank" rel="noopener" data-se="projekt"><img src="billeder-af-skitsen/praes-projekt.jpg" alt=""><b>Et projekt</b><span>Alt vigtigt øverst, booking ved siden af</span></a>
-    <a href="tilmelding.html?p=boernehjem-i-kenya&amp;uger=4&amp;dato=2027-02-17" target="_blank" rel="noopener" data-se="booking"><img src="billeder-af-skitsen/praes-tilmelding.jpg" alt=""><b>Book din plads</b><span>Korte trin i stedet for 36 spørgsmål på én side</span></a>
-    <a href="praktik.html?fag=Sygeplejerske" target="_blank" rel="noopener" data-se="praktik"><img src="billeder-af-skitsen/praes-praktik.jpg" alt=""><b>Praktik</b><span>Vælg din uddannelse, se stederne</span></a>
+    <a href="forside.html" target="_blank" rel="noopener" data-se="forside" data-aabn="Åbn forsiden"><img src="billeder-af-skitsen/praes-forside.jpg?v=6" alt=""><b>Forsiden</b><span>Vælg hvor og hvad i én søgning</span></a>
+    <a href="projekt.html?id=boernehjem-i-kenya" target="_blank" rel="noopener" data-se="projekt" data-aabn="Åbn projektet"><img src="billeder-af-skitsen/praes-projekt.jpg?v=6" alt=""><b>Et projekt</b><span>Pris, bolig og krav står øverst</span></a>
+    <a href="tilmelding.html?p=boernehjem-i-kenya&amp;uger=4&amp;dato=2027-02-17" target="_blank" rel="noopener" data-se="booking" data-aabn="Åbn tilmeldingen"><img src="billeder-af-skitsen/praes-tilmelding.jpg?v=6" alt=""><b>Tilmelding</b><span>8 korte trin i stedet for 36 spørgsmål på én side</span></a>
+    <a href="praktik.html?fag=Sygeplejerske" target="_blank" rel="noopener" data-se="praktik" data-aabn="Åbn praktik"><img src="billeder-af-skitsen/praes-praktik.jpg?v=6" alt=""><b>Praktik</b><span>Vælg din uddannelse, og se stederne</span></a>
   </div>
-  <p class="se-status" aria-live="polite">Tryk på hver af dem. De åbner i en ny fane, så du kan komme tilbage hertil.</p>
-</section>
+  <p class="se-status" aria-live="polite">Tryk på hver af dem.</p>
+</div></section>
 
-<section class="slide">
-  
-  <p class="oejen">Før og efter · booking</p>
+<section class="slide"><div class="ind">
+
+  <p class="oejen">Før og efter · tilmelding</p>
   <h2>Samme oplysninger, højst 6 spørgsmål ad gangen</h2>
-  <div class="bk2">
-    <p class="bk-t">Spørgsmål på skærmen ad gangen</p>
-    <div class="bk2-r"><span class="bk2-n">I dag</span><div class="bk2-bar bk2-foer" style="width:80%" title="36 spørgsmål på én side"></div><b>36</b></div>
-    <div class="bk2-r"><span class="bk2-n">Ny side</span><div class="bk2-bar" style="width:13.3%" title="Højst 6 spørgsmål pr. trin"></div><b>højst 6</b></div>
-    <div class="bk2-trin" aria-label="8 korte trin med en linje, der viser hvor langt man er"><span class="f"></span><span class="f"></span><span class="f"></span><span class="nu"></span><span></span><span></span><span></span><span></span><small>8 korte trin, og man kan se, hvor langt man er</small></div>
-  </div>
-  <p class="sm-ny">Rejse og dato er udfyldt på forhånd fra projektet.</p>
-</section>
+  <p class="bk-t">Spørgsmål på skærmen ad gangen</p>
+  <div class="bk-r"><span class="bk-n">I dag</span><div class="bk-bar bk-foer" style="width:80%"></div><b>36</b></div>
+  <div class="bk-r"><span class="bk-n">Ny side</span><div class="bk-bar" style="width:13.3%"></div><b>højst 6</b></div>
+  <div class="bk-trin" aria-hidden="true"><span class="f"></span><span class="f"></span><span class="f"></span><span class="f"></span><span></span><span></span><span></span><span></span></div>
+  <p class="note" style="margin-top:0">8 korte trin, og man kan se, hvor langt man er. Rejse og dato er udfyldt på forhånd.</p>
+</div></section>
 
-<section class="slide">
-  
+<section class="slide"><div class="ind">
+
   
   <p class="oejen">Dit logo</p>
   <h2>Behold dit logo, eller gør det skarpere</h2>
-  <div class="lg">
+  <div class="sp sp2 lg">
     <div><small>Dit logo i dag</small>
       
       <img class="lg-stor" src="logo/gammelt-logo-film.png" alt="Logoet fra dine film">
-      <div class="lg-smaa"><img class="lg-ikon" src="logo/gammelt-fane-ikon.png" alt=""><span>Ikonet på Google og i fanen</span></div>
-      <p class="lg-dom">Sådan ser det ud i din film. På hjemmesiden har det en anden skrift, og på Google bliver ikonet sløret. Beholder du det, bruger vi den her udgave alle steder.</p></div>
+      <div class="lg-smaa"><img class="lg-ikon" src="logo/gammelt-fane-ikon.png" alt=""><span>Det lille ikon på Google og øverst i browseren</span></div>
+      <p>Sådan ser det ud i din film. På hjemmesiden har det en anden skrift, og på Google bliver ikonet sløret. Beholder du det, bruger vi den her udgave. På telefon er den uden de små ord, så navnet kan læses.</p></div>
     <div><small>Et forslag</small>
       <img class="lg-stor" src="logo/save-a-heart_vandret-med-undertekst_farve.svg" alt="Det nye logo med by committing yours">
-      <div class="lg-smaa"><img class="lg-ikon" src="logo/save-a-heart_maerke_farve.svg" alt=""><span>Ikonet på Google og i fanen</span></div>
-      <p class="lg-dom">Stadig to figurer og et hjerte, men tegnet enklere, så det er skarpt, også når det er lille. "By committing yours" er med, når logoet er stort.</p></div>
+      <div class="lg-smaa"><img class="lg-ikon" src="logo/save-a-heart_maerke_farve.svg" alt=""><span>Det lille ikon på Google og øverst i browseren</span></div>
+      <p>Stadig to figurer og et hjerte, men tegnet enklere, så det er skarpt, også når det er lille. "By committing yours" er med, når logoet er stort.</p></div>
   </div>
-  <p class="sm-ny">Du bestemmer. Er du glad for det, du har, bruger vi det på den nye side.</p>
-</section>
+  <p class="note">Du bestemmer. Er du glad for det, du har, bruger vi det på den nye side.</p>
+</div></section>
 
-<section class="slide">
+<section class="slide"><div class="ind">
+
   
   <p class="oejen">Google</p>
-  <h2>Alle 64 projekter kan findes på Google</h2>
+  <h2>Alle 64 projekter bliver meldt til Google</h2>
   <div class="fe">
-    <div class="fe-r"><p class="fe-t">I dag</p><p class="fe-dom nej">Af de 394 sider, Google kender, er 324 kalendersider med få ord. Ingen projekter.</p><div class="fe-bar" style="width:100%"><div class="fe-seg fe-kal" style="flex:324" title="324 kalendersider med 5-11 ord"></div><div class="fe-seg fe-ber" style="flex:47" title="47 rejseberetninger og nyheder"></div><div class="fe-seg fe-and" style="flex:23" title="23 andre: 15 landesider, forside, FAQ, om os, testsider"></div><div class="fe-hul" style="flex:64" title="0 projekter">0</div></div>
-      <div class="fe-lab"><span><i class="fe-kal"></i><b>324</b> kalendersider med få ord</span><span><i class="fe-ber"></i><b>47</b> rejseberetninger og nyheder</span><span><i class="fe-and"></i><b>23</b> andre sider, fx lande og spørgsmål</span><span class="fe-0"><b>0</b> projekter</span></div></div>
-    <div class="fe-r"><p class="fe-t">Ny side</p><p class="fe-dom">Hvert projekt får sin egen side, og rejseberetningerne flytter med.</p><div class="fe-bar" style="width:25.3%"><div class="fe-seg fe-proj" style="flex:64" title="64 projektsider"></div><div class="fe-seg fe-fast" style="flex:5" title="5 faste sider"></div><div class="fe-seg fe-ber" style="flex:47" title="47 rejseberetninger og nyheder flytter med"></div></div>
-      <div class="fe-lab"><span><i class="fe-proj"></i><b>64</b> projekter</span><span><i class="fe-fast"></i><b>5</b> faste sider, fx praktik</span><span><i class="fe-ber"></i><b>47</b> rejseberetninger og nyheder</span></div></div>
+    <div><p class="fe-t">I dag</p><p class="fe-dom">Din side giver Google en liste med 394 sider. Ingen af dem er projekter.</p><div class="fe-bar" aria-hidden="true"><div class="fe-seg fe-kal" style="flex:324"></div><div class="fe-seg fe-ber" style="flex:47"></div><div class="fe-seg fe-and" style="flex:23"></div></div>
+      <div class="fe-lab"><span><i class="fe-kal"></i><b>324</b> kalendersider med få ord</span><span><i class="fe-ber"></i><b>47</b> rejseberetninger og nyheder</span><span><i class="fe-and"></i><b>23</b> andre sider</span></div></div>
+    <div><p class="fe-t">Ny side</p><p class="fe-dom">Alle projekter og alle rejseberetninger kommer på listen.</p><div class="fe-bar" aria-hidden="true" style="width:88%"><div class="fe-seg fe-proj" style="flex:64"></div><div class="fe-seg fe-ber" style="flex:278"></div><div class="fe-seg fe-and" style="flex:5"></div></div>
+      <div class="fe-lab"><span><i class="fe-proj"></i><b>64</b> projekter</span><span><i class="fe-ber"></i><b>278</b> rejseberetninger og nyheder</span><span><i class="fe-and"></i><b>5</b> andre sider, fx praktik</span></div></div>
   </div>
-  <p class="sm-ny">Søger nogen på fx "frivilligt arbejde i Kenya", kan Google vise jeres side om netop det projekt.</p>
-</section>
+  <p class="note" style="margin-top:28px">Listen hjælper Google med at finde siderne og se, når de bliver ændret.</p>
+</div></section>
 
-<section class="slide">
+<section class="slide"><div class="ind">
+
   <p class="oejen">Google</p>
-  <h2>I mister ikke jeres plads på Google</h2>
-  <p class="lead">Når man skifter hjemmeside, kan gamle links holde op med at virke, og så kan man miste sin plads på Google. Det sørger jeg for, at I ikke gør.</p>
-  <div class="tre">
-    <div><b>64</b><span>projekter har samme link som i dag</span></div>
-    <div><b>368</b><span>gamle links sender automatisk folk videre til den rigtige nye side</span></div>
-    <div><b>302</b><span>gamle sider, mest rejseberetninger, får en ny side, før vi går i luften</span></div>
+  <h2>Dine gamle links bliver ved med at virke</h2>
+  <p class="lead">Når man skifter hjemmeside, kan gamle links holde op med at virke. Derfor har Oscar gået alle dine links igennem.</p>
+  <div class="sp sp3">
+    <div><b class="tal">64</b><span>projekter har samme link som i dag</span></div>
+    <div><b class="tal">368</b><span>gamle links sender automatisk folk videre til den rigtige nye side</span></div>
+    <div><b class="tal">302</b><span>gamle sider, mest rejseberetninger, får en ny side, før vi går i luften</span></div>
   </div>
-  <div><a class="kn" href="seo.html">Se hele listen over links</a></div>
-</section>
+  <p class="note">Din placering på Google kan svinge lidt de første uger. Oscar holder øje med den.<br><a href="seo.html" target="_blank" rel="noopener">Se hele listen over links</a></p>
+</div></section>
 
-<section class="slide">
-  
-  <p class="oejen">Video · Anton, Map Media</p>
+<section class="slide"><div class="ind">
+
+  <p class="oejen">Film · Anton, Map Media</p>
   <h2>15 film og billeder fra én tur</h2>
-  <div class="med fire">
-    <div><b>1 film til forsiden</b><span>Det første, man ser. Viser på få sekunder, hvad Save a Heart laver.</span></div>
-    <div><b>1 film om Save a Heart</b><span>Hvem I er, og hvorfor man trygt kan rejse med jer.</span></div>
-    <div><b>5 film om projekter</b><span>Fem projekter får hver sin film, som ligger på siden om netop det projekt.</span></div>
-    <div><b>8 korte film til Instagram og Facebook</b><span>De fanger folk og sender dem videre til siden.</span></div>
+  <p class="film-kilde"><a href="https://mapmedia.dk/" target="_blank" rel="noopener">Se film, Anton har lavet</a></p>
+  <div class="sp sp3">
+    <div><b>2 film til forsiden</b><span>Én, der fanger på få sekunder, og én om dig og Save a Heart</span></div>
+    <div><b>5 film om at være afsted</b><span>Hvordan er stedet, menneskerne og hverdagen?</span></div>
+    <div><b>8 korte film</b><span>Til Instagram og Facebook, så folk finder siden</span></div>
   </div>
-  <p class="sm-ny">Rejsen er med i prisen. Den går til ét sted, hvor Anton kan nå fem af jeres projekter. Vi vælger stedet sammen, og hans forslag er Cape Town. Han filmer i marts og april.</p>
-</section>
+  <p class="note">Anton filmer i én uge ét sted. Hvad filmene skal handle om, aftaler vi sammen, når stedet er valgt.</p>
+</div></section>
 
-<section class="slide">
-  
-  <p class="oejen">Det er med i prisen</p>
-  <h2>Mere end en ny side</h2>
-  <div class="med">
-    <div><b>Flytning uden at miste noget</b><span>Din mail røres ikke. Alle 738 gamle links sender folk videre, og Google får besked.</span></div>
-    <div><b>Bliv fundet på Google</b><span>Alle 64 projekter og praktik kommer på listen til Google, med de ord folk søger på.</span></div>
-    <div><b>12 måneder efter siden går i luften</b><span>Fejl rettes uden beregning. Jeg holder siden kørende, tager sikkerhedskopi og opdaterer. Derefter betales det for 1 år ad gangen.</span></div>
-    <div><b>Du ejer det hele</b><span>Domæne, kode, tekster, billeder og video. Du har adgang til alt.</span></div>
-    <div><b>Du kan selv rette</b><span>Projekter, priser og datoer. Jeg viser dig hvordan.</span></div>
-    <div><b>Det, loven kræver</b><span>Boksen om cookies, en tekst om, hvordan I passer på oplysninger om folk, og en aftale om de oplysninger, hvis du vælger bookingsystemet.</span></div>
+<section class="slide"><div class="ind">
+
+  <p class="oejen">Det er også med i prisen</p>
+  <h2>Flytning, hjælp og drift det første år</h2>
+  <div class="sp sp3">
+    <div><b>Du mister ikke noget</b><span>Din mail bliver ikke rørt, og de gamle links virker stadig.</span></div>
+    <div><b>Klar til Google</b><span>Alle 64 projekter og praktik kommer på listen til Google, med de ord, folk søger på.</span></div>
+    <div><b>12 måneders hjælp</b><span>Fejl bliver rettet uden beregning. Siden bliver holdt kørende, opdateret og kopieret. Derefter betaler du for 1 år ad gangen.</span></div>
+    <div><b>Du ejer det hele</b><span>Webadressen, hele siden, tekster, billeder og film. Du har adgang til alt.</span></div>
+    <div><b>Du kan selv rette</b><span>Projekter, priser og datoer. Oscar viser dig hvordan.</span></div>
+    <div><b>Det, loven kræver</b><span>Boksen om cookies, en side om, hvordan du passer på folks oplysninger, og en aftale om dem, hvis du vælger bookingsystemet.</span></div>
   </div>
-  <p class="sm-ny">Video og rejsen til optagelserne er med. Bookingsystemet kan vælges til.</p>
-</section>
+</div></section>
 
-<section class="slide">
-  
-  <p class="oejen">Så du kan sove roligt</p>
-  <h2>Det tager jeg ansvaret for</h2>
-  <div class="med fire">
-    <div><b>Bookingerne stopper ikke</b><span>Den gamle side kører, til den nye er testet med rigtige tilmeldinger. Går noget galt ved skiftet, skifter jeg tilbage samme dag.</span></div>
-    <div><b>Intet går live uden dit ja</b><span>Siden lover kun det, du selv har skrevet om rejserne. Du godkender ordene.</span></div>
-    <div><b>Én fast kontakt</b><span>Jeg sidder på samme kontor som dig. Er jeg ude at spille, svarer jeg på mail og telefon. Svartiden står i aftalen.</span></div>
-    <div><b>Dine data</b><span>Jeres mail og webadresse bliver, hvor de er. Oplysningerne fra bookingen passer vi på efter en skriftlig aftale.</span></div>
+<section class="slide"><div class="ind">
+
+  <p class="oejen">Hjemmesiden · Oscar</p>
+  <h2>Det tager Oscar ansvaret for</h2>
+  <div class="sp sp2">
+    <div><b>Tilmeldingerne stopper ikke</b><span>Den gamle side kører, til den nye er testet med rigtige tilmeldinger. Går noget galt, skifter Oscar tilbage samme dag.</span></div>
+    <div><b>Intet kommer på uden dit ja</b><span>Siden bygger på det, du selv har skrevet om rejserne. Du godkender ordene, før siden går i luften.</span></div>
+    <div><b>Én fast kontakt</b><span>Oscar sidder på samme kontor som dig. Er han ude at spille, svarer han på mail og telefon. Svartiden står i aftalen.</span></div>
+    <div><b>Dine oplysninger</b><span>Din mail og webadresse bliver, hvor de er. Vi passer på oplysningerne fra tilmeldingen efter en skriftlig aftale.</span></div>
   </div>
-</section>
+</div></section>
 
-<section class="slide">
-  <p class="oejen">Tidslinje</p>
+<section class="slide"><div class="ind">
+<p class="oejen">Tidslinje</p>
   <h2>Klar i midten af april</h2>
-  <ol class="tid">
-    <li><small>December</small><b>Tilbud og ja</b><span>Du siger ja til tilbuddet.</span></li>
-    <li class="hun"><small>Januar og februar</small><b>Dine svar</b><span>Spørgsmålene her, adgang til jeres webadresse og Google, og dit ja til ordene på siden. Jeg gennemgår din booking med dig på et videomøde.</span></li>
-    <li class="os"><small>Marts</small><b>Jeg bygger</b><span>Fokuseret arbejde på siden. Anton optager videoen i marts og april.</span></li>
-    <li class="hun"><small>1. til 14. april</small><b>Du tester</b><span>Du prøver siden og booker en rejse. Jeg retter.</span></li>
-    <li class="ud"><small>Torsdag 15. april</small><b>Siden går i luften</b><span>De gamle links sender folk videre, og jeg holder øje med Google de første uger. Videoen kommer på, når den er klippet.</span></li>
+  <ol class="sp sp5">
+    <li><small>December</small><b>Du siger ja</b><span>Vi aftaler det hele på skrift.</span></li>
+    <li><small>Januar og februar</small><b>Du svarer</b><span>Du svarer på spørgsmålene her og godkender ordene. På et videomøde ser vi på, hvordan du klarer tilmeldinger i dag.</span></li>
+    <li><small>Marts</small><b>Oscar bygger</b><span>Hele måneden går til din side. Anton filmer en uge i marts eller april.</span></li>
+    <li><small>1. til 14. april</small><b>Du tester</b><span>Du prøver siden og melder dig til en rejse. Oscar retter.</span></li>
+    <li class="ud"><small>Torsdag 15. april 2027</small><b>Siden går i luften</b><span>Oscar holder øje med Google de første uger. Filmene kommer på, når de er klippet.</span></li>
   </ol>
-</section>
+</div></section>
 
-<section class="slide">
+<section class="slide"><div class="ind">
+
   
   <p class="oejen">Prisen</p>
-  <h2>Én pris for det hele</h2>
-  <div class="pris-tal"><b>185.000 kr.</b><span>ekskl. moms<br>231.250 kr. med moms</span></div>
-  <div class="pris-k">
-    <div>
-      <h3>Med i prisen</h3>
+  <h2>Én pris for side og film</h2>
+  <div class="pris"><b class="tal">185.000 kr.</b><span>ekskl. moms<br>231.250 kr. med moms</span></div>
+  <div class="sp sp2" style="margin-top:32px">
+    <div><h3>Med i prisen</h3>
       <ul>
-        <li>Ny hjemmeside og flytning fra den gamle</li>
-        <li>Sørger for, at I kan findes på Google</li>
-        <li>Video: 15 film og stillbilleder fra én uge ude, rejsen er med</li>
-        <li>12 måneders hjælp, drift og sikkerhedskopi</li>
-        <li>En kort brandguide: logo, farver, skrifter og sprog</li>
-      </ul>
-    </div>
-    <div class="ikke">
-      <h3>Betales for sig</h3>
+        <li>Ny hjemmeside med alle 64 projekter</li>
+        <li>Tilmelding i 8 korte trin</li>
+        <li>15 film og billeder fra en uges rejse, rejsen er med</li>
+        <li>Flytning, 12 måneders hjælp og drift</li>
+        <li>En kort guide til logo, farver, skrift og sprog</li>
+      </ul></div>
+    <div><h3>Betales for sig</h3>
       <ul>
-        <li>Bookingsystem: fast pris efter vores videomøde i januar</li>
+        <li>Bookingsystem, der samler og styrer tilmeldingerne bagefter: du får en fast pris efter vores videomøde</li>
         <li>Drift efter det første år, 1 år ad gangen</li>
-      </ul>
-    </div>
+      </ul></div>
   </div>
-</section>
+</div></section>
 
-<section class="slide">
-  <p class="oejen">Det skal jeg bruge fra dig</p>
-  <h2>Spørgsmål til dig</h2>
-  <div class="to">
-    <div><h3>Bookingen</h3><ul>
+<section class="slide"><div class="ind">
+<p class="oejen">Det skal vi bruge fra dig</p>
+  <h2>10 spørgsmål, kun du kan svare på</h2>
+  <div class="sp sp2">
+    <div><h3>Tilmelding og praktik</h3><ul>
       <li>Hvad skal dine partnere bruge for at godkende en tilmelding?</li>
       <li>Bruger du køn til at fordele værelser?</li>
-      <li>Har du rejsende, der bor i udlandet (postnummer)?</li>
-      <li>Skal man kunne betale på siden, eller kun tilmelde sig?</li>
+      <li>Har du rejsende, der bor i udlandet?</li>
+      <li>Skal man kunne betale på siden eller kun tilmelde sig?</li>
+      <li>Kan man tage praktik på alle projekter eller kun på de 21?</li>
+      <li>2 praktiksteder nævner ingen uddannelse. Hvem kan komme?</li>
     </ul></div>
-    <div><h3>Praktik og tekster</h3><ul>
+    <div><h3>Logo og tekster</h3><ul>
       <li>Vil du beholde dit logo, eller skal vi bruge forslaget?</li>
-      <li>Ghana og Zambia mangler i listen over lande på din side i dag. Skal de med?</li>
-      <li>Kan man tage praktik på alle projekter eller kun på de 20?</li>
-      <li>4 praktiksteder nævner ingen uddannelse. Hvem kan komme?</li>
-      <li>Ordene i boksene "Det er med i prisen" er vores. Er de rigtige?</li>
-      <li>Hvad betaler du MCB om året for den nuværende side?</li>
+      <li>Ghana og Zambia har projekter, men mangler i listen over lande på din side i dag. Skal de stadig med?</li>
+      <li>På projekterne har vi gjort din liste over, hvad der er med i prisen, kortere. Er ordene rigtige?</li>
+      <li>Hvad betaler du om året for den side, du har nu?</li>
     </ul></div>
   </div>
-</section>
+</div></section>
 
-<section class="slide stor slut">
-  <div class="slut-kort"><div class="slut-tekst">
+<section class="slide slut"><div class="ind">
+<div class="slut-kort"><div class="slut-tekst">
   <p class="oejen">Næste skridt</p>
-  <h1>Hvad skal der til, før det giver mening for dig?</h1>
+  <h2>Hvad skal der til, før det giver mening for dig?</h2>
   <p class="lead">Svar på mailen, så tager vi den derfra.</p>
   </div>
   <img src="img/220637_IMG_2514_e1459270349593.jpg" alt="Mathilde med et af børnene i Uganda"></div>
-</section>
+</div></section>
 
 <div class="nav"><span id="nr"></span><button id="tilbage" aria-label="Forrige slide">‹</button><button id="frem" aria-label="Næste slide">›</button><button id="fuld" title="Tast F">Fuld skærm</button></div>
-<img class="logo" id="logo" src="logo/save-a-heart_vandret_farve.svg" alt="Save a Heart">
+<picture><source media="(max-width:700px)" srcset="logo/save-a-heart_eget_lille.png"><img class="logo" id="logo" src="logo/save-a-heart_eget_farve.png" alt="Save a Heart"></picture>
 
-<script src="js/data.js"></script><script src="js/side.js?v=28"></script>
+<script src="js/data.js?v=4"></script><script src="js/linjeskift.js?v=4"></script><script src="js/side.js?v=31"></script>
 <script>
-
-(() => {
-  const DEL = {Afrika:['Tanzania','Sydafrika','Zimbabwe','Uganda','Ghana','Kenya','Zambia'], Asien:['Cambodja','Nepal','Vietnam','Thailand','Sri Lanka'], Sydamerika:['Peru','Ecuador']};
-  const {HVAD, iOmr} = window.SAHU, P = window.SAH.projekter, $ = id => document.getElementById(id), v = {del: 'Afrika', land: 'Sydafrika', hvad: ''};
-  const knap = (k, t, n) => `<button type="button" data-k="${k}" data-v="${t}" aria-pressed="${v[k] === t}">${t}<span>${n}</span></button>`;
-  function tegn(){
-    const iDel = P.filter(p => DEL[v.del].includes(p.land)), iLand = v.land ? iDel.filter(p => p.land === v.land) : iDel;
-    const om = {}; Object.keys(HVAD).forEach(h => { const n = iLand.filter(p => iOmr(p, h)).length; if (n) om[h] = n; }); 
-    if (v.hvad && !om[v.hvad]) v.hvad = '';
-    const n = v.hvad ? om[v.hvad] : iLand.length;
-    $('v-del').innerHTML = Object.keys(DEL).map(d => knap('del', d, P.filter(p => DEL[d].includes(p.land)).length)).join('');
-    $('v-land').innerHTML = DEL[v.del].map(l => knap('land', l, P.filter(p => p.land === l).length)).join('');
-    $('v-hvad').innerHTML = Object.keys(om).map(o => knap('hvad', o, om[o])).join('');
-    const u = new URLSearchParams({land: v.land || v.del}); if (v.hvad) u.set('omr', v.hvad);
-    $('v-svar').innerHTML = `<b>${n} ${n === 1 ? 'projekt' : 'projekter'}</b> i ${v.land || v.del}${v.hvad ? ', ' + v.hvad.toLowerCase() : ''}. <a href="projekter.html?${u}" target="_blank" rel="noopener">Se dem i skitsen</a>`;
-  }
-  $('vaelg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const {k, v: t} = b.dataset;
-    v[k] = v[k] === t && k !== 'del' ? '' : t; if (k === 'del') { v.land = ''; v.hvad = ''; }
-    tegn(); const ny = $('vaelg').querySelector(`[data-k="${k}"][data-v="${t}"]`); if (ny) ny.focus({preventScroll: true}); });
-  tegn();
-})();
-const S = [...document.querySelectorAll('.slide')], logo = document.getElementById('logo');
+const S = [...document.querySelectorAll('.slide')];
 let i = Math.min(Math.max(parseInt(location.hash.slice(1)) - 1 || 0, 0), S.length - 1);
 function vis(){
   S.forEach((s, k) => s.classList.toggle('nu', k === i));
   document.getElementById('nr').textContent = (i + 1) + ' / ' + S.length;
-  logo.src = S[i].classList.contains('titel') ? 'logo/save-a-heart_vandret_hvid-orange.svg' : 'logo/save-a-heart_vandret_farve.svg';
-  document.body.classList.toggle('moerk', S[i].classList.contains('titel'));
+  S[i].scrollTop = 0;
   history.replaceState(null, '', '#' + (i + 1));
 }
 const gaa = d => { i = Math.min(Math.max(i + d, 0), S.length - 1); vis(); };
@@ -508,21 +425,29 @@ const fuld = () => document.fullscreenElement ? document.exitFullscreen() : docu
 document.getElementById('fuld').onclick = fuld;
 addEventListener('keydown', e => { if (e.key === ' ' && e.target.closest('button,a')) return; if (e.key === 'f' || e.key === 'F') fuld(); if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); gaa(1); } if (['ArrowLeft', 'PageUp'].includes(e.key)) gaa(-1); });
 
-let x0 = null;
-addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
-addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) gaa(dx < 0 ? 1 : -1); x0 = null; });
+let x0 = null, y0 = 0; 
+addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
+addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; const dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) gaa(dx < 0 ? 1 : -1); x0 = null; });
 
 (function(){
   const N='sah-set', kort=[...document.querySelectorAll('.fliser a[data-se]')], st=document.querySelector('.se-status');
   const hent=()=>{try{return JSON.parse(localStorage.getItem(N)||'[]')}catch(e){return []}};
   const HAK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
   kort.forEach(a=>{const b=document.createElement('span');b.className='fl-b';const im=a.querySelector('img');im.before(b);b.append(im);b.insertAdjacentHTML('beforeend','<span class="fl-v">'+HAK+'</span>');a.insertAdjacentHTML('beforeend','<span class="fl-k"></span>')});
-  function opdater(){const set=hent();let n=0;kort.forEach(a=>{const ja=set.includes(a.dataset.se);a.classList.toggle('er-set',ja);a.querySelector('.fl-k').textContent=ja?'Set. Åbn igen':'Åbn';if(ja)n++});
-    if(!st)return; st.innerHTML=n===0?'Tryk på hver af dem. De åbner i en ny fane, så du kan komme tilbage hertil.':n<kort.length?'<b>'+n+' af '+kort.length+' set.</b> Tryk på de andre for at se dem.':'<b>Du har set alle '+kort.length+'.</b>';}
+  function opdater(){const set=hent();let n=0;kort.forEach(a=>{const ja=set.includes(a.dataset.se);a.classList.toggle('er-set',ja);a.querySelector('.fl-k').textContent=ja?'Set. Åbn igen':a.dataset.aabn;if(ja)n++});
+    if(!st)return; st.innerHTML=n===0?'Tryk på hver af dem. De åbner for sig, så du kan komme tilbage hertil.':n<kort.length?'<b>'+n+' af '+kort.length+' set.</b> Tryk på de andre for at se dem.':'<b>Du har set alle '+kort.length+'.</b>';}
   kort.forEach(a=>a.addEventListener('click',()=>{const set=hent();if(!set.includes(a.dataset.se)){set.push(a.dataset.se);try{localStorage.setItem(N,JSON.stringify(set))}catch(e){}}opdater()}));
   addEventListener('focus',opdater);opdater();
 })();
 
+
+function passer(){
+  const I = S.map(s => s.firstElementChild); I.forEach(e => e.style.zoom = ''); document.documentElement.style.removeProperty('--kant'); if (innerWidth <= 900) return;
+  const h = Math.max(...S.map(s => { const foer = s.style.cssText; s.style.cssText = 'display:block;visibility:hidden;animation:none'; const x = s.firstElementChild.getBoundingClientRect().height; s.style.cssText = foer; return x; }));
+  const z = Math.max(.85, Math.min((innerHeight - 200) / h, innerWidth * .84 / 1150, 1.6)); I.forEach(e => e.style.zoom = z); document.documentElement.style.setProperty('--kant', Math.round(Math.max(innerWidth * .08, (innerWidth - 1150 * z) / 2)) + 'px');
+}
+if (location.search.includes('pdf')) document.body.classList.add('pdf');
+addEventListener('resize', passer); document.fonts.ready.then(passer); addEventListener('load', passer); passer();
 vis();
 </script>
 </body>
