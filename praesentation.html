@@ -48,6 +48,8 @@ h1{font-size:var(--xl)}h2{font-size:var(--l)}h3{font-size:var(--m)}
 .har-l b{display:inline-block;width:32px;font:500 var(--b) Gabarito;color:var(--blomme)}
 /* Vælg lidt ad gangen */
 .vaelg{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px}.vaelg h3{margin:0}.vaelg p{margin:4px 0 16px;color:var(--svag)}.rul{height:var(--rul-h,360px);overflow-y:auto;scrollbar-width:none;border:1px solid var(--linje);border-radius:12px;background:#fff}.rul::-webkit-scrollbar{display:none}.rul img{display:block;width:100%}
+/* To billeder ved siden af hinanden: i dag og ny side */
+.vaelg.to{grid-template-columns:1fr 1fr}.trin-b{height:var(--rul-h,360px)}.trin-b img{display:block;max-width:100%;max-height:100%;border:1px solid var(--linje);border-radius:12px}.vindue{display:block;width:100%;border:1px solid var(--linje);border-radius:12px}
 .vaelg i,.bid i{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:var(--fersken);color:var(--blomme);font:500 var(--s) Gabarito}
 /* Fem små opgaver */
 .bid{margin-top:28px;background:#fff;border-radius:16px;padding:8px 24px;box-shadow:var(--skygge)}
@@ -68,22 +70,12 @@ h1{font-size:var(--xl)}h2{font-size:var(--l)}h3{font-size:var(--m)}
 .fliser span{display:block;padding:0 16px 16px;color:var(--svag);font-size:var(--s);line-height:1.4}
 .fliser .fl-k{margin:auto 16px 16px;padding:0 8px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--blomme);color:#fff;font-weight:600}
 /* Før og efter */
-.bk-t{margin:40px 0 0;color:var(--svag)}
-.bk-r{display:flex;align-items:center;gap:16px;margin-top:16px}.bk-n{width:96px;flex:none;color:var(--svag)}
-.bk-bar{height:56px;border-radius:6px;background:var(--blomme);flex:none}.bk-foer{background:var(--graa)}
-.bk-r b{font:500 var(--m) Gabarito;white-space:nowrap}
-.bk-trin{display:flex;gap:6px;margin:40px 0 12px}.bk-trin span{width:56px;height:8px;border-radius:6px;background:var(--linje)}.bk-trin .f{background:var(--blomme)}
 /* Google */
-.fe{margin-top:32px;display:grid;gap:32px}.fe-t{margin:0;color:var(--svag)}.fe-dom{margin:0 0 12px;font:500 var(--m)/1.25 Gabarito;color:var(--tekst)}
-.fe-bar{display:flex;gap:3px;height:44px}.fe-seg{border-radius:6px}
-.fe-kal{background:#fff;border:2px dashed var(--svag)}.fe-and{background:var(--linje)}.fe-ber{background:var(--lilla)}.fe-proj{background:var(--blomme)}
-.fe-lab{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:12px;color:var(--svag)}
-.fe-lab i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px}.fe-lab b{color:var(--tekst)}
 /* Google-resultat */
 .gs{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px}.gs>div{display:flex;flex-direction:column}.gs h3{margin:0 0 16px}
 .gs-r{flex:1;background:#fff;border:1px solid var(--linje);border-radius:12px;padding:24px}.gs p{margin:0}
 .gs-a{display:flex;align-items:center;gap:12px;line-height:1.3}.gs-a img{width:32px;height:32px}.gs-a small{display:block;font-size:var(--s);color:var(--svag)}
-.gs .gs-t{margin:16px 0 8px;font:500 var(--m)/1.25 Gabarito;color:var(--blomme)}.gs-b{color:var(--svag)}.gs .gs-n{margin-top:16px;color:var(--svag)}
+.gs .gs-t{margin:16px 0 8px;font:500 var(--m)/1.25 Gabarito;color:var(--blomme)}.gs-b{color:var(--svag)}
 /* Logo */
 .lg-stor{display:block;width:372px;height:118px;max-width:100%;object-fit:contain;object-position:left}
 .lg-smaa{display:flex;align-items:center;gap:12px;margin:20px 0 16px;color:var(--svag)}.lg-ikon{width:28px;height:28px;object-fit:contain}
@@ -112,10 +104,10 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:84px;backgroun
 .sp3,.sp5,.har-l{grid-template-columns:1fr 1fr}.sp{gap:24px;margin-top:28px}
 .har{display:grid;grid-template-columns:1fr 1fr}
 .fliser{grid-template-columns:1fr 1fr}
-.vaelg{grid-template-columns:1fr;gap:32px}.gs{grid-template-columns:minmax(0,1fr)}.gs-a small span{white-space:nowrap}
+.vaelg,.vaelg.to{grid-template-columns:1fr;gap:32px}.trin-b{height:auto}.gs{grid-template-columns:minmax(0,1fr)}.gs-a small span{white-space:nowrap}
 .bid{padding:4px 16px}.bid>.bid-h{display:none}.bid>.bid-h+div{border-top:0}.bid>div{grid-template-columns:1fr;gap:6px}
 .bid>div span:nth-child(2):before{content:"Vi: "}.bid>div span:nth-child(3):before{content:"Du: "}.bid>div span:before{color:var(--svag)}
-.bk-r{flex-wrap:wrap;gap:4px 12px}.bk-n{width:100%}.bk-trin span{flex:1 1 0;width:auto}
+
 .slut-kort{grid-template-columns:1fr;height:auto}.slut-kort img{aspect-ratio:4/3;height:auto;order:-1}.slut-tekst{padding:24px}
 }
 @media (max-width:600px){.sp2,.sp3,.sp5,.har-l{grid-template-columns:minmax(0,1fr)}.lg-stor{width:300px;height:96px}}
@@ -240,13 +232,12 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:84px;backgroun
 
 <section class="slide"><div class="ind">
 
-  <p class="oejen">Før og efter · tilmelding</p>
+  <p class="oejen">Tilmelding</p>
   <h2>Samme oplysninger, højst 6 spørgsmål ad gangen</h2>
-  <p class="bk-t">Spørgsmål på skærmen ad gangen</p>
-  <div class="bk-r"><span class="bk-n">I dag</span><div class="bk-bar bk-foer" style="width:80%"></div><b>36</b></div>
-  <div class="bk-r"><span class="bk-n">Ny side</span><div class="bk-bar" style="width:13.3%"></div><b>højst 6</b></div>
-  <div class="bk-trin" aria-hidden="true"><span class="f"></span><span class="f"></span><span class="f"></span><span class="f"></span><span></span><span></span><span></span><span></span></div>
-  <p class="note" style="margin-top:0">8 korte trin, og man kan se, hvor langt man er. Rejse og dato er udfyldt på forhånd.</p>
+  <div class="vaelg to">
+    <div><h3>I dag</h3><p>36 spørgsmål på én lang side</p><div class="rul" tabindex="0" role="region" aria-label="Din tilmelding i dag"><img src="billeder-af-skitsen/foer-formular.jpg" alt="Din formular Bestil rejse i dag: alle spørgsmål på én lang side"></div></div>
+    <div><h3>Ny side</h3><p>8 korte trin, her er nummer 2</p><div class="trin-b"><img src="billeder-af-skitsen/ny-trin.jpg" alt="Trin 2 af 8, Om dig: fulde navn, fødselsdato og køn"></div></div>
+  </div>
 </div></section>
 
 <section class="slide"><div class="ind">
@@ -270,45 +261,30 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:84px;backgroun
 
 <section class="slide"><div class="ind">
 
-  
-  
+
   <p class="oejen">Google</p>
   <h2>Alle 64 projekter bliver meldt til Google</h2>
-  <div class="fe">
-    <div><p class="fe-t">I dag</p><p class="fe-dom">Din side giver Google en liste med 394 sider. 324 af dem er næsten tomme, og ingen er projekter.</p><div class="fe-bar" aria-hidden="true"><div class="fe-seg fe-kal" style="flex:324"></div><div class="fe-seg fe-ber" style="flex:47"></div><div class="fe-seg fe-and" style="flex:23"></div></div>
-      <div class="fe-lab"><span><i class="fe-kal"></i><b>324</b> næsten tomme sider. Der står kun en dato og et navn, fx <span class="nb" style="display:inline">“23. december 2026, Vietnam”</span></span><span><i class="fe-ber"></i><b>47</b> rejseberetninger og nyheder</span><span><i class="fe-and"></i><b>23</b> andre sider</span></div></div>
-    <div><p class="fe-t">Ny side</p><p class="fe-dom">Alle projekter og rejseberetninger kommer på listen. De tomme sider gør ikke.</p><div class="fe-bar" aria-hidden="true" style="width:88%"><div class="fe-seg fe-proj" style="flex:64"></div><div class="fe-seg fe-ber" style="flex:278"></div><div class="fe-seg fe-and" style="flex:5"></div></div>
-      <div class="fe-lab"><span><i class="fe-proj"></i><b>64</b> projekter</span><span><i class="fe-ber"></i><b>278</b> rejseberetninger og nyheder</span><span><i class="fe-and"></i><b>5</b> andre sider, fx praktik</span></div></div>
-  </div>
-  <p class="note" style="margin-top:28px">Listen hjælper Google med at finde siderne og se, når de bliver ændret. Talt 10. december 2026.</p>
-</div></section>
-
-<section class="slide"><div class="ind">
-
-  <p class="oejen">Google</p>
-  <h2>Sådan kan det se ud på Google</h2>
+  <p class="lead">I dag giver din side Google en liste med 394 sider. 324 af dem er næsten tomme, og ingen er projekter.</p>
   <div class="gs">
-    <div><h3>En af de tomme sider i dag</h3>
-      <div class="gs-r"><p class="gs-a"><img src="logo/save-a-heart_fane.png" alt=""><span>Save a Heart<small>saveaheart.dk <span>› mcalendar › 273794</span></small></span></p><p class="gs-t">Vietnam</p><p class="gs-b">23. december 2026</p></div>
-      <p class="gs-n">Man kan ikke se, hvad siden handler om.</p></div>
-    <div><h3>Et projekt på den nye side</h3>
-      <div class="gs-r"><p class="gs-a"><img src="logo/save-a-heart_fane.png" alt=""><span>Save a Heart<small>saveaheart.dk <span>› boernehjem-i-kenya</span></small></span></p><p class="gs-t">Børnehjem i Kenya <span class="nb">| Save a Heart</span></p><p class="gs-b">Børnehjem i Kenya: læs om arbejdet, boligen, prisen og de mulige ankomstdage, og book din plads.</p></div>
-      <p class="gs-n">Man kan se stedet, og hvad man kan læse om.</p></div>
+    <div><h3>I dag: en af de 324 næsten tomme sider</h3>
+      <div class="gs-r"><p class="gs-a"><img src="logo/save-a-heart_fane.png" alt=""><span>Save a Heart<small>saveaheart.dk <span>› mcalendar › 273794</span></small></span></p><p class="gs-t">Vietnam</p><p class="gs-b">23. december 2026</p></div></div>
+    <div><h3>Ny side: et af dine 64 projekter</h3>
+      <div class="gs-r"><p class="gs-a"><img src="logo/save-a-heart_fane.png" alt=""><span>Save a Heart<small>saveaheart.dk <span>› boernehjem-i-kenya</span></small></span></p><p class="gs-t">Børnehjem i Kenya <span class="nb">| Save a Heart</span></p><p class="gs-b">Børnehjem i Kenya: læs om arbejdet, boligen, prisen og de mulige ankomstdage, og book din plads.</p></div></div>
   </div>
-  <p class="note">Det er et eksempel, for Google vælger selv, hvilken tekst der bliver vist. Dine projekter kan også findes i dag, men de står ikke på listen.</p>
+  <p class="note">Det er et eksempel, for Google vælger selv, hvilken tekst der bliver vist. Dine projekter kan også findes i dag, men de står ikke på listen. Talt 10. december 2026.</p>
 </div></section>
 
 <section class="slide"><div class="ind">
 
+  
   <p class="oejen">Google</p>
   <h2>Dine gamle links bliver ved med at virke</h2>
-  <p class="lead">Når man skifter hjemmeside, kan gamle links holde op med at virke. Derfor har Oscar gået alle dine links igennem.</p>
-  <div class="sp sp3">
-    <div><b class="tal">64</b><span>projekter har samme link som i dag</span></div>
-    <div><b class="tal">368</b><span>gamle links sender automatisk folk videre til den rigtige nye side</span></div>
-    <div><b class="tal">302</b><span>gamle sider, mest rejseberetninger, får en ny side, før vi går i luften</span></div>
+  <p class="lead">Eksempel: Nogen trykker på et gammelt link til dine rejser i Kenya.</p>
+  <div class="vaelg to">
+    <div><h3>Uden hjælp</h3><p>De lander på en fejlside</p><img class="vindue" src="billeder-af-skitsen/foer-fejlside.jpg" alt="Din fejlside i dag: Vi beklager, siden findes ikke"></div>
+    <div><h3>Med hjælp</h3><p>De bliver sendt videre til Kenya på den nye side</p><img class="vindue" src="billeder-af-skitsen/ny-kenya.jpg" alt="Den nye side Alle projekter i Kenya med Børnehjem i Kenya"></div>
   </div>
-  <p class="note">Din placering på Google kan svinge lidt de første uger. Oscar holder øje med den.<br><a href="seo.html" target="_blank" rel="noopener">Se hele listen over links</a></p>
+  <p class="note"><b>64</b>&nbsp;projekter beholder deres link. <b>368</b>&nbsp;gamle links bliver sendt videre. <b>302</b>&nbsp;gamle sider får en ny side, før vi går i luften. Din placering på Google kan svinge lidt de første uger. <a href="seo.html" target="_blank" rel="noopener">Se alle links</a></p>
 </div></section>
 
 <section class="slide"><div class="ind">
