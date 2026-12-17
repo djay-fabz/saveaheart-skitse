@@ -403,15 +403,14 @@ async function rulNed(){
   const mit = ++rulNr, R = [...S[i].querySelectorAll('.rul')]; if (!R.length) return; R.forEach(e => e.scrollTop = 0);
   if (document.body.classList.contains('pdf') || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const vent = ms => new Promise(ok => setTimeout(ok, ms)), synlig = e => { const b = e.getBoundingClientRect(); return b.top < innerHeight * .6 && b.bottom > innerHeight * .4; };
-  await vent(1200);
-  for (const e of R) {
-    while (mit === rulNr && !synlig(e)) await vent(200);
-    const vej = e.scrollHeight - e.clientHeight, tid = Math.min(9000, Math.max(2500, vej * 9)); let start;
-    await new Promise(ok => { const trin = t => { if (mit !== rulNr) return ok(); start ??= t; const x = Math.min(1, (t - start) / tid); e.scrollTop = vej * (x < .5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x)); x < 1 ? requestAnimationFrame(trin) : ok(); }; requestAnimationFrame(trin); });
-    if (mit !== rulNr) return; await vent(600);
-  }
+  const koer = (e, til, tid) => new Promise(ok => { const fra = e.scrollTop; let start; const trin = t => { if (mit !== rulNr) return ok(); start ??= t; const x = Math.min(1, (t - start) / tid); e.scrollTop = fra + (til - fra) * (x < .5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x)); x < 1 ? requestAnimationFrame(trin) : ok(); }; requestAnimationFrame(trin); });
+  const ned = e => { const vej = e.scrollHeight - e.clientHeight; return koer(e, vej, Math.min(9000, Math.max(2500, vej * 9))); }, op = e => koer(e, 0, 1500);
+  
+  const ring = async G => { while (mit === rulNr) { await vent(1200); for (const e of G) { while (mit === rulNr && !synlig(e)) await vent(200); if (mit !== rulNr) return; await ned(e); await vent(600); } await vent(900); if (mit !== rulNr) return; await Promise.all(G.map(op)); } };
+  if (innerWidth <= 900) R.forEach(e => ring([e])); else ring(R);
 }
-['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(h => document.querySelectorAll('.rul').forEach(e => e.addEventListener(h, () => rulNr++, {passive: true})));
+
+let rulIgen; document.querySelectorAll('.rul').forEach(e => { ['touchstart', 'pointerdown', 'keydown'].forEach(h => e.addEventListener(h, () => { rulNr++; clearTimeout(rulIgen); }, {passive: true})); e.addEventListener('wheel', () => { rulNr++; clearTimeout(rulIgen); rulIgen = setTimeout(() => S[i].contains(e) && rulNed(), 5000); }, {passive: true}); });
 function vis(){
   S.forEach((s, k) => s.classList.toggle('nu', k === i));
   document.getElementById('nr').textContent = (i + 1) + ' / ' + S.length;
