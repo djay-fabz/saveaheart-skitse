@@ -383,7 +383,7 @@ function visTryg(){
 function fyldBaandTekst(p){
   
   const film = filmTil(p.land), tekst = document.getElementById('p-tekst'), derude = tekst.querySelector('.derude');
-  if (film.length) (derude || tekst).insertAdjacentHTML(derude ? 'afterend' : 'afterbegin', `<section class="sek p-film"><h2>${film.some(f => (f.lande || []).includes(p.land)) ? 'Se film fra ' + esc(p.land) : 'Se film om at rejse med os'}</h2>${filmFeed(film)}</section>`);
+  if (film.length) (derude || tekst).insertAdjacentHTML(derude ? 'afterend' : 'afterbegin', `<section class="sek p-film"><h2>Se film om at rejse med os</h2>${filmFeed(film)}</section>`);
   const b = document.getElementById('p-baand'); if (b && b.isConnected) b.insertAdjacentHTML('afterend', `<p class="baand-tekst">Billeder fra projektet og fra frivilliges rejser i ${esc(p.land)}.</p>`);
 }
 function bygSide(p, T){
