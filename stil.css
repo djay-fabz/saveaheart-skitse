@@ -1434,3 +1434,6 @@ img[src$="adfe1a_BF5EEDE9_3798_4B29_BACF_1A2B6AE82C32.jpg"]{object-position:50% 
 .fo-valg legend,.fo-valg legend em{font-size:inherit}
 .sek:has(.pr-chips):has(+.pr-mere){padding-bottom:0}.w.pr-mere{padding-top:16px;margin-top:0;padding-bottom:64px}
 .w.pr-mere+.sek{padding-top:0}.fo-valg.tf-mangler legend{color:var(--orange-tekst)}
+
+
+.skitse-spoerg{display:none}
