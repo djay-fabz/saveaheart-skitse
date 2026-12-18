@@ -104,9 +104,12 @@ const glat = fn => (!document.startViewTransition || matchMedia('(prefers-reduce
 window.glat = glat;
 
 const LINKET = {}, LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+
+const GAMLE = {"/daginstitution-i-mexico-0-6-aar.html": "land-mexico.html", "/frivillig-i-afrika/": "lande.html", "/frivilligt-arbejde/vietnam/": "land-vietnam.html", "/artikel/majken-mork/?fbclid=IwAR2zfqnN1xRyE0OaZSFfvEQBMQkFjbdmd7uivWzPAPFCnKydi00MUyQaVoA": "historie.html?id=majken-mork", "/boernehave-i-zimbabwe.html": "projekt.html?id=boernehave-i-zimbabwe", "/boernehaveklasse-i-tanzania-3-6-aar.html": "projekt.html?id=boernehaveklasse-i-tanzania-3-6-aar", "/boernehjem-for-piger-6-18-aar.html": "projekt.html?id=boernehjem-i-sri-lanka", "/boernehjem-i-kenya.html": "projekt.html?id=boernehjem-i-kenya", "/dyreliv-og-natur-ved-amazonas-i-ecuador.html": "projekt.html?id=dyreliv-og-natur-ved-amazonas-i-ecuador", "/frivilligt-arbejde/tanzania.html": "land-tanzania.html", "/frivilligt-arbejde/zimbabwe.html?fbclid=IwAR0qeczVpo-jOxxvS3c-_iczEa5KbvbWd_q2GWnBLP6qty_83ayh_GIRdTo": "land-zimbabwe.html", "/hospital-i-uganda.html": "projekt.html?id=hospital-i-uganda", "/indsend-fly-og-forsikringsdetaljer.html": "flydetaljer.html", "/jakob-sygeplejerskestuderende.html": "historie.html?id=jakob-sygeplejerskestuderende", "/marticle/271617": "projekt.html?id=undervisning-i-zimbabwe", "/redningscenter-i-sydafrika.html": "projekt.html?id=redningscenter-i-sydafrika", "/search-by-interesser-destinationer.html?subjectguids0=&subjectguids1=16238": "projekter.html?land=Vietnam", "/search-by-interesser-destinationer.html?subjectguids0=17156&subjectguids1=": "projekter.html"};
+const nyt = u => GAMLE[u.replace(/^https?:\/\/(www\.)?saveaheart\.dk/, '')];
 const linkHtml = s => { let ud = '', i = 0; for (const m of s.matchAll(LINK)) { const foer = s.slice(i, m.index); ud += esc(foer); i = m.index + m[0].length;
-  const ud_af_siden = /^https?:/.test(m[2]), vagt = /^(her|link)$/i.test(m[1]) ? ` aria-label="${esc(m[1] + ': ' + foer.trim().split(/(?<=[.!?])\s+/).pop().replace(/:$/, ''))}"` : '';
-  ud += `<a href="${esc(m[2])}"${vagt}${ud_af_siden ? ' target="_blank" rel="noopener"' : ''}>${esc(m[1])}</a>`; } return ud + esc(s.slice(i)); };
+  const ny = /indsend-fly-og-forsikring/.test(m[2]) && /forsikring/i.test(foer.split(/(?<=[.!?])\s+/).slice(-3).join(' ')) ? 'rejseforsikring.html' : nyt(m[2]), ud_af_siden = !ny && /^https?:/.test(m[2]), vagt = /^(her|link)$/i.test(m[1]) ? ` aria-label="${esc(m[1] + ': ' + foer.trim().split(/(?<=[.!?])\s+/).pop().replace(/:$/, ''))}"` : '';
+  ud += `<a href="${esc(ny || m[2])}"${ny ? ` data-gammel="${esc(m[2])}"` : ''}${vagt}${ud_af_siden ? ' target="_blank" rel="noopener"' : ''}>${esc(m[1])}</a>`; } return ud + esc(s.slice(i)); };
 const udenLinks = o => { if (typeof o === 'string') { const r = o.replace(LINK, '$1'); if (r !== o) LINKET[r] = linkHtml(o); return r; }
   if (Array.isArray(o)) return o.map(udenLinks); if (o && typeof o === 'object') return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, udenLinks(v)])); return o; };
 const medLinks = s => LINKET[s] || esc(s);
@@ -141,6 +144,15 @@ function kort(p){
       <div class="meta">${varighed}${n ? (varighed?' · ':'') + 'næste ankomst ' + dato(n,{day:'numeric',month:'short'}) : ''}</div>
       <div class="pris">${pris}</div></div></a>`;
 }
+window.SAHU.projektkort = kort;
+
+const histLande = h => h.lande.join(' og ');
+window.SAHU.histLande = histLande;
+window.SAHU.histKort = h => `<a class="udt" href="historie.html?id=${encodeURIComponent(h.id)}">${h.billede ? `<img src="img/historier/${esc(h.billede)}" data-land="${esc(histLande(h))}" alt="" loading="lazy">` : ''}
+  <blockquote>${h.citat ? '”' + esc(h.citat) + '”' : 'Læs om rejsen til ' + esc(histLande(h))}</blockquote><p class="udt-hvem">${h.dato ? esc(histLande(h) + ' · ' + h.dato.split(' ').pop()) : esc(h.navn) + (h.navn.includes(histLande(h)) ? '' : ' · ' + esc(histLande(h)))}</p></a>`;
+
+
+window.SAHU.nyhedKort = h => `<a class="udt" href="historie.html?id=${encodeURIComponent(h.id)}">${h.billede ? `<img src="img/historier/${esc(h.billede)}" data-land="${esc(histLande(h))}" alt="" loading="lazy">` : ''}<h2>${esc(h.navn)}</h2><p class="udt-hvem">${esc(h.dato)}</p></a>`;
 function visKort(land){
   if (!grid) return;
   const liste = land ? D.projekter.filter(p => p.land === land) : D.populaere.map(projekt);

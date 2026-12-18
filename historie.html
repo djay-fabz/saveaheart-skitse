@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="da">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rejsehistorie | Save a Heart</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="En frivillig fortæller om sin rejse med Save a Heart.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="logo/save-a-heart_fane.png" type="image/png" sizes="192x192">
+<link rel="stylesheet" href="stil.css?v=75">
+</head>
+<body>
+<a class="spring" href="#indhold">Spring til indhold</a>
+<header class="top"><div class="hd">
+  <a class="logo" href="forside.html"><picture><source media="(max-width:700px)" srcset="logo/save-a-heart_eget_lille.png" width="553" height="118"><img src="logo/save-a-heart_eget_farve.png" width="532" height="168" data-kilde="logo" alt="Save a Heart, by committing yours"></picture></a>
+  <nav class="hov" aria-label="Hovedmenu">
+    <a href="projekter.html">Projekter</a><a href="lande.html">Lande</a><a href="praktik.html">Praktik</a><a href="forside.html#saadan">Sådan foregår det</a><a href="om-os.html">Om os</a>
+    <a class="kn" href="projekter.html">Find dit projekt</a>
+  </nav>
+  <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</div></header>
+
+<main id="indhold">
+<article class="w hi">
+  <p class="sti" id="hi-sti"></p>
+  <header class="hi-hoved"><h1 id="hi-navn"></h1><p class="hi-meta" id="hi-meta"></p></header>
+  <div id="hi-tekst" class="hi-tekst"></div>
+</article>
+<section class="sek creme" id="hi-proj" hidden><div class="w"><h2 id="hi-proj-t"></h2><p class="lead" id="hi-proj-l"></p><div class="kort-grid" id="hi-proj-k"></div><a class="udt-alle" id="hi-proj-a"></a></div></section>
+<section class="sek" id="hi-mere" hidden><div class="w"><h2 id="hi-mere-t"></h2><div class="udt-grid hi-tre" id="hi-mere-k"></div><a class="udt-alle" id="hi-mere-a"></a></div></section>
+<section class="klar"><div class="w">
+  <div class="klar-boks">
+    <div><h2>Klar til at komme afsted?</h2><p>Find dit projekt, og book din plads.</p></div>
+    <div class="klar-knapper"><a class="kn" href="projekter.html">Find dit projekt</a>
+      <a class="tvivl-lys" href="find-projekt.html">Stadig i tvivl? Svar på 4 spørgsmål <span aria-hidden="true">›</span></a></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="bund"><div class="w">
+  <div class="kol">
+    <div><img class="fodlogo" src="logo/save-a-heart_eget_hvid.png" data-kilde="logo" alt="Save a Heart, by committing yours"><p style="margin:0">Frivilligt arbejde og praktik i udlandet</p></div>
+    <div><h2>Kontakt</h2><a href="tel:+4571995343">71 99 53 43</a><span>Telefontid 08.00-15.00</span><a href="mailto:info@saveaheart.dk">info@saveaheart.dk</a><a href="https://www.instagram.com/saveaheart.dk" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/saveaheartdk/" target="_blank" rel="noopener">Facebook</a><h2 class="bund-2">Kick-off kursus</h2><span>Pilestræde 61, København</span><br><span>Eckersbergsgade 17, Aarhus</span></div>
+    <div><h2>Før du rejser</h2><a href="faq.html">Spørgsmål og svar</a><a href="faq.html?emne=Betaling">Betaling</a><a href="rejsemakker.html">Find rejsepartner</a><a href="flydetaljer.html">Indsend flydetaljer</a><a href="rejseforsikring.html">Indsend rejseforsikring</a><a href="gavekort.html">Giv et gavekort</a></div>
+    <div><h2>Om Save a Heart</h2><a href="om-os.html">Om os</a><a href="ansvarlighed.html">Ansvarlighed</a><a href="rejsehistorier.html">Rejsehistorier</a><a href="nyheder.html">Nyheder</a><a href="betingelser.html">Betingelser</a><a href="persondatapolitik.html">Persondatapolitik</a></div>
+  </div>
+  <div class="ret">Medlem af Rejsegarantifonden nr. 3178<br>Skitse fra 17. december 2026. Ikke den rigtige side.</div>
+</div></footer>
+<script src="js/data.js?v=6"></script><script src="js/historier.js?v=4"></script><script src="js/nyheder.js?v=1"></script><script src="js/linjeskift.js?v=6"></script><script src="js/side.js?v=36"></script>
+<script>
+{
+
+const $ = id => document.getElementById(id), {esc, linkHtml, histKort, histLande, projektkort, flertal} = window.SAHU, id = new URLSearchParams(location.search).get('id') || '';
+const k = window.HISTORIER.concat(window.NYHEDER.filter(n => n.opslag)).find(h => h.id === id);
+const del = t => { if (t.length < 900 || /\]\(/.test(t)) return [t]; const ud = ['']; for (const s of t.split(/(?<=[.!?][”"]?) (?=[A-ZÆØÅ”"])/)) { if (ud[ud.length - 1].length > 450) ud.push(''); ud[ud.length - 1] += (ud[ud.length - 1] ? ' ' : '') + s; } return ud; };
+function byg(h){
+  const opslag = k.opslag, land = histLande(h), B = h.blokke.slice(), hoved = B.findIndex(b => b.img); let ud = '', bi = 0;
+  document.title = `${h.navn.includes(land) ? h.navn : h.navn + ', ' + land} | ${opslag ? 'Nyhed' : 'Rejsehistorie'} | Save a Heart`;
+  document.querySelector('meta[name=description]').content = opslag ? h.navn : h.citat || `${h.navn} fortæller om sin rejse til ${land}.`;
+  $('hi-sti').innerHTML = `<a href="forside.html">Forside</a> / <a href="rejsehistorier.html">Rejsehistorier</a> / <a href="rejsehistorier.html?land=${encodeURIComponent(h.lande[0])}">${esc(h.lande[0])}</a>`;
+  if (opslag) $('hi-sti').innerHTML = '<a href="forside.html">Forside</a> / <a href="nyheder.html">Nyheder</a>';
+  $('hi-navn').textContent = h.navn; $('hi-meta').textContent = [...(land ? [land] : []), ...(opslag ? [] : h.emner.slice(0, 2)), ...(h.dato ? [h.dato] : [])].join(' · ');
+  const alt = () => opslag ? `Billede ${++bi} til ${h.navn}` : `Billede ${++bi} fra ${h.navn}s rejse til ${land}`.replace('ss rejse', 's rejse');
+  const fig = b => `<figure class="${b.b < 480 ? 'lille' : b.h > b.b ? 'hoej' : ''}"><img src="img/historier/${esc(b.img)}" width="${b.b}" height="${b.h}" data-land="${esc(land)}" alt="${esc(alt())}" loading="${bi < 1 ? 'eager' : 'lazy'}"></figure>`;
+  for (let i = 0; i < B.length; i++) { const b = B[i];
+    if (b.img) { const r = [b]; while (B[i + 1] && B[i + 1].img) r.push(B[++i]); for (let n = 0; n < r.length; n += 2) { const par = r.slice(n, n + 2); ud += `<div class="hi-bill${par.length > 1 ? ' to' : ''}">${par.map(fig).join('')}</div>`; } continue; }
+    if (b.li) { const r = [b.li]; while (B[i + 1] && B[i + 1].li) r.push(B[++i].li); ud += `<ul>${r.map(x => `<li>${linkHtml(x)}</li>`).join('')}</ul>`; continue; }
+    if (b.film) { ud += `<p><a class="kn lys" href="${esc(b.film)}" target="_blank" rel="noopener">Se filmen</a></p>`; continue; }
+    if (b.h) { ud += b.h.length > 90 ? `<p class="hi-intro">${linkHtml(b.h)}</p>` : `<h2>${linkHtml(b.h)}</h2>`; continue; }
+    ud += del(b.p).map(t => `<p>${linkHtml(t)}</p>`).join(''); }
+  $('hi-tekst').innerHTML = ud;
+  
+  const ord = h.emner.map(e => e.toLowerCase().split(' ')[0]), P = window.SAH.projekter.filter(p => h.lande.includes(p.land)), pas = p => ord.some(o => (p.navn + ' ' + JSON.stringify(p.omraader || p.omr || '')).toLowerCase().includes(o)) ? 0 : 1;
+  if (P.length) { $('hi-proj').hidden = false; $('hi-proj-t').textContent = `Projekter i ${land}`; $('hi-proj-l').textContent = `Vi har ${flertal(P.length, 'projekt', 'projekter')} i ${land} i dag.`; $('hi-proj-k').innerHTML = P.sort((a, b) => pas(a) - pas(b)).slice(0, 3).map(projektkort).join('');
+    $('hi-proj-a').href = h.lande.length === 1 ? `projekter.html?land=${encodeURIComponent(h.lande[0])}` : 'projekter.html'; $('hi-proj-a').innerHTML = (h.lande.length === 1 ? `Se alle projekter i ${esc(land)}` : 'Se alle projekter') + ' <span aria-hidden="true">›</span>'; if (P.length <= 3) $('hi-proj-a').remove(); }
+  const M = window.HISTORIER.filter(x => x.id !== h.id && x.lande.some(l => h.lande.includes(l))), fl = x => x.emner.filter(e => h.emner.includes(e)).length;
+  if (M.length) { $('hi-mere').hidden = false; $('hi-mere-t').textContent = `Flere historier fra ${land}`; $('hi-mere-k').innerHTML = M.sort((a, b) => fl(b) - fl(a)).slice(0, 3).map(histKort).join('');
+    $('hi-mere-a').href = `rejsehistorier.html?land=${encodeURIComponent(h.lande[0])}`; $('hi-mere-a').innerHTML = `Alle ${window.HISTORIER.filter(x => x.lande.includes(h.lande[0])).length} historier fra ${esc(h.lande[0])} <span aria-hidden="true">›</span>`; }
+}
+const tom = () => { document.querySelector('.hi').innerHTML = '<div class="tom"><h1>Historien findes ikke</h1><p>Måske er linket gammelt.</p><a class="kn" href="rejsehistorier.html">Se alle rejsehistorier</a></div>'; };
+if (!k) tom(); else { const s = document.createElement('script'); s.src = 'historier/' + encodeURIComponent(k.id) + '.js'; s.onload = () => byg(window.HIST); s.onerror = tom; document.body.append(s); }
+}
+</script>
+</body>
+</html>

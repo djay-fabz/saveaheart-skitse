@@ -3,8 +3,9 @@
 
 
 
+
 window.SAHP = {
-  fag: ['Sygeplejerske', 'Medicin', 'Jordemoder', 'Fysioterapeut', 'Ergoterapeut', 'Bioanalytiker', 'Ernæring og sundhed', 'Administration og marketing'],
+  fag: ['Sygeplejerske', 'Medicin', 'Jordemoder', 'Fysioterapeut', 'Ergoterapeut', 'Bioanalytiker', 'Radiograf', 'Ernæring og sundhed', 'Administration og marketing'],
   sundhed: ['Sygeplejerske', 'Medicin', 'Jordemoder', 'Fysioterapeut', 'Ergoterapeut', 'Bioanalytiker'],
   projekter: {
     'hospital-i-thailand': {fag: ['Medicin', 'Sygeplejerske', 'Fysioterapeut', 'Ergoterapeut', 'Bioanalytiker', 'Jordemoder'], kilde: ['Tag din praktik i Thailand og oplev sundhedsvæsenet i en helt ny kultur!', 'Bemærk Vi godkender udelukkende medicin-, sygeplejerske-, fysioterapeut-, ergoterapeut-, bioanalytiker- og jordemoderstuderende eller allerede uddannede frivillige på hospitalet i Thailand.']},
@@ -15,8 +16,8 @@ window.SAHP = {
     'hospital-i-ecuador': {fag: ['Medicin', 'Sygeplejerske'], kilde: ['Alle kan deltage Hospitalet tager imod både færdiguddannet sundhedspersonale, medicin- og sygeplejestuderende, der ønsker praktik i udlandet, samt frivillige, som gerne vil opnå praktisk erfaring – f.eks.']},
     'klinik-i-peru': {fag: ['Medicin', 'Sygeplejerske'], kilde: ['Alle kan deltage Klinikken tager imod både færdiguddannet sundhedspersonale, medicin- og sygeplejestuderende, der ønsker praktik i udlandet, samt frivillige, som gerne vil opnå praktisk erfaring – f.eks.']},
     'klinik-i-sydafrika': {fag: ['Medicin', 'Sygeplejerske'], kilde: ['Alle kan være med Klinikkerne tager imod både færdiguddannet sundhedspersonale, medicin- og sygeplejestuderende, der ønsker praktik i udlandet, samt frivillige, som gerne vil opnå praktisk erfaring – f.eks.']},
-    'hospital-i-nepal': {fag: ['SUNDHED'], kilde: ['Et praktikophold i Nepal er en unik mulighed for dig, der studerer en sundhedsfaglig uddannelse, eller allerede er færdiguddannet og ønsker at styrke dine faglige kompetencer i en global kontekst.']},
-    'hospital-i-zimbabwe': {fag: [], kilde: ['Som praktikant får du mulighed for at arbejde på tværs af hospitalets forskellige afdelinger, hvilket giver dig et bredt indblik i både medicinske specialer og de komplekse udfordringer, som sundhedspersonale i Zimbabwe møder til daglig.']},
+    'hospital-i-nepal': {fag: ['Medicin', 'Sygeplejerske', 'Jordemoder', 'Bioanalytiker', 'Radiograf'], kilde: ['Uanset om du læser til sygeplejerske, læge, jordemoder, radiograf eller bioanalytiker – eller allerede er færdiguddannet – vil du følge de lokale sundhedsprofessionelle i deres daglige rutiner og assistere, hvor det er muligt og relevant.', 'Et praktikophold i Nepal er en unik mulighed for dig, der studerer en sundhedsfaglig uddannelse, eller allerede er færdiguddannet og ønsker at styrke dine faglige kompetencer i en global kontekst.']},
+    'hospital-i-zimbabwe': {fag: [], maaske: ['Sygeplejerske', 'Medicin'], kilde: ['Som praktikant får du mulighed for at arbejde på tværs af hospitalets forskellige afdelinger, hvilket giver dig et bredt indblik i både medicinske specialer og de komplekse udfordringer, som sundhedspersonale i Zimbabwe møder til daglig.']},
     'hospital-med-speciale-i-fysio-og-ergoterapi-i-nepal': {fag: ['Fysioterapeut', 'Ergoterapeut'], kilde: ['Som international praktikant eller frivillig får du ikke kun værdifuld faglig indsigt, men også et unikt kulturelt møde med et sundhedsvæsen, der arbejder under andre vilkår end dem, du kender fra Danmark.', 'Bemærk Vi godkender udelukkende fysio- og ergoterapeut studerende eller allerede uddannede frivillige på hospitalet i Nepal.']},
     'fysioterapeut-i-zimbabwe': {fag: ['Fysioterapeut'], kilde: ['En praktik i Zimbabwe giver dig et nyt perspektiv på fysioterapi.']},
     'boernehjem-for-handicappede-boern-i-vietnam': {fag: ['Fysioterapeut', 'Ergoterapeut'], kilde: ['Børnehjemmet er særligt relevant for fysioterapeut- og ergoterapeutstuderende, der ønsker praktik i udlandet, fordi de får praktisk erfaring med rehabilitering og støtte af børn med omfattende handicap.']},
@@ -27,7 +28,7 @@ window.SAHP = {
     'boernehjem-i-sri-lanka': {fag: ['Ernæring og sundhed'], kilde: ['Hvis du læser "Ernæring og Sundhed" og skal bruge en praktikplads, så er børnehjemmet i Sri Lanka en oplagt mulighed.']},
     'ngo-i-cambodja': {fag: ['Administration og marketing'], kilde: ['Vi samarbejder tæt med NGO’erne og tilpasser praktikindholdet, så det både er fagligt relevant og meningsfuldt.', 'Studerende inden for administration, kommunikation, marketing, internationale studier, jura eller samfundsvidenskab er derfor særligt velegnede.']},
     'ngo-i-peru': {fag: ['Administration og marketing'], kilde: ['Vi samarbejder med en række NGO’er, hvor du som studerende inden for fx organisation og ledelse, administration, international business, marketing, turisme eller beslægtede studier kan få en relevant og spændende praktikplads.']},
-    'ngo-i-vietnam': {fag: [], kilde: ['Som frivillig eller praktikant bliver du en aktiv del af arbejdet, hvor du bidrager til konkrete indsatser, der skal styrke børns levevilkår og give dem bedre muligheder for uddannelse.']},
+    'ngo-i-vietnam': {fag: [], maaske: ['Administration og marketing'], kilde: ['Som frivillig eller praktikant bliver du en aktiv del af arbejdet, hvor du bidrager til konkrete indsatser, der skal styrke børns levevilkår og give dem bedre muligheder for uddannelse.']},
   },
 };
 

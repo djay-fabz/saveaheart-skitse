@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="da">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rejsehistorier fra frivillige i udlandet | Save a Heart</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Frivillige og praktikanter fortæller om deres rejse: arbejdet, værtsfamilien og hverdagen i 14 lande.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="logo/save-a-heart_fane.png" type="image/png" sizes="192x192">
+<link rel="stylesheet" href="stil.css?v=75">
+</head>
+<body>
+<a class="spring" href="#indhold">Spring til indhold</a>
+<header class="top"><div class="hd">
+  <a class="logo" href="forside.html"><picture><source media="(max-width:700px)" srcset="logo/save-a-heart_eget_lille.png" width="553" height="118"><img src="logo/save-a-heart_eget_farve.png" width="532" height="168" data-kilde="logo" alt="Save a Heart, by committing yours"></picture></a>
+  <nav class="hov" aria-label="Hovedmenu">
+    <a href="projekter.html">Projekter</a><a href="lande.html">Lande</a><a href="praktik.html">Praktik</a><a href="forside.html#saadan">Sådan foregår det</a><a href="om-os.html">Om os</a>
+    <a class="kn" href="projekter.html">Find dit projekt</a>
+  </nav>
+  <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</div></header>
+
+<main id="indhold">
+<section class="sek hi-top"><div class="w">
+  <p class="sti"><a href="forside.html">Forside</a> / Rejsehistorier</p>
+  <h1>Rejsehistorier</h1>
+  <p class="lead">Frivillige og praktikanter fortæller selv, hvordan det var. Vælg et land eller et emne, du er nysgerrig på.</p>
+  <form class="soeg hi-soeg" id="filter" onsubmit="return false">
+    <div class="soeg-felt"><select id="h-land" class="pynt" data-label="Hvor" aria-label="Hvor i verden"></select></div>
+    <div class="soeg-felt"><select id="h-emne" class="pynt" data-label="Hvad handler den om" aria-label="Hvad handler historien om"></select></div>
+  </form>
+  <p class="hi-antal" id="h-antal" aria-live="polite"></p>
+  <div class="udt-grid hi-grid" id="h-liste"></div>
+  <div class="hi-flere"><button type="button" class="kn lys" id="h-flere">Vis flere historier</button></div>
+</div></section>
+<section class="klar"><div class="w">
+  <div class="klar-boks">
+    <div><h2>Klar til at komme afsted?</h2><p>Find dit projekt, og book din plads.</p></div>
+    <div class="klar-knapper"><a class="kn" href="projekter.html">Find dit projekt</a>
+      <a class="tvivl-lys" href="find-projekt.html">Stadig i tvivl? Svar på 4 spørgsmål <span aria-hidden="true">›</span></a></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="bund"><div class="w">
+  <div class="kol">
+    <div><img class="fodlogo" src="logo/save-a-heart_eget_hvid.png" data-kilde="logo" alt="Save a Heart, by committing yours"><p style="margin:0">Frivilligt arbejde og praktik i udlandet</p></div>
+    <div><h2>Kontakt</h2><a href="tel:+4571995343">71 99 53 43</a><span>Telefontid 08.00-15.00</span><a href="mailto:info@saveaheart.dk">info@saveaheart.dk</a><a href="https://www.instagram.com/saveaheart.dk" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/saveaheartdk/" target="_blank" rel="noopener">Facebook</a><h2 class="bund-2">Kick-off kursus</h2><span>Pilestræde 61, København</span><br><span>Eckersbergsgade 17, Aarhus</span></div>
+    <div><h2>Før du rejser</h2><a href="faq.html">Spørgsmål og svar</a><a href="faq.html?emne=Betaling">Betaling</a><a href="rejsemakker.html">Find rejsepartner</a><a href="flydetaljer.html">Indsend flydetaljer</a><a href="rejseforsikring.html">Indsend rejseforsikring</a><a href="gavekort.html">Giv et gavekort</a></div>
+    <div><h2>Om Save a Heart</h2><a href="om-os.html">Om os</a><a href="ansvarlighed.html">Ansvarlighed</a><a href="rejsehistorier.html">Rejsehistorier</a><a href="nyheder.html">Nyheder</a><a href="betingelser.html">Betingelser</a><a href="persondatapolitik.html">Persondatapolitik</a></div>
+  </div>
+  <div class="ret">Medlem af Rejsegarantifonden nr. 3178<br>Skitse fra 17. december 2026. Ikke den rigtige side.</div>
+</div></footer>
+<script src="js/data.js?v=6"></script><script src="js/historier.js?v=4"></script><script src="js/linjeskift.js?v=6"></script><script src="js/side.js?v=36"></script>
+<script>
+{
+
+const $ = id => document.getElementById(id), {esc, flertal, histKort} = window.SAHU, q = new URLSearchParams(location.search);
+
+const bunker = {}; window.HISTORIER.forEach(h => (bunker[h.lande[0]] = bunker[h.lande[0]] || []).push(h));
+const A = []; for (let i = 0; A.length < window.HISTORIER.length; i++) for (const l in bunker) if (bunker[l][i]) A.push(bunker[l][i]);
+const lande = [...new Set(A.flatMap(h => h.lande))].sort((a, b) => a.localeCompare(b, 'da')), emner = [...new Set(A.flatMap(h => h.emner))].sort((a, b) => a.localeCompare(b, 'da'));
+const PR = 12; let vist = PR;
+const iL = (h, v) => !v || h.lande.includes(v), iE = (h, v) => !v || h.emner.includes(v);
+const byg = (s, alle, l, f) => { const nu = s.value, n = v => A.filter(h => f(h, v)).length;
+  s.innerHTML = `<option value="" data-antal="${n('')}">${alle}</option>` + l.filter(v => n(v) || v === nu).map(v => `<option value="${esc(v)}" data-antal="${n(v)}">${esc(v)}</option>`).join(''); s.value = nu; };
+$('h-land').innerHTML = '<option value=""></option>' + lande.map(l => `<option>${esc(l)}</option>`).join(''); $('h-emne').innerHTML = '<option value=""></option>' + emner.map(l => `<option>${esc(l)}</option>`).join('');
+if (lande.includes(q.get('land'))) $('h-land').value = q.get('land'); if (emner.includes(q.get('om'))) $('h-emne').value = q.get('om');
+function vis(){
+  const l = $('h-land').value, e = $('h-emne').value;
+  byg($('h-land'), 'Alle lande', lande, (h, v) => iL(h, v) && iE(h, e)); byg($('h-emne'), 'Alt', emner, (h, v) => iE(h, v) && iL(h, l));
+  const liste = A.filter(h => iL(h, l) && iE(h, e));
+  $('h-antal').textContent = flertal(liste.length, 'historie', 'historier') + (l ? ' fra ' + l : '');
+  $('h-liste').innerHTML = liste.slice(0, vist).map(histKort).join('');
+  $('h-flere').parentElement.hidden = liste.length <= vist;
+  const p = new URLSearchParams(); if (l) p.set('land', l); if (e) p.set('om', e); if (vist > PR) p.set('vis', vist); history.replaceState(null, '', location.pathname + (String(p) ? '?' + p : ''));
+}
+['h-land', 'h-emne'].forEach(i => $(i).addEventListener('change', () => { vist = PR; vis(); }));
+$('h-flere').onclick = () => { const n = vist; vist += PR; vis(); const k = $('h-liste').children[n]; if (k) k.focus({preventScroll: true}); };
+if (+q.get('vis') > PR) vist = Math.min(+q.get('vis'), A.length);
+vis();
+}
+</script><script src="js/komponenter.js?v=13"></script>
+</body>
+</html>
